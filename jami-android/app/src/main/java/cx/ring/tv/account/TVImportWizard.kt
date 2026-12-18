@@ -84,7 +84,6 @@ class TVImportWizard : AppCompatActivity(), OnResultCallback {
     }
 
     private fun showToken(token: String) {
-        Log.w(TAG, "showToken: $token")
         val fragment =
             supportFragmentManager.findFragmentById(android.R.id.content) as? TVAccountImportStep1Fragment
                 ?: TVAccountImportStep1Fragment().also {

@@ -96,7 +96,7 @@ class ImportSideViewModel @Inject constructor(
     }
 
     private fun setProxyDetails(details: MutableMap<String, String>) {
-        details[ConfigKey.PROXY_ENABLED.key] = AccountConfig.TRUE_STR
+        details[ConfigKey.PROXY_ENABLED.key] = AccountConfig.FALSE_STR
         mDeviceService.pushToken?.let { (pushToken, pushTopic) ->
             details[ConfigKey.PROXY_PUSH_TOKEN.key] = pushToken
             details[ConfigKey.PROXY_PUSH_TOPIC.key] = pushTopic

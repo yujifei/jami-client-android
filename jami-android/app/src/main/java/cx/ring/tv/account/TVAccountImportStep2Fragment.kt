@@ -139,7 +139,6 @@ class TVAccountImportStep2Fragment : GuidedStepSupportFragment() {
 
     private fun updatePasswordAction(action: GuidedAction) {
         val password = (action.editDescription?.toString() ?: "").apply { mPassword = this }
-        Log.w(TAG, "updatePasswordAction: $password")
         action.description = if (password.isNotEmpty()) StringUtils.toPassword(password) else getString(R.string.enter_password)
         notifyActionChanged(findActionPositionById(action.id))
 

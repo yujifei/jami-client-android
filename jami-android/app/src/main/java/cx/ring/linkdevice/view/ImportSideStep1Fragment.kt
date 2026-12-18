@@ -66,7 +66,6 @@ class ImportSideStep1Fragment : Fragment() {
     }
 
     fun showOutput(token: String) {
-        Log.i(TAG, "Show authentication token : $token")
         currentAuthenticationToken = token
         showOutputQr()
     }

@@ -1280,9 +1280,6 @@ class ConversationAdapter(
                     viewHolder.compositeDisposable.add(
                         interaction.historyObservable.firstOrError().subscribe { c ->
                             Log.w(TAG, "Message history ${c.size}")
-                            c.forEach {
-                                Log.w(TAG, "Message ${it.type} ${it.body} $it")
-                            }
                             MaterialAlertDialogBuilder(it.context)
                                 .setTitle(it.context.getString(R.string.menu_message_history))
                                 .setItems(c.filterIsInstance<TextMessage>().map { it.body!! }

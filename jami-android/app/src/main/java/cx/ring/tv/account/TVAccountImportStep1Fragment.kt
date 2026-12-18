@@ -49,7 +49,6 @@ class TVAccountImportStep1Fragment : Fragment() {
     }
 
     fun showToken(token: String) {
-        Log.w(TAG, "showToken: $token")
 
         QRCodeLoaderUtils.loadQRCodeData(
             token,

@@ -86,7 +86,7 @@ class JamiAccountUsernameFragment : BaseSupportFragment<JamiAccountCreationPrese
         imm = context?.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?
         imm?.showSoftInput(binding.inputUsername, InputMethodManager.SHOW_IMPLICIT)
         presenter.init(model.model)
-        presenter.setPush(true)
+        presenter.setPush(false)
     }
 
     override fun updateUsernameAvailability(status: UsernameAvailabilityStatus) {

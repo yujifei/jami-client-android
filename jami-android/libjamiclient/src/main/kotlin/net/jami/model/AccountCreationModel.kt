@@ -26,7 +26,7 @@ class AccountCreationModel {
     var username = ""
     var password = ""
     var archive: File? = null
-    var isPush = true
+    var isPush = false
 
     var newAccount: Account? = null
         set(account) {

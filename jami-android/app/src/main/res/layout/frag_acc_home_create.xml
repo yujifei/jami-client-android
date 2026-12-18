@@ -25,7 +25,7 @@
                 android:layout_marginRight="16dp"
                 android:layout_marginLeft="16dp"
                 android:contentDescription="@string/app_name"
-                app:srcCompat="@drawable/ic_jami_full_logo" />
+                android:adjustViewBounds="true" android:maxHeight="94dp" android:maxWidth="268dp" app:srcCompat="@drawable/jami_full_logo" />
 
             <TextView
                 android:layout_width="match_parent"

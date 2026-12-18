@@ -42,6 +42,7 @@ import kotlin.collections.HashMap
 
 class SharedPreferencesServiceImpl(private val context: Context, accountService: AccountService, deviceService: DeviceRuntimeService)
     : PreferencesService(accountService, deviceService) {
+    private val preferences: SharedPreferences = context.getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE)
     private val mNotifiedRequests: MutableMap<String, MutableSet<String>> = HashMap()
     private val mDonationSettingsSubject: Subject<DonationSettings> by lazy {
         val appPrefs = donationPreferences
@@ -68,6 +69,16 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
             .apply()
     }
 
+    init {
+        if (!preferences.getBoolean("local_dht_preset_v1", false)) {
+            preferences.edit()
+                .putBoolean(PREF_PUSH_NOTIFICATIONS, false)
+                .putBoolean(PREF_PERSISTENT_NOTIFICATION, true)
+                .putBoolean("local_dht_preset_v1", true)
+                .apply()
+        }
+    }
+
     override fun loadSettings(): Settings {
         val appPrefs = preferences
         return Settings(
@@ -75,11 +86,11 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
             allowPlaceSystemCalls = appPrefs.getBoolean(PREF_PLACE_CALLS, false),
             runOnStartup = appPrefs.getBoolean(PREF_ON_STARTUP, true),
             enablePushNotifications = appPrefs.getBoolean(PREF_PUSH_NOTIFICATIONS, false),
-            enablePermanentService = appPrefs.getBoolean(PREF_PERSISTENT_NOTIFICATION, false),
+            enablePermanentService = appPrefs.getBoolean(PREF_PERSISTENT_NOTIFICATION, true),
             enableAddGroup = appPrefs.getBoolean(PREF_ADD_GROUP, false),
             enableTypingIndicator = appPrefs.getBoolean(PREF_SHOW_TYPING, true),
             isRecordingBlocked = appPrefs.getBoolean(PREF_BLOCK_RECORD, false),
-            enableLinkPreviews = appPrefs.getBoolean(PREF_LINK_PREVIEWS, true),
+            enableLinkPreviews = appPrefs.getBoolean(PREF_LINK_PREVIEWS, false),
             notificationVisibility = appPrefs.getInt(PREF_NOTIFICATION_VISIBILITY, 0),
         )
     }
@@ -188,7 +199,6 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
         )
     }
 
-    private val preferences: SharedPreferences = context.getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE)
     private val videoPreferences: SharedPreferences = context.getSharedPreferences(PREFS_VIDEO, Context.MODE_PRIVATE)
     private val themePreferences: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
     private val donationPreferences: SharedPreferences = context.getSharedPreferences(PREFS_DONATION, Context.MODE_PRIVATE)

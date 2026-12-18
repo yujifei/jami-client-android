@@ -466,7 +466,6 @@ abstract class CallService(
 
     fun playDtmf(key: String) {
         mExecutor.execute {
-            Log.i(TAG, "playDTMF() running… $key")
             JamiService.playDTMF(key)
         }
     }
@@ -547,7 +546,6 @@ abstract class CallService(
 
     fun sendAccountTextMessage(accountId: String, to: String, msg: String, flags: Int = 0): Single<Long> =
         Single.fromCallable {
-            Log.i(TAG, "sendAccountTextMessage() running… $accountId $to $msg")
             JamiService.sendAccountTextMessage(accountId, to, StringMap().apply {
                 setUnicode("text/plain", msg)
             }, flags)

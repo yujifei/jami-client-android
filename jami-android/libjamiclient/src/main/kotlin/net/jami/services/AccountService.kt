@@ -608,7 +608,6 @@ class AccountService(
             else -> throw IllegalArgumentException("Unsupported message flag: $flag")
         }
         mExecutor.execute {
-            Log.w(TAG, "sendConversationMessage ${conversationUri.rawRingId} $txt $replyTo $flag")
             JamiService.sendMessage(accountId, conversationUri.rawRingId, txt, replyTo ?: "", flag)
         }
     }
@@ -1230,7 +1229,6 @@ class AccountService(
         mExecutor.execute { JamiService.setPushNotificationToken(pushNotificationToken) }
     }
     fun setPushNotificationConfig(token: String = "", topic: String = "", platform: String = "") {
-        Log.i(TAG, "setPushNotificationConfig() $token $topic $platform")
         mExecutor.execute { JamiService.setPushNotificationConfig(StringMap().apply {
             put("token", token)
             put("topic", topic)

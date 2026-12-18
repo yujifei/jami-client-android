@@ -158,7 +158,6 @@ object LinkPreview {
     }
 
     private fun loadUrl(url: String): Single<Document> = Single.create { e ->
-        Log.w("LinkPreview", "load $url")
         try {
             e.onSuccess(Jsoup.connect(url)
                 .userAgent("Mozilla")

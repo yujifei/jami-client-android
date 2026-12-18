@@ -441,7 +441,6 @@ class JamiAccountSummaryFragment :
         } else {
             ConfirmBiometricDialog().apply {
                 setListener { password: String ->
-                    Log.w(TAG, "ConfirmBiometricDialog: $password")
                     biometricEnroll = BiometricHelper.BiometricEnroll(accountId,
                         this@JamiAccountSummaryFragment,
                         password,

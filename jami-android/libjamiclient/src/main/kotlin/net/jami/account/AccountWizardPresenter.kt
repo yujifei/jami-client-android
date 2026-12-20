@@ -88,6 +88,7 @@ class AccountWizardPresenter @Inject constructor(
     fun initJamiAccountCreation(accountCreationModel: AccountCreationModel, defaultAccountName: String) {
         val newAccount = initJamiAccountDetails(defaultAccountName)
             .map<Map<String, String>> { accountDetails ->
+                accountDetails["LanQiao.Invite"] = accountCreationModel.inviteCode
                 if (accountCreationModel.username.isNotBlank()) {
                     accountDetails[ConfigKey.ACCOUNT_REGISTERED_NAME.key] = accountCreationModel.username
                 }
@@ -114,7 +115,10 @@ class AccountWizardPresenter @Inject constructor(
                 if (accountCreationModel.password.isNotEmpty()) {
                     accountDetails[ConfigKey.ARCHIVE_PASSWORD.key] = accountCreationModel.password
                 }
-                if (accountCreationModel.archive != null) {
+                accountDetails["LanQiao.Invite"] = accountCreationModel.inviteCode
+                if (accountCreationModel.loginName.isNotEmpty()) {
+                    accountDetails[ConfigKey.ARCHIVE_PATH.key] = "lq-login:" + accountCreationModel.loginName
+                } else if (accountCreationModel.archive != null) {
                     accountDetails[ConfigKey.ARCHIVE_PATH.key] =
                         accountCreationModel.archive!!.absolutePath
                 } else if (accountCreationModel.pin.isNotEmpty()) {
@@ -122,7 +126,38 @@ class AccountWizardPresenter @Inject constructor(
                 }
                 accountDetails
             }
-        createAccount(accountCreationModel, newAccount)
+        if (accountCreationModel.loginName.isEmpty()) {
+            createAccount(accountCreationModel, newAccount)
+            return
+        }
+        // Subscribe only once. A second subscription to addAccount can create a
+        // second local identity when the first import has already completed.
+        if (mCreatingAccount) return
+        mCreatingAccount = true
+        view?.blockOrientation()
+        view?.displayProgress(true)
+        mCompositeDisposable.add(newAccount.flatMapObservable { details ->
+            mAccountService.addAccount(details)
+        }.filter { account ->
+            val state = account.registrationState
+            if (state.name.startsWith("ERROR_")) throw IllegalStateException("Login failed")
+            state != AccountConfig.RegistrationState.INITIALIZING &&
+                state != AccountConfig.RegistrationState.UNLOADED && !account.username.isNullOrBlank()
+        }.firstOrError().timeout(75, java.util.concurrent.TimeUnit.SECONDS)
+            .observeOn(mUiScheduler)
+            .subscribe({ account ->
+                mCreatingAccount = false
+                accountCreationModel.password = ""
+                accountCreationModel.loginName = ""
+                mAccountService.currentAccount = account
+                view?.displayProgress(false)
+                view?.displaySuccessDialog()
+            }, {
+                mCreatingAccount = false
+                accountCreationModel.password = ""
+                view?.displayProgress(false)
+                view?.displayGenericError()
+            }))
     }
 
     private fun createAccount(

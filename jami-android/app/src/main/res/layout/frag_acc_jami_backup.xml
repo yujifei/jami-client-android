@@ -74,7 +74,18 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <EditText
+            android:id="@+id/input_invite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:importantForAutofill="no"
+            android:saveEnabled="false"
+            android:inputType="textPassword"
+            android:maxLength="60"
+            android:hint="未加入的旧账号请填邀请码，已有成员留空" />
+
+        <com.google.android.material.button.MaterialButton
                 android:id="@+id/link_button"
                 style="@style/ButtonColored"
                 android:layout_width="match_parent"

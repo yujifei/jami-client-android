@@ -92,6 +92,17 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <EditText
+            android:id="@+id/input_invite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:importantForAutofill="no"
+            android:saveEnabled="false"
+            android:inputType="textPassword"
+            android:maxLength="60"
+            android:hint="一次性邀请码（粘贴完整邀请码）" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/create_account_username"
             style="@style/WizardButton"

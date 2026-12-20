@@ -24,6 +24,8 @@ import java.io.File
 class AccountCreationModel {
     var managementServer: String? = null
     var username = ""
+    var inviteCode = ""
+    var loginName = ""
     var password = ""
     var archive: File? = null
     var isPush = false

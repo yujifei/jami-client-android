@@ -88,6 +88,12 @@ class HomeAccountCreationFragment :
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         FragAccHomeCreateBinding.inflate(inflater, container, false).apply {
+            passwordLogin.setOnClickListener {
+                showLoginDialog(requireContext(), null, false) { id, _, pwd ->
+                    model.model = AccountCreationModel().apply { loginName = id; password = pwd }
+                    (activity as? AccountWizardActivity)?.createAccount()
+                }
+            }
             linkDevice.setOnClickListener { presenter.clickOnLinkAccount() }
             ringCreateBtn.setOnClickListener { presenter.clickOnCreateAccount() }
             accountConnectServer.setOnClickListener { presenter.clickOnConnectAccount() }
@@ -140,5 +146,49 @@ class HomeAccountCreationFragment :
 
     companion object {
         val TAG = HomeAccountCreationFragment::class.simpleName!!
+    }
+}
+
+internal fun showLoginDialog(context: android.content.Context, name: String?, locked: Boolean,
+                             submit: (String, String, String) -> Unit) {
+    val panel = android.widget.LinearLayout(context).apply {
+        orientation = android.widget.LinearLayout.VERTICAL
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        setPadding(pad, 0, pad, 0)
+    }
+    fun field(label: String, secret: Boolean = true) = android.widget.EditText(context).apply {
+        hint = label
+        isSaveEnabled = false
+        isSingleLine = true
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or
+            (if (secret) android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD else android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+        panel.addView(this)
+    }
+    val username = if (name == null) field("蓝桥用户名", false) else null
+    val local = if (locked) field("当前本机账户密码") else null
+    val key = field(if (name == null) "登录密码" else "新登录密码")
+    val confirm = if (name != null) field("再次输入新登录密码") else null
+    val dialog = com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+        .setTitle(if (name == null) "用户名和密码登录" else "设置登录密码 · $name")
+        .setMessage(if (name == null) "请先在已登录设备上设置登录密码。" else
+            "使用 12–128 位可见英文字符、数字或符号，不含空格。账户密钥在本机加密后备份到私有服务器，不含聊天记录。保存会替换原登录密码。")
+        .setView(android.widget.ScrollView(context).apply { addView(panel) })
+        .setNegativeButton("取消", null).setPositiveButton(if (name == null) "登录" else "加密并保存", null).show()
+    dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+        val id = name ?: username!!.text.toString().trim().lowercase()
+        val pwd = key.text.toString()
+        when {
+            !id.matches(Regex("[a-z0-9-]{3,32}")) -> username?.error = "请检查用户名"
+            !pwd.matches(Regex("[!-~]{12,128}")) -> key.error = "请输入 12–128 位可见英文字符、数字或符号，不含空格"
+            confirm != null && confirm.text.toString() != pwd -> confirm.error = "两次输入不一致"
+            else -> {
+                val unlock = local?.text?.toString().orEmpty()
+                local?.text?.clear()
+                key.text.clear()
+                confirm?.text?.clear()
+                dialog.dismiss()
+                submit(id, unlock, pwd)
+            }
+        }
     }
 }

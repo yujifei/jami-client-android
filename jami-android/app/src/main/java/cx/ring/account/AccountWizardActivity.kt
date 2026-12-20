@@ -141,7 +141,7 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         val model = viewModel.model
         if (!TextUtils.isEmpty(model.managementServer)) {
             presenter.initJamiAccountConnect(model, getText(R.string.ring_account_default_name).toString())
-        } else if (model.archive != null) {
+        } else if (model.archive != null || model.loginName.isNotEmpty()) {
             presenter.initJamiAccountBackup(model, getText(R.string.ring_account_default_name).toString())
         } else {
             presenter.initJamiAccountCreation(model, getText(R.string.ring_account_default_name).toString())
@@ -199,10 +199,12 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
 
     override fun displayProgress(display: Boolean) {
         if (display) {
+            val login: AccountCreationViewModel by viewModels()
+            val isPasswordLogin = login.model.loginName.isNotEmpty()
             mProgress = MaterialAlertDialogBuilder(this@AccountWizardActivity)
                 .setView(ItemProgressDialogBinding.inflate(layoutInflater).root)
-                .setTitle(R.string.dialog_wait_create)
-                .setMessage(getString(R.string.dialog_wait_create_details))
+                .setTitle(if (isPasswordLogin) "正在登录蓝桥" else getString(R.string.dialog_wait_create))
+                .setMessage(if (isPasswordLogin) "正在恢复账户并注册本机，请稍候。" else getString(R.string.dialog_wait_create_details))
                 .setCancelable(false)
                 .show()
         } else {
@@ -235,7 +237,21 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         }
     }
 
+    private fun loginFailed(): Boolean {
+        val login: AccountCreationViewModel by viewModels()
+        if (login.model.loginName.isEmpty()) return false
+        login.model.password = ""
+        login.model.loginName = ""
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR
+        mAlertDialog = MaterialAlertDialogBuilder(this)
+            .setTitle("登录失败")
+            .setMessage("请检查用户名、密码和网络，确认已在原设备设置登录密码，且本机没有重复账号。")
+            .setPositiveButton(android.R.string.ok, null).show()
+        return true
+    }
+
     override fun displayGenericError() {
+        if (loginFailed()) return
         if (mAlertDialog != null && mAlertDialog!!.isShowing) {
             return
         }
@@ -258,6 +274,7 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
     }
 
     override fun displayCannotBeFoundError(mIsJamsAccount: Boolean) {
+        if (loginFailed()) return
         if (mAlertDialog != null && mAlertDialog!!.isShowing) {
             return
         }

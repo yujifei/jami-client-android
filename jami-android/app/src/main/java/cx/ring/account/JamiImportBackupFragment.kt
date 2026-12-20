@@ -65,6 +65,7 @@ class JamiImportBackupFragment : Fragment() {
 //    }
 
     fun createAccount() {
+        model.model.inviteCode = binding!!.inputInvite.text.toString().filterNot { it.isWhitespace() || it == '-' }.lowercase()
         (activity as AccountWizardActivity?)?.createAccount()
         val imm = context?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
         imm?.hideSoftInputFromWindow(binding!!.existingPassword.windowToken, 0)

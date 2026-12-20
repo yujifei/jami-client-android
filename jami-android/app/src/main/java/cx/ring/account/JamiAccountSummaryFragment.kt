@@ -170,6 +170,7 @@ class JamiAccountSummaryFragment :
         FragAccSummaryBinding.inflate(inflater, container, false).apply {
             onAppBarScrollTargetViewChanged(scrollview)
             toolbar.setNavigationOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
+            setupPasswordLogin.setOnClickListener { configureLogin() }
             linkNewDevice.setOnClickListener { showLinkNewDevice() }
             linkedDevices.setRightDrawableOnClickListener { onDeviceRename() }
             registerName.setOnClickListener { showUsernameRegistrationPopup() }
@@ -242,6 +243,7 @@ class JamiAccountSummaryFragment :
             binding.userPhoto.setOnClickListener { profileContainerClicked(account) }
             binding.linkedDevices.text = account.deviceName
             setLinkedDevicesAdapter(account)
+            binding.setupPasswordLogin.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             binding.linkNewDevice.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             mAccountHasPassword = account.hasPassword()
             mBinding!!.accountSwitch.setCheckedSilent(account.isEnabled)
@@ -655,7 +657,7 @@ class JamiAccountSummaryFragment :
             val sharingIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_SUBJECT, getText(R.string.account_contact_me))
-                putExtra(Intent.EXTRA_TEXT, getString(R.string.account_share_body, username, getText(R.string.app_website)))
+                putExtra(Intent.EXTRA_TEXT, getString(R.string.account_share_body, username))
             }
             startActivity(Intent.createChooser(sharingIntent, getText(R.string.share_via)))
         }
@@ -727,6 +729,31 @@ class JamiAccountSummaryFragment :
 
     override fun onDeviceRename(newName: String) {
         presenter.renameDevice(newName)
+    }
+
+    private fun configureLogin() {
+        val account = mAccount ?: return
+        val name = account.registeredName.orEmpty().lowercase()
+        fun report(msg: String) {
+            mBinding?.setupPasswordLogin?.isEnabled = true
+            context?.let { android.widget.Toast.makeText(it, msg, android.widget.Toast.LENGTH_LONG).show() }
+        }
+        if (name.isBlank()) {
+            report("请先注册用户名，或等待账户连接后重试")
+            return
+        }
+        showLoginDialog(requireContext(), name, mAccountHasPassword) { id, local, pwd ->
+            mBinding?.setupPasswordLogin?.isEnabled = false
+            mDisposableBag.add(Single.fromCallable {
+                net.jami.daemon.JamiService.savePasswordLogin(account.accountId, id, local, pwd)
+            }.subscribeOn(io.reactivex.rxjava3.schedulers.Schedulers.io())
+                .observeOn(io.reactivex.rxjava3.android.schedulers.AndroidSchedulers.mainThread())
+                .subscribe({ status -> report(when (status) {
+                    0 -> "已保存，其他设备可使用用户名和登录密码登录"
+                    1 -> "无法解锁账户，请检查本机账户密码"
+                    else -> "保存失败，请检查网络和用户名后重试"
+                }) }, { report("保存失败，请稍后重试") }))
+        }
     }
 
     private fun showLinkNewDevice() {

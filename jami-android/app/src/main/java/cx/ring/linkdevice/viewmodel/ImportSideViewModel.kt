@@ -130,7 +130,7 @@ class ImportSideViewModel @Inject constructor(
         val authError = details[IMPORT_AUTH_ERROR_KEY]?.let {
             InputError.fromString(it)
         }
-        val peerId = details[IMPORT_PEER_ID_KEY] ?: throw IllegalStateException("Jami ID not found")
+        val peerId = details[IMPORT_PEER_ID_KEY] ?: throw IllegalStateException("蓝桥 ID not found")
         _tempAccount?.accountId?.apply {
             accountService.findRegistrationByAddress(this, "", peerId)
                 .observeOn(mUiScheduler)

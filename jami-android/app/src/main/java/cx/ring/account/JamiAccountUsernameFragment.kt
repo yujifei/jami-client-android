@@ -49,11 +49,10 @@ class JamiAccountUsernameFragment : BaseSupportFragment<JamiAccountCreationPrese
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         FragAccJamiUsernameBinding.inflate(inflater, container, false).apply {
             inputUsername.filters = arrayOf<InputFilter>(RegisteredNameFilter())
-            createAccountUsername.setOnClickListener { presenter.createAccount() }
-            skip.setOnClickListener {
-                presenter.registerUsernameChanged(false)
-                presenter.createAccount()
-            }
+            skip.visibility = View.GONE
+            status.text = "邀请制"
+            createAccountUsername.text = "凭邀请码加入蓝桥"
+            createAccountUsername.setOnClickListener { joinWithInvite() }
             inputUsername.addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
@@ -65,13 +64,25 @@ class JamiAccountUsernameFragment : BaseSupportFragment<JamiAccountCreationPrese
                 val binding = binding ?: return@OnEditorActionListener false
                 if (actionId == EditorInfo.IME_ACTION_DONE && binding.createAccountUsername.isEnabled) {
                     imm?.hideSoftInputFromWindow(binding.inputUsername.windowToken, 0)
-                    presenter.createAccount()
+                    joinWithInvite()
                     return@OnEditorActionListener true
                 }
                 false
             })
             binding = this
         }.root
+
+    private fun joinWithInvite() {
+        val field = binding?.inputInvite ?: return
+        val code = field.text.toString().filterNot { it.isWhitespace() || it == '-' }.lowercase()
+        if (!Regex("[a-f0-9]{32}").matches(code)) {
+            field.error = "请粘贴管理员提供的完整邀请码"
+            field.requestFocus()
+            return
+        }
+        model.model.inviteCode = code
+        presenter.createAccount()
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()

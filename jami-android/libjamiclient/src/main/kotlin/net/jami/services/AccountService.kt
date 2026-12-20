@@ -506,7 +506,7 @@ class AccountService(
     fun startFeedConversation(accountId: String): Single<Conversation> =
         getAccountSingle(accountId).flatMap { account ->
             if (account.isSip)
-                return@flatMap Single.error(IllegalArgumentException("Feeds require a Jami account"))
+                return@flatMap Single.error(IllegalArgumentException("Feeds require a 蓝桥 account"))
             val id = JamiService.startFeedConversation(accountId)
             if (id.isEmpty())
                 return@flatMap Single.error(IllegalStateException("Daemon failed to create Feed"))
@@ -1177,7 +1177,17 @@ class AccountService(
     }
 
     fun getConversationByUri(account: Account, conversationUri: Uri): Single<Conversation> =
-        if (conversationUri.isHexId || account.isSip) {
+        if (account.isJami && conversationUri.isJami && conversationUri.isHexId &&
+            conversationUri.rawRingId == account.username) {
+            val id = conversationUri.rawRingId
+            account.loaded.andThen(Single.defer {
+                account.loadedSelf(id)?.let { return@defer Single.just(it) }
+                val contact = account.getContactFromCache(conversationUri)
+                if (!contact.conversationUri.blockingFirst().isSwarm)
+                    addContact(account.accountId, id)
+                account.selfConversation(id)
+            }).timeout(15, TimeUnit.SECONDS)
+        } else if (conversationUri.isHexId || account.isSip) {
             val conversation = account.getByUri(conversationUri)
             if (conversation != null) {
                 Single.just(conversation)
@@ -1498,7 +1508,7 @@ class AccountService(
         }.subscribeOn(scheduler)
 
     private fun saveContactLists(account: Account, uri: Uri, listNames: Collection<String>) {
-        require(account.isJami && account.isContact(uri)) { "Contact lists require an existing Jami contact" }
+        require(account.isJami && account.isContact(uri)) { "Contact lists require an existing 蓝桥 contact" }
         val normalized = ContactLists.normalize(listNames)
         val encoded = ContactLists.encode(normalized)
         val updates = BlobMap()
@@ -1518,7 +1528,7 @@ class AccountService(
             val account = checkNotNull(getAccount(accountId)) { "Account is unavailable" }
             val name = requireNotNull(ContactLists.normalize(listOf(listName)).singleOrNull()) { "A contact list name is required" }
             require(account.isJami && uris.isNotEmpty() && uris.all(account::isContact)) {
-                "Contact lists require existing Jami contacts"
+                "Contact lists require existing 蓝桥 contacts"
             }
             val updates = uris.distinct().map { uri ->
                 val listNames = account.getContactFromCache(uri).contactLists + name

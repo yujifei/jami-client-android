@@ -49,6 +49,11 @@
                 android:drawableRight="@drawable/baseline_arrow_forward_white_18"/>
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/password_login"
+                    style="@style/WizardButton" android:layout_gravity="center" android:layout_marginBottom="12dp" android:layout_width="@dimen/wizard_button_width"
+                    android:layout_height="wrap_content" android:text="用户名和密码登录" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/link_device"
                 style="@style/WizardButton"
                 android:layout_width="@dimen/wizard_button_width"

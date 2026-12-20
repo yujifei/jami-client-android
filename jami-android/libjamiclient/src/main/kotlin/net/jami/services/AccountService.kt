@@ -376,9 +376,9 @@ class AccountService(
                         }
                     }
                 }
-                if (!conversation.isSyncing() && !conversation.lastElementLoadedSubject.hasValue())
-                    conversation.lastElementLoadedSubject.onSuccess(loadMore(conversation, 8).ignoreElement().cache())
                 account.conversationStarted(conversation)
+                if (!conversation.isSyncing() && !conversation.lastElementLoadedSubject.hasValue())
+                    conversation.lastElementLoadedSubject.onSuccess(loadThread(conversation, 8).ignoreElement().cache())
             } catch (e: Exception) {
                 Log.w(TAG, "Error loading conversation", e)
             }
@@ -521,6 +521,17 @@ class AccountService(
             .subscribeOn(scheduler)
 
     fun loadMore(conversation: Conversation, n: Int = 32): Single<Conversation> {
+        if (conversation.isPersonal) {
+            val threads = getAccount(conversation.accountId)?.personalSwarms().orEmpty()
+            if (threads.size > 1) {
+                return Completable.merge(threads.map { loadThread(it, n).ignoreElement() })
+                    .andThen(Single.just(conversation))
+            }
+        }
+        return loadThread(conversation, n)
+    }
+
+    private fun loadThread(conversation: Conversation, n: Int): Single<Conversation> {
         synchronized(conversation.loadingLock()) {
             val mode = conversation.mode.blockingFirst()
             if (mode == Conversation.Mode.Syncing || mode == Conversation.Mode.Request) {
@@ -1717,7 +1728,8 @@ class AccountService(
                 conversationLoad?.let { failConversationLoad(it, IllegalStateException("Conversation is unavailable")) }
                 return
             }
-            val interactions = messages.map { getInteractionFromSwarmMessage(account, conversation, it) }
+            val interactions = messages.filterNot { conversation.isPersonal && it.type == "initial" }
+                .map { getInteractionFromSwarmMessage(account, conversation, it) }
             val subject = synchronized(conversation) {
                 conversation.setPermissions(permissions)
                 interactions.forEach { conversation.addSwarmElement(it, false) }
@@ -1875,7 +1887,7 @@ class AccountService(
         }
         account.conversationStarted(conversation, if (setMode) mode else null)
         if (!conversation.lastElementLoadedSubject.hasValue())
-            conversation.lastElementLoadedSubject.onSuccess(loadMore(conversation, 8).ignoreElement().cache())
+            conversation.lastElementLoadedSubject.onSuccess(loadThread(conversation, 8).ignoreElement().cache())
         loadMore(conversation, 2)
     }
 

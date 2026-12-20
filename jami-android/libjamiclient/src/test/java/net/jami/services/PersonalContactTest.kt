@@ -85,4 +85,35 @@ class PersonalContactTest {
         assertSame(tie, a.personalRows(rows + tie).single())
         assertSame(tie, a.selfConversation(id).blockingGet())
     }
+
+    @Test fun personalThreadsShareMessagesWithoutCrossingAccountsOrGroups() {
+        val a = account()
+        fun thread(key: String, owner: Account = a, group: Boolean = false): Conversation {
+            val c = owner.newSwarm(key, if (group) Conversation.Mode.InvitesOnly else Conversation.Mode.OneToOne)
+            c.addContact(owner.getContactFromCache(id), MemberRole.MEMBER)
+            c.updateTimestamps(mapOf("selfRootTime" to "20", "selfHasHistory" to "1"))
+            owner.conversationStarted(c)
+            return c
+        }
+        fun note(c: Conversation, key: String, time: Long) {
+            val m = net.jami.model.interaction.TextMessage(id, c.accountId, time, c, "same body", false)
+            m.setSwarmInfo(c.uri.rawRingId, key, if (key == "z") "early" else null)
+            c.addSwarmElement(m, true)
+        }
+        val b = thread("b")
+        note(b, "middle", 50)
+        val first = thread("a")
+        note(first, "early", 30)
+        note(first, "z", 50)
+        note(b, "middle", 50)
+        note(thread("group", group = true), "other", 80)
+        note(thread("second", account()), "private", 90)
+        for (c in listOf(first, b)) {
+            assertEquals(listOf("early", "middle", "z"), c.sortedHistory.blockingGet().map { it.messageId })
+            assertEquals("b", c.getMessage("middle")?.conversationId)
+            assertEquals("z", c.lastEvent?.messageId)
+            assertNull(c.getMessage("private"))
+            assertNull(c.getMessage("other"))
+        }
+    }
 }

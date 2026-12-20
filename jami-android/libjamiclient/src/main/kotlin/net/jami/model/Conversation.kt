@@ -120,10 +120,10 @@ class Conversation(
     }
 
     val updatedElements: Observable<Pair<Interaction, ElementStatus>>
-        get() = updatedElementSubject
+        get() = timeline?.updatedElements ?: updatedElementSubject
 
     val cleared: Observable<List<Interaction>>
-        get() = clearedSubject
+        get() = timeline?.cleared ?: clearedSubject
 
     val calls: Observable<List<Conference>>
         get() = callsSubject
@@ -134,22 +134,38 @@ class Conversation(
     val composingStatus: Observable<Account.ComposingStatus>
         get() = composingStatusSubject
 
-    val sortedHistory: Single<List<Interaction>> = Single.fromCallable {
-        sortHistory()
-        ArrayList(aggregateHistory)
+    // Share only the display model. Every message keeps its signed source and ID.
+    @Volatile private var timeline: Conversation? = null
+    var isPersonal = false
+        private set
+
+    internal fun attachPersonalTimeline(owner: Conversation) {
+        require(accountId == owner.accountId)
+        timeline = owner.takeUnless { it === this }
+        isPersonal = true
     }
+
+    val sortedHistory: Single<List<Interaction>>
+        get() = timeline?.sortedHistory ?: Single.fromCallable {
+            synchronized(this) {
+                sortHistory()
+                ArrayList(aggregateHistory)
+            }
+        }
     var lastEvent: Interaction? = null
+        get() = timeline?.lastEvent ?: field
         set(e) {
+            timeline?.let { it.lastEvent = e; return }
             field = e
             if (e != null)
                 lastEventSubject.onNext(e)
         }
 
     private val lastEventSubject: Subject<Interaction> = BehaviorSubject.createDefault(Interaction(accountId))
-    val lastEventObservable: Observable<Interaction> = lastEventSubject
-    val currentStateObservable: Observable<Pair<Interaction, Boolean>> =
-        Observable.combineLatest(
-            lastEventSubject,
+    val lastEventObservable: Observable<Interaction> get() = timeline?.lastEventObservable ?: lastEventSubject
+    val currentStateObservable: Observable<Pair<Interaction, Boolean>>
+        get() = Observable.combineLatest(
+            lastEventObservable,
             callsSubject.map { calls ->
                 for (call in calls)
                     if (call.isOnGoing)
@@ -218,6 +234,7 @@ class Conversation(
 
     @Synchronized
     fun readMessages(): List<Interaction> {
+        timeline?.let { return it.readMessages() }
         val interactions = ArrayList<Interaction>()
         if (isSwarm) {
             if (aggregateHistory.isNotEmpty()) {
@@ -250,7 +267,7 @@ class Conversation(
     }
 
     @Synchronized
-    fun getMessage(messageId: String): Interaction? = mMessages[messageId]
+    fun getMessage(messageId: String): Interaction? = timeline?.getMessage(messageId) ?: mMessages[messageId]
 
     fun setLastMessageRead(lastMessageRead: String?) {
         lastRead = lastMessageRead
@@ -459,6 +476,7 @@ class Conversation(
         contactUri: Uri,
         newStatus: Interaction.MessageStates,
     ) {
+        timeline?.let { return it.updateSwarmInteraction(messageId, contactUri, newStatus) }
         val interaction = mMessages[messageId] ?: return
         if (newStatus == Interaction.MessageStates.DISPLAYED) {
             findContact(contactUri)?.let { contact ->
@@ -479,6 +497,7 @@ class Conversation(
 
     @Synchronized
     fun updateInteraction(element: Interaction) {
+        timeline?.let { return it.updateInteraction(element) }
         Log.e(TAG, "updateInteraction: ${element.messageId} ${element.status}")
         if (isSwarm) {
             val e = mMessages[element.messageId]
@@ -631,6 +650,9 @@ class Conversation(
      */
     @Synchronized
     fun addSwarmElement(interaction: Interaction, newMessage: Boolean) {
+        timeline?.let { return it.addSwarmElement(interaction, newMessage) }
+        if (isPersonal && (interaction.messageId == interaction.conversationId ||
+                interaction.messageId?.let { mMessages.containsKey(it) } == true)) return
         // Handle call interaction
         if (interaction is CallHistory && interaction.confId != null) {
             // interaction.duration is changed when the call is ended.
@@ -647,7 +669,8 @@ class Conversation(
                 // Need to be attached to the start of the call.
                 val invalidInteraction = // Replacement element
                     Interaction(this, Interaction.InteractionType.INVALID).apply {
-                        setSwarmInfo(uri.rawRingId, interaction.messageId!!, interaction.parentId)
+                        setSwarmInfo(interaction.conversationId ?: uri.rawRingId, interaction.messageId!!, interaction.parentId)
+                        timestamp = interaction.timestamp
                         conversation = this@Conversation
                         contact = interaction.contact
                     }
@@ -680,6 +703,21 @@ class Conversation(
 
         if (lastRead != null && lastRead == id) interaction.read()
         if (lastNotified != null && lastNotified == id) interaction.isNotified = true
+        if (isPersonal) {
+            val pos = aggregateHistory.binarySearch(interaction, personalOrder).let { if (it < 0) -it - 1 else it }
+            aggregateHistory.add(pos, interaction)
+            if (interaction.type != Interaction.InteractionType.INVALID &&
+                lastEvent?.let { personalOrder.compare(it, interaction) >= 0 } != true) {
+                if (isVisible) {
+                    interaction.read()
+                    setLastMessageRead(id)
+                }
+                lastEvent = interaction
+            }
+            updatedElementSubject.onNext(Pair(interaction, ElementStatus.ADD))
+            mPendingMessages.remove(id)?.onSuccess(interaction)
+            return
+        }
         var newLeaf = false
         var added = false
         if (aggregateHistory.isEmpty() || aggregateHistory.last().messageId == interaction.parentId) {
@@ -729,6 +767,7 @@ class Conversation(
     }
 
     fun updateFileTransfer(transfer: DataTransfer, eventCode: Interaction.TransferStatus) {
+        timeline?.let { return it.updateFileTransfer(transfer, eventCode) }
         val dataTransfer = (if (isSwarm) transfer else findConversationElement(transfer.id)) as? DataTransfer
         if (dataTransfer != null) {
             dataTransfer.transferStatus = eventCode
@@ -738,6 +777,7 @@ class Conversation(
 
     @Synchronized
     fun notifyDataTransferUpdated(transfer: DataTransfer): Boolean {
+        timeline?.let { return it.notifyDataTransferUpdated(transfer) }
         if (transfer.messageId == null || mMessages[transfer.messageId] !== transfer)
             return false
         updatedElementSubject.onNext(Pair(transfer, ElementStatus.UPDATE))
@@ -745,6 +785,7 @@ class Conversation(
     }
 
     fun removeInteraction(interaction: Interaction) {
+        timeline?.let { return it.removeInteraction(interaction) }
         if (isSwarm) {
             if (removeSwarmInteraction(interaction.messageId!!)) updatedElementSubject.onNext(Pair(interaction, ElementStatus.REMOVE))
         } else {
@@ -820,6 +861,7 @@ class Conversation(
 
     @Synchronized
     fun loadMessage(id: String, load: () -> Unit): Single<Interaction> {
+        timeline?.let { return it.loadMessage(id, load) }
         val msg = getMessage(id)
         return if (msg != null) Single.just(msg)
         else mPendingMessages.computeIfAbsent(id) {
@@ -845,6 +887,7 @@ class Conversation(
 
     @Synchronized
     fun updateSwarmMessage(interaction: Interaction) {
+        timeline?.let { return it.updateSwarmMessage(interaction) }
         val existingInteraction = interaction.messageId?.let { getMessage(it) } ?: return
         interaction.parentId?.let { existingInteraction.updateParent(it) }
         existingInteraction.replaceEdits(interaction.history)
@@ -980,6 +1023,7 @@ class Conversation(
     }
 
     companion object {
+        val personalOrder = compareBy<Interaction>({ it.timestamp }, { it.messageId.orEmpty() })
         private val TAG = Conversation::class.simpleName!!
         const val KEY_PREFERENCE_CONVERSATION_COLOR = "color"
         const val KEY_PREFERENCE_CONVERSATION_SYMBOL = "symbol"

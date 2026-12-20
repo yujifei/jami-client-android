@@ -264,6 +264,16 @@ class ConversationAdapter(
         if (position < mInteractions.size && position >= 0) mInteractions[position] else null
 
     fun add(e: Interaction): Boolean {
+        if (e.isSwarm && (e.conversation as? net.jami.model.Conversation)?.isPersonal == true) {
+            if (mInteractions.any { it.messageId == e.messageId }) return false
+            val pos = mInteractions.binarySearch(e, net.jami.model.Conversation.personalOrder)
+                .let { if (it < 0) -it - 1 else it }
+            mInteractions.add(pos, e)
+            notifyItemInserted(pos)
+            if (pos > 0) notifyItemChanged(pos - 1)
+            if (pos < mInteractions.lastIndex) notifyItemChanged(pos + 1)
+            return pos == mInteractions.lastIndex
+        }
         if (e.isSwarm) {
             if (mInteractions.isEmpty() || mInteractions[mInteractions.size - 1].messageId == e.parentId) {
                 val update = mInteractions.isNotEmpty()

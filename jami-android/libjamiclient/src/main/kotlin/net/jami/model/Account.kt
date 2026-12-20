@@ -49,6 +49,11 @@ class Account(
     var devices: Map<String, AccountDevice> = emptyMap()
     private val mContacts: MutableMap<String, Contact> = HashMap()
     private val mContactCache: MutableMap<String, Contact> = HashMap()
+    private var personalTimeline: Conversation? = null
+    internal fun personalSwarms(): List<Conversation> = synchronized(conversations) {
+        swarmConversations.values.filter { it.isPersonal }
+    }
+
     private val swarmConversations: MutableMap<String, Conversation> = HashMap()
     private val mDataTransfers = HashMap<String, DataTransfer>()
     private val conversations: MutableMap<String, Conversation> = HashMap()
@@ -122,7 +127,15 @@ class Account(
         synchronized(conversations) {
             if (conversation.isSwarm) {
                 removeRequest(conversation.uri)
-                conversation.clearHistory(true)
+                val personal = isJami && (newMode ?: conversation.mode.blockingFirst()) == Conversation.Mode.OneToOne &&
+                    conversation.selfRootTime != Long.MAX_VALUE && !username.isNullOrEmpty() &&
+                    conversation.contacts.singleOrNull()?.uri?.rawRingId == username
+                if (personal) {
+                    val owner = personalTimeline ?: conversation.also { personalTimeline = it }
+                    conversation.attachPersonalTimeline(owner)
+                } else {
+                    conversation.clearHistory(true)
+                }
                 swarmConversations[conversation.uri.rawRingId] = conversation
             }
             conversations[conversation.uri.uri] = conversation
@@ -141,7 +154,7 @@ class Account(
                     /*if (contactConversation != null) {
                         conversations.remove(contactConversation.getUri().getUri());
                     }*/
-                    contact.setConversationUri(conversation.uri)
+                    contact.setConversationUri(if (conversation.isPersonal) username?.let { loadedSelf(it)?.uri } ?: conversation.uri else conversation.uri)
                 } catch (e: IllegalStateException) {
                     Log.e(TAG, "conversationStarted ${conversation.accountId} ${conversation.uri} ${conversation.contacts} ${conversation.mode.blockingFirst()}", e)
                 }

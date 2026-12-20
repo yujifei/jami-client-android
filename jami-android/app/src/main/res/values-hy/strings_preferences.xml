@@ -11,7 +11,7 @@
   <string name="pref_category_extensions">Ընդլայնումներ</string>
   <string name="pref_category_video_settings">Հրատարակված տեսանյութի կարգավորումները</string>
   <string name="pref_mobileData_title">Մոբիլի տվյալներ</string>
-  <string name="pref_mobileData_summary">Թույլ տվեք Jami- ին 3G / LTE ցանցերում Wi-Fi- ի հետ միասին</string>
+  <string name="pref_mobileData_summary">Թույլ տվեք 蓝桥- ին 3G / LTE ցանցերում Wi-Fi- ի հետ միասին</string>
   <string name="pref_pushNotifications_title">Հուշումներ</string>
   <string name="pref_pushNotifications_summary">Օգտագործեք Google սերվերներ ՝ ֆոնում զանգեր / հաղորդագրություններ ստանալու համար</string>
   <string name="pref_unifiedPush_summary">Օգտագործեք UnifiedPush ծառայություն ՝ ֆոնում զանգեր / հաղորդագրություններ ստանալու համար</string>
@@ -26,10 +26,10 @@
   <string name="pref_videoResolution_summary">Ընտրեք արտադրանքի տեսանյութի կանխարգելված կարգավորումը</string>
   <string name="pref_systemContacts_title">Օգտագործել համակարգային կոնտակտներ</string>
   <string name="pref_systemContacts_summary">Օգտագործեք համակարգի կոնտակտները զանգահարողի մանրամասները ցույց տալու համար:</string>
-  <string name="pref_systemDialer_title">Համակարգային զանգեր կատարեք Jami- ի միջոցով</string>
-  <string name="pref_systemDialer_summary">Օգտագործեք Ջամի\' հնարավորության դեպքում համակարգային զանգեր կատարելու համար:</string>
-  <string name="pref_startOnBoot_title">Սկսեք Jami- ն սկսելու համար</string>
-  <string name="pref_startOnBoot_summary">Ջամիին հուշում է համակարգի սկսման ժամանակ:</string>
+  <string name="pref_systemDialer_title">Համակարգային զանգեր կատարեք 蓝桥- ի միջոցով</string>
+  <string name="pref_systemDialer_summary">Օգտագործեք 蓝桥\' հնարավորության դեպքում համակարգային զանգեր կատարելու համար:</string>
+  <string name="pref_startOnBoot_title">Սկսեք 蓝桥- ն սկսելու համար</string>
+  <string name="pref_startOnBoot_summary">蓝桥ին հուշում է համակարգի սկսման ժամանակ:</string>
   <string name="pref_clearHistory_title">Հստակ պատմություն</string>
   <string name="pref_notification_title">Հրավերագրության տեսանելիություն</string>
   <string name="pref_notification_summary">Սահմանեք հավելվածի ծանուցումների տեսանելիությունը փակման էկրանում:</string>
@@ -37,7 +37,7 @@
   <string name="pref_blackList_summary">Ստուգեք ձեր արգելափակման ցուցակը:</string>
   <string name="pref_delete_account_title">Հաշիվը ջնջել</string>
   <string name="pref_newGroup_title">Հավաքային զրույցը հնարավորացնել</string>
-  <string name="pref_newGroup_summary">Թույլ տվեք ստեղծել խմբեր Ջամիում:</string>
+  <string name="pref_newGroup_summary">Թույլ տվեք ստեղծել խմբեր 蓝桥ում:</string>
   <string name="pref_logs_title">Դiagնոգոստային օրագրեր</string>
   <string name="pref_logs_summary">Բաց ախտորոշման օրագրի կարգավորումները</string>
   <string name="pref_logs_start">Սկսեք բեռնագրումը</string>

@@ -119,6 +119,6 @@ class PeerTunnelForegroundService : Service() {
 
     companion object {
         const val NOTIFICATION_ID = 2002
-        const val ACTION_STOP_ALL = "cx.ring.action.STOP_ALL_SHARED_SERVICES"
+        const val ACTION_STOP_ALL = cx.ring.BuildConfig.APPLICATION_ID + ".action.STOP_ALL_SHARED_SERVICES"
     }
 }

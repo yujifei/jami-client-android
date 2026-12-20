@@ -25,10 +25,10 @@
   <string name="pref_videoResolution_summary">డిఫాల్ట్ అవుట్గోయింగ్ వీడియో రిజల్యూషన్ను ఎంచుకోండి</string>
   <string name="pref_systemContacts_title">సిస్టమ్ పరిచయాలను ఉపయోగించు</string>
   <string name="pref_systemContacts_summary">కాల్ వివరాలను చూపించడానికి సిస్టమ్ పరిచయాలను ఉపయోగించండి.</string>
-  <string name="pref_systemDialer_title">జమిని ఉపయోగించి సిస్టమ్ కాల్స్ చేయండి</string>
-  <string name="pref_systemDialer_summary">సాధ్యమైనప్పుడు వ్యవస్థ కాల్స్ ఉంచడానికి Jami ఉపయోగించండి.</string>
-  <string name="pref_startOnBoot_title">ప్రారంభంలో జామి ప్రారంభించండి</string>
-  <string name="pref_startOnBoot_summary">వ్యవస్థ ప్రారంభించినప్పుడు నేపథ్యంలో Jami అమలు.</string>
+  <string name="pref_systemDialer_title">蓝桥ని ఉపయోగించి సిస్టమ్ కాల్స్ చేయండి</string>
+  <string name="pref_systemDialer_summary">సాధ్యమైనప్పుడు వ్యవస్థ కాల్స్ ఉంచడానికి 蓝桥 ఉపయోగించండి.</string>
+  <string name="pref_startOnBoot_title">ప్రారంభంలో 蓝桥 ప్రారంభించండి</string>
+  <string name="pref_startOnBoot_summary">వ్యవస్థ ప్రారంభించినప్పుడు నేపథ్యంలో 蓝桥 అమలు.</string>
   <string name="pref_clearHistory_title">స్పష్టమైన చరిత్ర</string>
   <string name="pref_notification_title">నోటిఫికేషన్ల దృశ్యమానత</string>
   <string name="pref_notification_summary">లాక్ స్క్రీన్ లో అప్లికేషన్ నోటిఫికేషన్ల దృశ్యమానతను సెట్ చేయండి.</string>
@@ -36,7 +36,7 @@
   <string name="pref_blackList_summary">మీ బ్లాక్ జాబితా తనిఖీ.</string>
   <string name="pref_delete_account_title">ఖాతాను తొలగించు</string>
   <string name="pref_newGroup_title">సమూహ చాట్ను ప్రారంభించండి</string>
-  <string name="pref_newGroup_summary">జమిలో సమూహాలను సృష్టించడం ప్రారంభించండి.</string>
+  <string name="pref_newGroup_summary">蓝桥లో సమూహాలను సృష్టించడం ప్రారంభించండి.</string>
   <string name="pref_logs_title">రోగ నిర్ధారణ పత్రాలు</string>
   <string name="pref_logs_summary">రోగ నిర్ధారణ లాగ్ సెట్టింగులను తెరవండి</string>
   <string name="pref_logs_start">లాగింగ్ ప్రారంభించండి</string>

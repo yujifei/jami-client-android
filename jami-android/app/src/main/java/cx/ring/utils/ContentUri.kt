@@ -42,7 +42,7 @@ object ContentUri {
     private val TAG = ContentUri::class.simpleName!!
     const val AUTHORITY = BuildConfig.APPLICATION_ID
     const val AUTHORITY_FILES = "$AUTHORITY.file_provider"
-    const val SCHEME_TV = "jamitv"
+    const val SCHEME_TV = "lanqiaotv"
     const val PATH_TV_HOME = "home"
     const val PATH_TV_CONVERSATION = "conversation"
     private val AUTHORITY_URI = "content://$AUTHORITY".toUri()

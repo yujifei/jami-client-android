@@ -11,7 +11,7 @@
   <string name="pref_category_extensions">एक्सटेंशन</string>
   <string name="pref_category_video_settings">उन्नत वीडियो सेटिंग्स</string>
   <string name="pref_mobileData_title">मोबाइल डेटा</string>
-  <string name="pref_mobileData_summary">वाई-फाई के अतिरिक्त 3जी/एलटीई नेटवर्क पर जामी को अनुमति दें</string>
+  <string name="pref_mobileData_summary">वाई-फाई के अतिरिक्त 3जी/एलटीई नेटवर्क पर 蓝桥 को अनुमति दें</string>
   <string name="pref_pushNotifications_title">पुश सूचनाएं</string>
   <string name="pref_pushNotifications_summary">पृष्ठभूमि में कॉल/संदेश प्राप्त करने की अनुमति देने के लिए Google सर्वर का उपयोग करें</string>
   <string name="pref_unifiedPush_summary">पृष्ठभूमि में कॉल/संदेश प्राप्त करने की अनुमति देने के लिए एक UnifiedPush सेवा का उपयोग करें</string>
@@ -26,10 +26,10 @@
   <string name="pref_videoResolution_summary">डिफ़ॉल्ट आउटगोइंग वीडियो रिज़ॉल्यूशन का चयन करें</string>
   <string name="pref_systemContacts_title">सिस्टम संपर्क का उपयोग करें</string>
   <string name="pref_systemContacts_summary">फोन करने वाले के विवरण दिखाने के लिए सिस्टम संपर्क का उपयोग करें।</string>
-  <string name="pref_systemDialer_title">Jami का उपयोग करके सिस्टम कॉल करें</string>
-  <string name="pref_systemDialer_summary">जब संभव हो तो सिस्टम कॉल करने के लिए जेमी का उपयोग करें।</string>
-  <string name="pref_startOnBoot_title">स्टार्टअप पर Jami शुरू करें</string>
-  <string name="pref_startOnBoot_summary">जब सिस्टम शुरू होता है तो जेमी को पृष्ठभूमि में चलाएं।</string>
+  <string name="pref_systemDialer_title">蓝桥 का उपयोग करके सिस्टम कॉल करें</string>
+  <string name="pref_systemDialer_summary">जब संभव हो तो सिस्टम कॉल करने के लिए 蓝桥 का उपयोग करें।</string>
+  <string name="pref_startOnBoot_title">स्टार्टअप पर 蓝桥 शुरू करें</string>
+  <string name="pref_startOnBoot_summary">जब सिस्टम शुरू होता है तो 蓝桥 को पृष्ठभूमि में चलाएं।</string>
   <string name="pref_clearHistory_title">स्पष्ट इतिहास</string>
   <string name="pref_notification_title">सूचनाओं की दृश्यता</string>
   <string name="pref_notification_summary">लॉक स्क्रीन पर एप्लिकेशन सूचनाओं की दृश्यता सेट करें।</string>
@@ -37,7 +37,7 @@
   <string name="pref_blackList_summary">अपनी ब्लॉक सूची की जाँच करें।</string>
   <string name="pref_delete_account_title">खाता मिटाये</string>
   <string name="pref_newGroup_title">समूह चैट सक्षम करें</string>
-  <string name="pref_newGroup_summary">Jami में समूह बनाने में सक्षम करें।</string>
+  <string name="pref_newGroup_summary">蓝桥 में समूह बनाने में सक्षम करें।</string>
   <string name="pref_logs_title">निदान लॉग</string>
   <string name="pref_logs_summary">खुले डायग्नोस्टिक लॉग सेटिंग्स</string>
   <string name="pref_logs_start">लॉगिंग शुरू करें</string>

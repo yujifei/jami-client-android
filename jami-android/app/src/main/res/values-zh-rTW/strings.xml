@@ -8,17 +8,17 @@
   <string name="delete_conversation_confirmation">確定要刪除這個交談嗎？</string>
   <string name="acc_profile_photo_capture">拍攝相片</string>
   <string name="view_switch_camera">翻轉相機</string>
-  <string name="sponsor_section">Jami 是自由軟體，開發與支持是：</string>
+  <string name="sponsor_section">蓝桥基於以下團隊開發及支援的開源軟體</string>
   <string name="copyright_section">版權</string>
   <string name="contribute_section">貢獻</string>
   <string name="version_section">版本</string>
   <string name="no_browser_app_installed">找無瀏覽器應用程式，請安裝以檢視此頁面。</string>
   <string name="website_chooser_title">檢視網頁使用…</string>
   <string name="license">本軟體以現狀 \"as is\" 提供，無任何保證責任。詳細資訊請見 <u>GNU 通用公共授權條款 3版或較新版本</u></string>
-  <string name="description">Jami 是一款通用通訊的自由軟體，尊重使用者的自由與隱私。</string>
+  <string name="description">蓝桥是一款通用通訊的自由軟體，尊重使用者的自由與隱私。</string>
   <string name="conversation_creation_error">无法创建对话</string>
   <string name="credits">感謝</string>
-  <string name="pip_title">Jami 委員會</string>
+  <string name="pip_title">蓝桥委員會</string>
   <string name="call_service_description">此服務是為了讓您的通話保持在前景執行所需。它只會在通話期間執行。</string>
   <string name="data_transfer_service_description">此服務是在檔案傳輸期間，顯示持續通知所必須。其僅在檔案傳輸時執行。</string>
   <!--About dialog-->
@@ -27,7 +27,7 @@
   <string name="media">新聞媒體</string>
   <string name="community_management">社群管理</string>
   <string name="special_thanks">特別感謝</string>
-  <string name="end_note">這是一份為 Jami 投入大量時間，促使軟體成就豐碩的貢獻者名單。任何希望列入的貢獻者，均可聯絡 Jami 團隊 contact@jami.net 。</string>
+  <string name="end_note">感謝以下貢獻者對上游開源專案的支持。如需補充署名，請聯絡上游團隊 contact@jami.net。</string>
   <!--RingActivity-->
   <string name="error_no_network">無網路連線</string>
   <string name="error_account_offline">帳號離線</string>
@@ -42,7 +42,7 @@
   <string name="menu_item_account_settings">帳號設定</string>
   <string name="menu_item_extension_list">擴充程式設定</string>
   <string name="menu_item_share">分享我的帳號</string>
-  <string name="menu_item_about">關於 Jami</string>
+  <string name="menu_item_about">關於蓝桥</string>
   <string name="video_setting_title">視訊設定</string>
   <string name="pref_conference_resolution_title">会议视频分辨率</string>
   <string name="pref_conference_resolution_summary">已选择：%1$s。适用于从此设备发起的新会议。</string>
@@ -81,7 +81,7 @@
   <string name="notif_channel_background_service_descr">允許隨時接聽通話與傳訊。</string>
   <string name="notif_group_calls">通話</string>
   <string name="notif_inprogress_group_call">進行通話</string>
-  <string name="notif_background_service">Jami 正在背景執行</string>
+  <string name="notif_background_service">蓝桥正在背景執行</string>
   <string name="notif_mark_as_read">標示為已讀</string>
   <string name="notif_dismiss">解除</string>
   <string name="notif_reply">回覆</string>
@@ -91,7 +91,7 @@
   <string name="notif_sync_title">正在同步資料…</string>
   <string name="notif_location_title">正在分享位置至 %1$s</string>
   <string name="notif_channel_reconnect">背景同步</string>
-  <string name="notif_reconnect_title">Jami 正在同步中…</string>
+  <string name="notif_reconnect_title">蓝桥正在同步中…</string>
   <string name="location_share_contact">%1$s 正在分享位置</string>
   <string name="notif_location_multi_title">正在與 %1$d 聯絡人分享位置</string>
   <string name="notif_location_remaining">剩餘 %1$d 分鐘</string>
@@ -112,7 +112,7 @@
   <string name="hist_out_call">撥電 %1$s</string>
   <string name="call_duration">最後的 %s</string>
   <string name="call_on_hold">通話保留</string>
-  <string name="start_error_title">無法啟動 Jami</string>
+  <string name="start_error_title">無法啟動蓝桥</string>
   <string name="action_call_accept">接聽通話</string>
   <string name="action_call_accept_audio">接受音訊</string>
   <string name="action_call_accept_video">接受視訊</string>
@@ -141,7 +141,7 @@
   <string name="write_a_message">寫入訊息</string>
   <string name="scan_qr">掃瞄二維條碼</string>
   <string name="qr_code">QR code 二維條碼</string>
-  <string name="qr_code_not_contact">此非 Jami 二維條碼</string>
+  <string name="qr_code_not_contact">此非蓝桥二維條碼</string>
   <string name="conversation_filter_all">全部</string>
   <string name="contact_lists_save">儲存</string>
   <string name="new_group">新建群組</string>
@@ -173,18 +173,18 @@
   <string name="ringtone_error_size_too_big">此檔案過大。最大為 %1$d KB。</string>
   <string name="ringtone_custom_prompt">設定自訂鈴聲</string>
   <string name="ringtone_custom_label">自訂</string>
-  <string name="ringtone_jami_tones">Jami 鈴聲</string>
+  <string name="ringtone_jami_tones">蓝桥鈴聲</string>
   <!--Read contacts permission-->
-  <string name="permission_dialog_read_contacts_message">Jami 需要 \"讀取聯絡人\" 使用允許，始能啟用此功能。請選擇使用允許。</string>
+  <string name="permission_dialog_read_contacts_message">蓝桥需要 \"讀取聯絡人\" 使用允許，始能啟用此功能。請選擇使用允許。</string>
   <!--Write call log permission-->
-  <string name="permission_dialog_write_call_log_message">Jami 需要 \"寫入通話記錄\" 使用允許，始能啟用此功能。請選擇使用允許。</string>
+  <string name="permission_dialog_write_call_log_message">蓝桥需要 \"寫入通話記錄\" 使用允許，始能啟用此功能。請選擇使用允許。</string>
   <!--Post notifications permission-->
   <string name="permission_dialog_post_notifications_title">允許通知</string>
-  <string name="permission_dialog_post_notifications_message">Jami 需要取得通知使用允許，以能在來電和傳訊時提醒您，即使該應用處於背景。如果沒有此使用允許，您將可能會錯過來電通訊。</string>
-  <string name="permission_dialog_post_notifications_blocked_message">Jami 通知功能已經被停用。沒有通知，您將錯過來電和傳訊。請在裝置中設定 Jami 啟用通知功能。</string>
+  <string name="permission_dialog_post_notifications_message">蓝桥需要取得通知使用允許，以能在來電和傳訊時提醒您，即使該應用處於背景。如果沒有此使用允許，您將可能會錯過來電通訊。</string>
+  <string name="permission_dialog_post_notifications_blocked_message">蓝桥通知功能已經被停用。沒有通知，您將錯過來電和傳訊。請在裝置中設定蓝桥啟用通知功能。</string>
   <string name="permission_dialog_local_network_title">允許本地網路存取</string>
-  <string name="permission_dialog_local_network_message">Jami 需要本地網路存取使用允許，以能直接與您網路中的裝置進行通話連線。若無使用允許，通話可能會透過中繼伺服器進行，導致通訊品質下降。</string>
-  <string name="permission_dialog_local_network_blocked_message">Jami 本地網路存取已經被停用。與您網路內裝置的通話可能會透過中繼伺服器進行，導致通訊品質下降。請在裝置中設定 Jami 啟用本地網路存取使用允許。</string>
+  <string name="permission_dialog_local_network_message">蓝桥需要本地網路存取使用允許，以能直接與您網路中的裝置進行通話連線。若無使用允許，通話可能會透過中繼伺服器進行，導致通訊品質下降。</string>
+  <string name="permission_dialog_local_network_blocked_message">蓝桥本地網路存取已經被停用。與您網路內裝置的通話可能會透過中繼伺服器進行，導致通訊品質下降。請在裝置中設定蓝桥啟用本地網路存取使用允許。</string>
   <string name="permission_dialog_open_settings">開啟設定</string>
   <string name="permission_dialog_later">稍後</string>
   <!--QRCode Scan-->
@@ -246,7 +246,7 @@
   <string name="video_not_found">找無視訊檔案</string>
   <string name="conversation_preference_color">交談配色</string>
   <string name="conversation_preference_emoji">交談表情符號</string>
-  <string name="conversation_type_contact">Jami 聯絡人</string>
+  <string name="conversation_type_contact">蓝桥聯絡人</string>
   <string name="conversation_type_private">私人</string>
   <string name="conversation_type_group">群組</string>
   <string name="conversation_contact_invited">邀請 %1$s 加入交談。</string>
@@ -297,11 +297,11 @@
   <string name="prompt_new_password">新設密碼</string>
   <string name="prompt_new_password_optional">新設密碼(選用)</string>
   <string name="prompt_new_password_repeat">確認密碼</string>
-  <string name="account_create_title">建立 Jami 帳號</string>
+  <string name="account_create_title">建立蓝桥帳號</string>
   <string name="prompt_new_username">輸入新建使用者名稱</string>
   <string name="prompt_hint_username">使用者名稱</string>
-  <string name="help_password_choose">選擇可以記住、用來保護您的 Jami 帳號的強力密碼。</string>
-  <string name="help_password_enter">輸入您的主要的 Jami 帳號密碼。</string>
+  <string name="help_password_choose">選擇可以記住、用來保護您的蓝桥帳號的強力密碼。</string>
+  <string name="help_password_enter">輸入您的主要的蓝桥帳號密碼。</string>
   <string name="help_server_enter">輸入管理伺服器的 URL。</string>
   <string name="pin_copied">驗證碼已經複製至剪貼簿。</string>
   <string name="copied_clipboard">已經複製至剪貼簿。</string>
@@ -336,7 +336,7 @@
   <string name="devices">已經連結的裝置</string>
   <string name="total_devices">總計裝置：</string>
   <!--Share fragment-->
-  <string name="share_message">使用 Jami 掃瞄此條碼</string>
+  <string name="share_message">使用蓝桥掃瞄此條碼</string>
   <string name="share_message_no_account">請選取要分享的帳號。</string>
   <string name="share_your_account_information">分享我的聯絡人資訊</string>
   <string name="share_contact_information">分享聯絡人</string>
@@ -428,8 +428,8 @@
   <string name="speech_recogniton_unavailable">語音識別無可供用。</string>
   <string name="audio_permission_rationale_title">需要音訊使用允許</string>
   <string name="camera_permission_rationale_title">需要相機使用允許</string>
-  <string name="audio_permission_rationale_message">Jami 需要麥克風使用允許，始能使用語音轉文字和錄音功能。下一步將對此進行詢問。</string>
-  <string name="camera_permission_rationale_message">Jami 需要相機使用允許，始能錄製視訊和進行視訊通話。下一步將對此進行詢問。</string>
+  <string name="audio_permission_rationale_message">蓝桥需要麥克風使用允許，始能使用語音轉文字和錄音功能。下一步將對此進行詢問。</string>
+  <string name="camera_permission_rationale_message">蓝桥需要相機使用允許，始能錄製視訊和進行視訊通話。下一步將對此進行詢問。</string>
   <string name="unable_to_start_recorder">無法啟動進行錄音。</string>
   <string name="error_sharing_file">分享檔案時發生錯誤。</string>
   <string name="error_opening_file">開啟檔案時發生錯誤。</string>
@@ -502,7 +502,7 @@
     <item quantity="other">已选择%d项</item>
   </plurals>
   <string name="no_contact_to_add">您沒有聯絡人要進行新增</string>
-  <string name="bottomsheet_contact">聯絡 Jami\n%1$s</string>
+  <string name="bottomsheet_contact">聯絡蓝桥\n%1$s</string>
   <string name="bottomsheet_block">封鎖成員</string>
   <string name="bottomsheet_unblock">解鎖成員</string>
   <string name="error_open_no_app_found">找無應用程式處理此檔案： %1$s</string>
@@ -510,11 +510,11 @@
   <string name="group_admin">管理</string>
   <string name="group_member_blocked">已經封鎖</string>
   <string name="group_member_invited">已經邀請</string>
-  <string name="share_contact_intent_title">在 Jami 上新增此聯絡人！</string>
-  <string name="share_contact_intent_body">您可以新增此聯絡人 “ \"%1$s” 在 Jami 分散式通訊平臺：%2$s</string>
+  <string name="share_contact_intent_title">在蓝桥上新增此聯絡人！</string>
+  <string name="share_contact_intent_body">在蓝桥搜尋「%1$s」即可新增此聯絡人。</string>
   <!--JamiId-->
-  <string name="jami_id_copy">複製 Jami ID 識別碼</string>
-  <string name="jami_id_share">分享 Jami ID 識別碼</string>
+  <string name="jami_id_copy">複製蓝桥 ID 識別碼</string>
+  <string name="jami_id_share">分享蓝桥 ID 識別碼</string>
   <string name="jami_id_validate">註冊使用者名稱</string>
   <string name="jami_id_available">使用者名稱可供使用。</string>
   <string name="jami_id_not_available">使用者名稱不可使用。</string>
@@ -522,8 +522,8 @@
   <string name="jami_id_looking_for_availability">檢查使用者名稱是否可用…</string>
   <string name="jami_id_choose_username">選擇使用者名稱</string>
   <!--WelcomeJami-->
-  <string name="welcome_jami_title">歡迎使用 Jami</string>
-  <string name="welcome_jami_description">分享自己的 Jami 識別碼，以利聯絡更加容易！</string>
+  <string name="welcome_jami_title">歡迎使用蓝桥</string>
+  <string name="welcome_jami_description">分享自己的蓝桥識別碼，以利聯絡更加容易！</string>
   <!--Conversation details-->
   <string name="details">詳細資訊</string>
   <string name="secure_p2p_connection">安全的 P2P 連線</string>
@@ -534,7 +534,7 @@
   <string name="show_certificate">顯示認證</string>
   <string name="mute_conversation">靜音交談</string>
   <!--Donation-->
-  <string name="donation_card_description">若您喜歡使用 Jami、相信我們的使命，您願意捐款贊助嗎？</string>
+  <string name="donation_card_description">若您喜歡使用蓝桥、相信我們的使命，您願意捐款贊助嗎？</string>
   <string name="donation_card_not_now">暫時不要</string>
   <string name="donation_donate">捐款贊助</string>
   <string name="donation_setting_title">捐助提醒</string>
@@ -606,11 +606,11 @@
   <string name="notif_channel_peer_tunnel">已設分享的服務</string>
   <string name="notif_channel_peer_tunnel_descr">當對點服務通道在背作用時進行顯示。</string>
   <string name="notif_peer_tunnel_title">已設分享的服務作用中</string>
-  <string name="notif_peer_tunnel_text">Jami 正在背景中保持您的服務連線暢通</string>
+  <string name="notif_peer_tunnel_text">蓝桥正在背景中保持您的服務連線暢通</string>
   <string name="notif_peer_tunnel_stop_all">全部停止</string>
   <!--Exposed/Hosted services-->
   <string name="shared_services_settings_title">已設分享的服務</string>
-  <string name="shared_services_settings_description">對 Jami 使用者公開本地服務</string>
+  <string name="shared_services_settings_description">對蓝桥使用者公開本地服務</string>
   <string name="shared_services_empty">尚無設定服務</string>
   <string name="shared_services_add">新增服務</string>
   <string name="shared_services_add_title">新增已設分享的服務</string>
@@ -625,7 +625,7 @@
   <string name="shared_services_port_invalid">埠號必須介於 1 ~ 65535 之間</string>
   <string name="shared_services_port">埠號： %d</string>
   <string name="shared_services_no_description">無描述</string>
-  <string name="shared_services_empty_subtitle">與 Jami 使用者分享本機檔案或服務</string>
+  <string name="shared_services_empty_subtitle">與蓝桥使用者分享本機檔案或服務</string>
   <string name="shared_services_more_options">更多選項</string>
   <string name="shared_services_open_in_browser">在瀏覽器中開啟</string>
   <string name="shared_services_disconnect_all">斷線全部</string>

@@ -10,7 +10,7 @@
   <string name="pref_category_connectivity">Бәйләнеш</string>
   <string name="pref_category_video_settings">Алга таба видео көйләүләр</string>
   <string name="pref_mobileData_title">Мобиль мәгълүматлар</string>
-  <string name="pref_mobileData_summary">Җәмигә Wi-Fi белән өстәмә рәвештә 3G/LTE челтәрләрендә эшләргә рөхсәт итү</string>
+  <string name="pref_mobileData_summary">蓝桥гә Wi-Fi белән өстәмә рәвештә 3G/LTE челтәрләрендә эшләргә рөхсәт итү</string>
   <string name="pref_pushNotifications_title">Элементлар</string>
   <string name="pref_pushNotifications_summary">Фоннарда шалтыратулар/сообщениялар кабул итүне рөхсәт итәр өчен Google серверларын куллан</string>
   <string name="pref_unifiedPush_summary">Бердәм Пуш хезмәте ярдәмендә фонда шалтыратулар/сообщениялар кабул итү мөмкин</string>
@@ -25,9 +25,9 @@
   <string name="pref_videoResolution_summary">Чыгыш видеоның алдан билгеләнгән разрешениесен сайлагыз</string>
   <string name="pref_systemContacts_title">Система контактларын куллану</string>
   <string name="pref_systemContacts_summary">Телефон номеры буенча хәбәр итү өчен, системадагы контактларны куллан.</string>
-  <string name="pref_systemDialer_title">Jami кулланып система буенча шалтыратулар ясагыз</string>
-  <string name="pref_systemDialer_summary">Мөмкин булганда, Джами белән телефон аша шалтыратыгыз.</string>
-  <string name="pref_startOnBoot_title">Җәмине старттан башлап җибәр</string>
+  <string name="pref_systemDialer_title">蓝桥 кулланып система буенча шалтыратулар ясагыз</string>
+  <string name="pref_systemDialer_summary">Мөмкин булганда, 蓝桥 белән телефон аша шалтыратыгыз.</string>
+  <string name="pref_startOnBoot_title">蓝桥не старттан башлап җибәр</string>
   <string name="pref_startOnBoot_summary">Система эшли башлагач, Джамины фонында куегыз.</string>
   <string name="pref_clearHistory_title">Тарих ачык</string>
   <string name="pref_notification_title">Хабарламаның күренеп торулыгы</string>
@@ -36,7 +36,7 @@
   <string name="pref_blackList_summary">Тәртипләр исемлеген тикшерегез.</string>
   <string name="pref_delete_account_title">Хисапны бетерү</string>
   <string name="pref_newGroup_title">Төркем чатын булдыру</string>
-  <string name="pref_newGroup_summary">Җәмидә төркемнәр булдыру мөмкинлеге.</string>
+  <string name="pref_newGroup_summary">蓝桥дә төркемнәр булдыру мөмкинлеге.</string>
   <string name="pref_logs_title">Диагностика журналы</string>
   <string name="pref_logs_summary">Диагностика журналын ачыклау</string>
   <string name="pref_logs_start">Урманны язарга керегез</string>

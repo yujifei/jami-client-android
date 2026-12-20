@@ -93,8 +93,7 @@ object ActionHelper {
                         Intent.EXTRA_TEXT,
                         context.getString(
                             R.string.account_share_body,
-                            username,
-                            context.getString(R.string.app_website)
+                            username
                         )
                     )
                 }
@@ -301,7 +300,7 @@ object ActionHelper {
                 ContactsContract.CommonDataKinds.Im.PROTOCOL,
                 ContactsContract.CommonDataKinds.Im.PROTOCOL_CUSTOM
             )
-            values.put(ContactsContract.CommonDataKinds.Im.CUSTOM_PROTOCOL, "Ring")
+            values.put(ContactsContract.CommonDataKinds.Im.CUSTOM_PROTOCOL, "蓝桥")
         } else {
             values.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.SipAddress.CONTENT_ITEM_TYPE)
             values.put(ContactsContract.CommonDataKinds.SipAddress.SIP_ADDRESS, number.rawUriString)

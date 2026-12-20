@@ -785,7 +785,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         const val REQUEST_CODE_CONVERSATION = 4
         const val REQUEST_PERMISSION_CAMERA = 113
         const val REQUEST_PERMISSION_READ_STORAGE = 114
-        const val ACTION_SHOW_SHARED_SERVICES = "cx.ring.action.SHOW_SHARED_SERVICES"
+        const val ACTION_SHOW_SHARED_SERVICES = cx.ring.BuildConfig.APPLICATION_ID + ".action.SHOW_SHARED_SERVICES"
         private const val PREFS_LOCAL_NETWORK_PERM = "local_network_permission"
         private const val PREF_LOCAL_NETWORK_PERM_ASKED = "asked_once"
         private const val STATE_LOCAL_NETWORK_PROMPT_SHOWN = "local_network_permission_prompt_shown"

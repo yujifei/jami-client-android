@@ -10,7 +10,7 @@
   <string name="pref_category_connectivity">કનેક્ટિવિટી</string>
   <string name="pref_category_video_settings">અદ્યતન વિડિઓ સેટિંગ્સ</string>
   <string name="pref_mobileData_title">મોબાઇલ ડેટા</string>
-  <string name="pref_mobileData_summary">Wi-Fi ઉપરાંત 3G/LTE નેટવર્ક્સ પર જમીને પરવાનગી આપો</string>
+  <string name="pref_mobileData_summary">Wi-Fi ઉપરાંત 3G/LTE નેટવર્ક્સ પર 蓝桥ને પરવાનગી આપો</string>
   <string name="pref_pushNotifications_title">દબાણ સૂચનાઓ</string>
   <string name="pref_pushNotifications_summary">પૃષ્ઠભૂમિમાં કૉલ્સ / સંદેશાઓ પ્રાપ્ત કરવાની મંજૂરી આપવા માટે Google સર્વર્સનો ઉપયોગ કરો</string>
   <string name="pref_unifiedPush_summary">પૃષ્ઠભૂમિમાં કૉલ્સ / સંદેશાઓ પ્રાપ્ત કરવા માટે યુનિફાઇડપુશ સેવાનો ઉપયોગ કરો</string>
@@ -25,10 +25,10 @@
   <string name="pref_videoResolution_summary">ડિફૉલ્ટ બહાર નીકળો વિડિઓ રીઝોલ્યુશન પસંદ કરો</string>
   <string name="pref_systemContacts_title">સિસ્ટમ સંપર્કોનો ઉપયોગ કરો</string>
   <string name="pref_systemContacts_summary">કોલરની વિગતો બતાવવા માટે સિસ્ટમ સંપર્કોનો ઉપયોગ કરો.</string>
-  <string name="pref_systemDialer_title">Jami નો ઉપયોગ કરીને સિસ્ટમ કૉલ્સ કરો</string>
-  <string name="pref_systemDialer_summary">શક્ય હોય ત્યારે સિસ્ટમ કોલ્સ કરવા માટે જેમીનો ઉપયોગ કરો.</string>
-  <string name="pref_startOnBoot_title">સ્ટાર્ટઅપ પર જમી શરૂ કરો</string>
-  <string name="pref_startOnBoot_summary">સિસ્ટમ શરૂ થાય ત્યારે પૃષ્ઠભૂમિમાં જમ્મી ચલાવો.</string>
+  <string name="pref_systemDialer_title">蓝桥 નો ઉપયોગ કરીને સિસ્ટમ કૉલ્સ કરો</string>
+  <string name="pref_systemDialer_summary">શક્ય હોય ત્યારે સિસ્ટમ કોલ્સ કરવા માટે 蓝桥નો ઉપયોગ કરો.</string>
+  <string name="pref_startOnBoot_title">સ્ટાર્ટઅપ પર 蓝桥 શરૂ કરો</string>
+  <string name="pref_startOnBoot_summary">સિસ્ટમ શરૂ થાય ત્યારે પૃષ્ઠભૂમિમાં 蓝桥 ચલાવો.</string>
   <string name="pref_clearHistory_title">સ્પષ્ટ ઇતિહાસ</string>
   <string name="pref_notification_title">સૂચનાની દૃશ્યતા</string>
   <string name="pref_notification_summary">લૉક સ્ક્રીન પર એપ્લિકેશન સૂચનાઓની દૃશ્યતા સેટ કરો.</string>
@@ -36,7 +36,7 @@
   <string name="pref_blackList_summary">તમારી બ્લોક સૂચિ તપાસો.</string>
   <string name="pref_delete_account_title">એકાઉન્ટ કાઢી નાખો</string>
   <string name="pref_newGroup_title">જૂથ ચેટ સક્ષમ કરો</string>
-  <string name="pref_newGroup_summary">જમીમાં જૂથો બનાવવાની મંજૂરી આપો.</string>
+  <string name="pref_newGroup_summary">蓝桥માં જૂથો બનાવવાની મંજૂરી આપો.</string>
   <string name="pref_logs_title">નિદાન લોગ</string>
   <string name="pref_logs_summary">ઓપન ડાયગ્નોસ્ટિક લોગ સેટિંગ્સ</string>
   <string name="pref_logs_start">લોગિંગ શરૂ કરો</string>

@@ -96,7 +96,7 @@ class ShareFragment : BaseSupportFragment<SharePresenter, ShareView>() {
             getString(
                 if (contact.contact.isUser) R.string.account_share_body
                 else R.string.share_contact_intent_body,
-                displayUri, getText(R.string.app_website)
+                displayUri
             )
         )
 

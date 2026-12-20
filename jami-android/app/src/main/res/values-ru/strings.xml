@@ -8,16 +8,16 @@
   <string name="delete_conversation_confirmation">Вы уверены, что хотите удалить эту беседу?</string>
   <string name="acc_profile_photo_capture">Сделать фото</string>
   <string name="view_switch_camera">Переключить камеру</string>
-  <string name="sponsor_section">Jami – свободное программное обеспечение, разрабатываемое и поддерживаемое</string>
+
   <string name="copyright_section">Авторское право</string>
   <string name="contribute_section">Помочь проекту</string>
   <string name="version_section">Версия</string>
   <string name="no_browser_app_installed">Не найден веб-браузер. Установите его, чтобы просмотреть эту страницу.</string>
   <string name="website_chooser_title">Просмотреть веб-сайт с помощью…</string>
   <string name="license">Это программное обеспечение предоставляется «как есть», без каких-либо гарантий. Для получения дополнительной информации смотрите <u>GNU General Public License версии 3 или выше</u></string>
-  <string name="description">Jami — свободная программа для связи, уважающая свободу и конфиденциальность пользователей.</string>
+  <string name="description">蓝桥 — свободная программа для связи, уважающая свободу и конфиденциальность пользователей.</string>
   <string name="credits">Благодарности</string>
-  <string name="pip_title">Конференция Jami</string>
+  <string name="pip_title">Конференция 蓝桥</string>
   <string name="call_service_description">Эта служба необходима для поддержания ваших звонков на переднем плане. Она будет запущена только во время звонков.</string>
   <string name="data_transfer_service_description">Эта служба необходима для отображения постоянных уведомлений во время передачи файлов. Она будет запущена только во время передачи файлов.</string>
   <!--About dialog-->
@@ -26,7 +26,7 @@
   <string name="media">Медиа</string>
   <string name="community_management">Управление сообществом</string>
   <string name="special_thanks">Особая благодарность</string>
-  <string name="end_note">Это список людей, которые внесли значительный вклад времени и усилий в Jami, принеся ощутимую пользу. Если вы также внесли вклад в Jami и хотите быть добавлены в список, пожалуйста, свяжитесь с нами по адресу contact@jami.net.</string>
+
   <!--RingActivity-->
   <string name="error_no_network">Нет подключения к сети</string>
   <string name="error_account_offline">Аккаунт не в сети</string>
@@ -41,7 +41,7 @@
   <string name="menu_item_account_settings">Настройки аккаунта</string>
   <string name="menu_item_extension_list">Настройки расширений</string>
   <string name="menu_item_share">Поделиться своим контактом</string>
-  <string name="menu_item_about">О программе Jami</string>
+  <string name="menu_item_about">О программе 蓝桥</string>
   <string name="video_setting_title">Настройки видео</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Набрать номер</string>
@@ -81,7 +81,7 @@
   <string name="notif_channel_background_service_descr">Позволяет принимать звонки и сообщения в любое время.</string>
   <string name="notif_group_calls">Звонки</string>
   <string name="notif_inprogress_group_call">Идёт вызов</string>
-  <string name="notif_background_service">Jami сейчас работает в фоновом режиме</string>
+  <string name="notif_background_service">蓝桥 сейчас работает в фоновом режиме</string>
   <string name="notif_mark_as_read">Отметить как прочитанное</string>
   <string name="notif_dismiss">Отклонить</string>
   <string name="notif_reply">Ответить</string>
@@ -91,7 +91,7 @@
   <string name="notif_sync_title">Синхронизация данных...</string>
   <string name="notif_location_title">Трансляция геопозиции для %1$s</string>
   <string name="notif_channel_reconnect">Фоновая синхронизация</string>
-  <string name="notif_reconnect_title">Jami синхронизируется…</string>
+  <string name="notif_reconnect_title">蓝桥 синхронизируется…</string>
   <string name="location_share_contact">%1$s транслирует Вам геопозицию</string>
   <string name="notif_location_multi_title">Трансляция геопозиции для %1$d контактов</string>
   <string name="notif_location_remaining">%1$d минут осталось</string>
@@ -112,7 +112,7 @@
   <string name="hist_out_call">Исходящий вызов %1$s</string>
   <string name="call_duration">Длилось %s</string>
   <string name="call_on_hold">Вызов на удержании</string>
-  <string name="start_error_title">Невозможно запустить Jami!</string>
+  <string name="start_error_title">Невозможно запустить 蓝桥!</string>
   <string name="action_call_accept">Принять звонок</string>
   <string name="action_call_accept_audio">Принять с аудио</string>
   <string name="action_call_accept_video">Принять с видео</string>
@@ -136,7 +136,7 @@
   <string name="write_a_message">Написать сообщение</string>
   <string name="scan_qr">Сканировать QR код</string>
   <string name="qr_code">QR-код</string>
-  <string name="qr_code_not_contact">Не QR-код контакта Jami</string>
+  <string name="qr_code_not_contact">Не QR-код контакта 蓝桥</string>
   <string name="contact_lists_save">Сохранить</string>
   <string name="new_group">Новая группа</string>
   <string name="ab_action_flipcamera">Переключить камеру</string>
@@ -167,15 +167,15 @@
   <string name="ringtone_error_size_too_big">Этот файл слишком большой. Максимальный размер %1$d Кб.</string>
   <string name="ringtone_custom_prompt">Установить свою мелодию</string>
   <string name="ringtone_custom_label">Настраиваемый</string>
-  <string name="ringtone_jami_tones">Мелодии звонка Jami</string>
+  <string name="ringtone_jami_tones">Мелодии звонка 蓝桥</string>
   <!--Read contacts permission-->
-  <string name="permission_dialog_read_contacts_message">Jami необходимо получить доступ к \"Чтению контактов\". Включите его в настройках устройства, чтобы использовать эту функцию.</string>
+  <string name="permission_dialog_read_contacts_message">蓝桥 необходимо получить доступ к \"Чтению контактов\". Включите его в настройках устройства, чтобы использовать эту функцию.</string>
   <!--Write call log permission-->
-  <string name="permission_dialog_write_call_log_message">Jami необходимо разрешение «Запись в журнал звонков». Включите его в настройках устройства, чтобы использовать эту функцию.</string>
+  <string name="permission_dialog_write_call_log_message">蓝桥 необходимо разрешение «Запись в журнал звонков». Включите его в настройках устройства, чтобы использовать эту функцию.</string>
   <!--Post notifications permission-->
   <string name="permission_dialog_post_notifications_title">Разрешить уведомления</string>
-  <string name="permission_dialog_post_notifications_message">Jami требуется разрешение на уведомления, чтобы оповещать вас о входящих вызовах и сообщениях, даже когда приложение работает в фоне. Без него вы можете пропускать вызовы.</string>
-  <string name="permission_dialog_post_notifications_blocked_message">Уведомления для Jami отключены. Без них вы будете пропускать входящие вызовы и сообщения. Включите уведомления для Jami в настройках устройства.</string>
+  <string name="permission_dialog_post_notifications_message">蓝桥 требуется разрешение на уведомления, чтобы оповещать вас о входящих вызовах и сообщениях, даже когда приложение работает в фоне. Без него вы можете пропускать вызовы.</string>
+  <string name="permission_dialog_post_notifications_blocked_message">Уведомления для 蓝桥 отключены. Без них вы будете пропускать входящие вызовы и сообщения. Включите уведомления для 蓝桥 в настройках устройства.</string>
   <string name="permission_dialog_open_settings">Открыть настройки</string>
   <string name="permission_dialog_later">Позже</string>
   <!--QRCode Scan-->
@@ -237,7 +237,7 @@
   <string name="video_not_found">Видеофайл не найден</string>
   <string name="conversation_preference_color">Цвет беседы</string>
   <string name="conversation_preference_emoji">Эмоджи беседы</string>
-  <string name="conversation_type_contact">Контакт Jami</string>
+  <string name="conversation_type_contact">Контакт 蓝桥</string>
   <string name="conversation_type_private">Приватная</string>
   <string name="conversation_type_group">Группа</string>
   <string name="conversation_contact_invited">%1$sбыл(а) приглашен(а) присоединиться к беседе.</string>
@@ -288,11 +288,11 @@
   <string name="prompt_new_password">Новый пароль</string>
   <string name="prompt_new_password_optional">Новый пароль (необязательно)</string>
   <string name="prompt_new_password_repeat">Подтвердите новый пароль</string>
-  <string name="account_create_title">Создать учетную запись Jami</string>
+  <string name="account_create_title">Создать учетную запись 蓝桥</string>
   <string name="prompt_new_username">Введите новое имя пользователя</string>
   <string name="prompt_hint_username">Имя пользователя</string>
-  <string name="help_password_choose">Выберите надёжный пароль, который вы сможете запомнить, чтобы защитить ваш аккаунт Jami.</string>
-  <string name="help_password_enter">Введите основной пароль аккаунта Jami.</string>
+  <string name="help_password_choose">Выберите надёжный пароль, который вы сможете запомнить, чтобы защитить ваш аккаунт 蓝桥.</string>
+  <string name="help_password_enter">Введите основной пароль аккаунта 蓝桥.</string>
   <string name="help_server_enter">Введите URL сервера управления.</string>
   <string name="pin_copied">Код аутентификации скопирован в буфер обмена.</string>
   <string name="copied_clipboard">Скопировано в буфер обмена.</string>
@@ -324,7 +324,7 @@
   <string name="devices">Привязанные устройства</string>
   <string name="total_devices">Всего устройств:</string>
   <!--Share fragment-->
-  <string name="share_message">Отсканируйте этот код Jami</string>
+  <string name="share_message">Отсканируйте этот код 蓝桥</string>
   <string name="share_message_no_account">Выберите аккаунт, которым хотите поделиться.</string>
   <string name="share_your_account_information">Поделиться информацией</string>
   <string name="share_contact_information">Поделиться контактной информацией</string>
@@ -416,8 +416,8 @@
   <string name="speech_recogniton_unavailable">Распознавание речи недоступно.</string>
   <string name="audio_permission_rationale_title">Требуется разрешение на аудио</string>
   <string name="camera_permission_rationale_title">Требуется разрешение на использование камеры</string>
-  <string name="audio_permission_rationale_message">Для использования функций преобразования речи в текст и записи звука Jami требуется разрешение на использование микрофона. Оно будет запрошено на следующем шаге.</string>
-  <string name="camera_permission_rationale_message">Для записи видео и осуществления видеозвонков Jami требуется разрешение камеры. Оно будет запрошено на следующем шаге.</string>
+  <string name="audio_permission_rationale_message">Для использования функций преобразования речи в текст и записи звука 蓝桥 требуется разрешение на использование микрофона. Оно будет запрошено на следующем шаге.</string>
+  <string name="camera_permission_rationale_message">Для записи видео и осуществления видеозвонков 蓝桥 требуется разрешение камеры. Оно будет запрошено на следующем шаге.</string>
   <string name="unable_to_start_recorder">Невозможно начать запись звука.</string>
   <string name="error_sharing_file">При обмене файлом произошла ошибка.</string>
   <string name="error_opening_file">Произошла ошибка при открытии файла.</string>
@@ -476,7 +476,7 @@
   <string name="picker_btn">Выбрать контакты</string>
   <string name="picker_search_hint">Найти контакты</string>
   <string name="no_contact_to_add">У вас нет контактов для добавления</string>
-  <string name="bottomsheet_contact">Контакт Jami\n%1$s</string>
+  <string name="bottomsheet_contact">Контакт 蓝桥\n%1$s</string>
   <string name="bottomsheet_block">Блокировать участника</string>
   <string name="bottomsheet_unblock">Разблокировать участника</string>
   <string name="error_open_no_app_found">Не найдено приложения для обработки этого файла: %1$s</string>
@@ -484,11 +484,11 @@
   <string name="group_admin">Админ</string>
   <string name="group_member_blocked">Заблокирован</string>
   <string name="group_member_invited">Приглашен(а)</string>
-  <string name="share_contact_intent_title">Добавьте этот контакт в Jami!</string>
-  <string name="share_contact_intent_body">Вы можете добавить этот контакт “%1$s” на распределенную коммуникационную платформу Jami: %2$s</string>
+  <string name="share_contact_intent_title">Добавьте этот контакт в 蓝桥!</string>
+  <string name="share_contact_intent_body">Вы можете добавить этот контакт “%1$s” на распределенную коммуникационную платформу 蓝桥</string>
   <!--JamiId-->
-  <string name="jami_id_copy">Скопировать Jami ID</string>
-  <string name="jami_id_share">Поделиться Jami ID</string>
+  <string name="jami_id_copy">Скопировать 蓝桥 ID</string>
+  <string name="jami_id_share">Поделиться 蓝桥 ID</string>
   <string name="jami_id_validate">Зарегистрировать имя пользователя</string>
   <string name="jami_id_available">Имя пользователя доступно.</string>
   <string name="jami_id_not_available">Имя пользователя недоступно.</string>
@@ -496,8 +496,8 @@
   <string name="jami_id_looking_for_availability">Проверка наличия имени пользователя…</string>
   <string name="jami_id_choose_username">Выберите имя пользователя</string>
   <!--WelcomeJami-->
-  <string name="welcome_jami_title">Добро пожаловать в Jami</string>
-  <string name="welcome_jami_description">Поделитесь своим идентификатором Jami, чтобы с вами было проще связаться!</string>
+  <string name="welcome_jami_title">Добро пожаловать в 蓝桥</string>
+  <string name="welcome_jami_description">Поделитесь своим идентификатором 蓝桥, чтобы с вами было проще связаться!</string>
   <!--Conversation details-->
   <string name="details">Подробности</string>
   <string name="secure_p2p_connection">Безопасное одноранговое соединение</string>
@@ -508,7 +508,7 @@
   <string name="show_certificate">Показать сертификат</string>
   <string name="mute_conversation">Отключить звук в беседе</string>
   <!--Donation-->
-  <string name="donation_card_description">Если вам нравится использовать Jami и вы верите в нашу миссию, не хотите ли сделать пожертвование?</string>
+  <string name="donation_card_description">Если вам нравится использовать 蓝桥 и вы верите в нашу миссию, не хотите ли сделать пожертвование?</string>
   <string name="donation_card_not_now">Не сейчас</string>
   <string name="donation_donate">Пожертвование</string>
   <string name="donation_setting_title">Напоминание пожертвования</string>
@@ -580,11 +580,11 @@
   <string name="notif_channel_peer_tunnel">Общие сервисы</string>
   <string name="notif_channel_peer_tunnel_descr">Отображается, когда туннели одноранговых служб активны в фоновом режиме.</string>
   <string name="notif_peer_tunnel_title">Общие службы активны</string>
-  <string name="notif_peer_tunnel_text">Jami поддерживает ваши служебные соединения активными в фоновом режиме</string>
+  <string name="notif_peer_tunnel_text">蓝桥 поддерживает ваши служебные соединения активными в фоновом режиме</string>
   <string name="notif_peer_tunnel_stop_all">Остановить все</string>
   <!--Exposed/Hosted services-->
   <string name="shared_services_settings_title">Общие сервисы</string>
-  <string name="shared_services_settings_description">Предоставить локальные службы пользователям Jami</string>
+  <string name="shared_services_settings_description">Предоставить локальные службы пользователям 蓝桥</string>
   <string name="shared_services_empty">Службы не настроены</string>
   <string name="shared_services_add">Добавить службу</string>
   <string name="shared_services_add_title">Добавить общую службу</string>
@@ -599,7 +599,7 @@
   <string name="shared_services_port_invalid">Порт должен быть от 1 до 65535</string>
   <string name="shared_services_port">Порт: %d</string>
   <string name="shared_services_no_description">Нет описания</string>
-  <string name="shared_services_empty_subtitle">Делитесь локальными файлами или службами с пользователями Jami</string>
+  <string name="shared_services_empty_subtitle">Делитесь локальными файлами или службами с пользователями 蓝桥</string>
   <string name="shared_services_more_options">Дополнительные опции</string>
   <string name="shared_services_open_in_browser">Открыть в браузере</string>
   <string name="shared_services_disconnect_all">Отключить все</string>

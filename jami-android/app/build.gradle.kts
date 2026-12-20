@@ -15,16 +15,19 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val lanqiaoPackage = "io.github.yujifei.lanqiao"
+
 android {
     namespace = "cx.ring"
     compileSdk = 37
     buildToolsVersion = "37.0.0"
     ndkVersion = "30.0.16248370"
     defaultConfig {
+        applicationId = lanqiaoPackage
         minSdk = 26
         targetSdk = 37
-        versionCode = 511
-        versionName = "20261208-03-LanQiao"
+        versionCode = 517
+        versionName = "20261208-09-LanQiao"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
@@ -37,7 +40,7 @@ android {
                     "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON",
                     "-DJAMI_JNI=ON",
                     "-DJAMI_JNI_PACKAGEDIR="+rootProject.projectDir.resolve("libjamiclient/src/main/java"),
-                    "-DJAMI_DATADIR=/data/data/$namespace/files",
+                    "-DJAMI_DATADIR=/data/data/$lanqiaoPackage/files",
                 )
             }
             ndk {

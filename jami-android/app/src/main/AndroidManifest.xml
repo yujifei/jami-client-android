@@ -383,9 +383,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data
-                    android:host="cx.ring"
+                    android:host="${applicationId}"
                     android:path="/home"
-                    android:scheme="jamitv" />
+                    android:scheme="lanqiaotv" />
             </intent-filter>
         </activity>
 
@@ -456,7 +456,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:supportsPictureInPicture="true"
             android:theme="@style/AppTheme">
             <intent-filter>
-                <action android:name="cx.ring.action.CALL" />
+                <action android:name="${applicationId}.action.CALL" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -466,7 +466,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:exported="false"
             android:theme="@style/AppTheme">
             <intent-filter>
-                <action android:name="cx.ring.action.CALL" />
+                <action android:name="${applicationId}.action.CALL" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -482,9 +482,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data
-                    android:host="cx.ring"
+                    android:host="${applicationId}"
                     android:pathPrefix="/conversation/"
-                    android:scheme="jamitv" />
+                    android:scheme="lanqiaotv" />
             </intent-filter>
         </activity>
         <activity
@@ -498,7 +498,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="cx.ring.file_provider"
+            android:authorities="${applicationId}.file_provider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

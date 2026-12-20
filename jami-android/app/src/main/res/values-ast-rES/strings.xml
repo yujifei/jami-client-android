@@ -8,16 +8,16 @@
   <string name="delete_conversation_confirmation">¿Tas seguru de querer desaniciar esta conversación?</string>
   <string name="acc_profile_photo_capture">Sacar fotografía</string>
   <string name="view_switch_camera">Camudar cámara</string>
-  <string name="sponsor_section">Jami ye software llibre desendolcáu y sofitáu por</string>
+
   <string name="copyright_section">El derechu d\'autor</string>
   <string name="contribute_section">Contribuyir</string>
   <string name="version_section">Versión</string>
   <string name="no_browser_app_installed">Nun s\'atopó nengún navegador web. Instala uno pa ver esta páxina.</string>
   <string name="website_chooser_title">Ver web usando...</string>
   <string name="license">El software ye proporcionáu \"como ye\", ensin garantía de nengún tipu.</string>
-  <string name="description">Jami ye un software llibre pa la comunicación universal que respeta les llibertaes y la privacidá de los sos usuarios.</string>
+  <string name="description">蓝桥 ye un software llibre pa la comunicación universal que respeta les llibertaes y la privacidá de los sos usuarios.</string>
   <string name="credits">Créditos</string>
-  <string name="pip_title">Conferencia Jami</string>
+  <string name="pip_title">Conferencia 蓝桥</string>
   <string name="call_service_description">Esta función ye necesaria pa caltener les sos llamadas en primer plano.</string>
   <string name="data_transfer_service_description">Esta función ye necesaria pa mostrar notificaciones persistentes mientres les transferencies de archivos.</string>
   <!--About dialog-->
@@ -40,7 +40,7 @@
   <string name="menu_item_account_settings">Configuración de cuenta</string>
   <string name="menu_item_extension_list">Axustes d\'extensiones</string>
   <string name="menu_item_share">Compartir la mio cuenta</string>
-  <string name="menu_item_about">Sobre Jami</string>
+  <string name="menu_item_about">Sobre 蓝桥</string>
   <string name="video_setting_title">Axustes de video</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Marcar númberu</string>
@@ -77,7 +77,7 @@
   <string name="notif_channel_background_service_descr">Permite recibir llamadas y mensaxes en cualquier momentu.</string>
   <string name="notif_group_calls">Les llamadas</string>
   <string name="notif_inprogress_group_call">Llamada en progresu</string>
-  <string name="notif_background_service">Jami ta executándose en segundu planu</string>
+  <string name="notif_background_service">蓝桥 ta executándose en segundu planu</string>
   <string name="notif_mark_as_read">Marca como se lee</string>
   <string name="notif_dismiss">Disposición</string>
   <string name="notif_reply">Respuesta</string>
@@ -87,7 +87,7 @@
   <string name="notif_sync_title">La sincronización de datos...</string>
   <string name="notif_location_title">Compartir la ubicación col %1$s</string>
   <string name="notif_channel_reconnect">Sincronización en segundu planu</string>
-  <string name="notif_reconnect_title">Jami ta sincronizándose</string>
+  <string name="notif_reconnect_title">蓝桥 ta sincronizándose</string>
   <string name="location_share_contact">%1$s comparte la so ubicación con ti</string>
   <string name="notif_location_multi_title">Compartir la ubicación con %1$d contactos</string>
   <string name="notif_location_remaining">%1$d minutos restantes</string>
@@ -108,7 +108,7 @@
   <string name="hist_out_call">Llamada saliente de %1$s</string>
   <string name="call_duration">Duró %s</string>
   <string name="call_on_hold">La llamada ta n\'espera</string>
-  <string name="start_error_title">Nun se pudo aniciar Jami</string>
+  <string name="start_error_title">Nun se pudo aniciar 蓝桥</string>
   <string name="action_call_accept">Aceutar llamada</string>
   <string name="action_call_accept_audio">Aceutar con audio</string>
   <string name="action_call_accept_video">Aceutar con video</string>
@@ -129,7 +129,7 @@
   <string name="write_a_message">Escribir mensaxe</string>
   <string name="scan_qr">Escaniar códigu QR</string>
   <string name="qr_code">Códigu QR</string>
-  <string name="qr_code_not_contact">Non ye un códigu QR de Jami</string>
+  <string name="qr_code_not_contact">Non ye un códigu QR de 蓝桥</string>
   <string name="contact_lists_save">Grabar</string>
   <string name="ab_action_flipcamera">Voltiar cámara</string>
   <string name="ab_action_hidepreview">Esconder vista previa</string>
@@ -158,7 +158,7 @@
   <string name="ringtone_error_size_too_big">El tamañu máximu ye %1$dkB.</string>
   <string name="ringtone_custom_prompt">Establecer un tonu de soníu personalizáu</string>
   <string name="ringtone_custom_label">La personalidá</string>
-  <string name="ringtone_jami_tones">Tonos de llamada de Jami</string>
+  <string name="ringtone_jami_tones">Tonos de llamada de 蓝桥</string>
   <!--Read contacts permission-->
   <!--Write call log permission-->
   <!--Post notifications permission-->
@@ -213,7 +213,7 @@
   <string name="conversation_reply_you">Tú</string>
   <string name="conversation_preference_color">El color de la conversación</string>
   <string name="conversation_preference_emoji">Emoji de conversación</string>
-  <string name="conversation_type_contact">El contautu Jami</string>
+  <string name="conversation_type_contact">El contautu 蓝桥</string>
   <string name="conversation_type_private">Privada</string>
   <string name="conversation_type_group">Grupu</string>
   <string name="conversation_search_hint">La conversación de busca</string>
@@ -230,11 +230,11 @@
   <string name="prompt_new_password">Nueva contraseña</string>
   <string name="prompt_new_password_optional">Nueva contraseña (opcional)</string>
   <string name="prompt_new_password_repeat">Confirmar la contraseña nueva</string>
-  <string name="account_create_title">Crear cuenta Jami</string>
+  <string name="account_create_title">Crear cuenta 蓝桥</string>
   <string name="prompt_new_username">Introducir un nuevu nome d\' usuariu</string>
   <string name="prompt_hint_username">Nombre d\'usuariu</string>
-  <string name="help_password_choose">Escueye una contraseña fuerte que recordar pa protexer la so cuenta Jami.</string>
-  <string name="help_password_enter">Entra la contraseña principal de la cuenta Jami.</string>
+  <string name="help_password_choose">Escueye una contraseña fuerte que recordar pa protexer la so cuenta 蓝桥.</string>
+  <string name="help_password_enter">Entra la contraseña principal de la cuenta 蓝桥.</string>
   <string name="help_server_enter">Introduza la URL del servidor de xestión.</string>
   <string name="wizard_next">El siguiente</string>
   <string name="wizard_back">El so fíu, el so fíu,</string>
@@ -261,7 +261,7 @@
   <string name="devices">Dispositivos enllazaos</string>
   <string name="total_devices">Total de los dispositivos: </string>
   <!--Share fragment-->
-  <string name="share_message">Esta escarnación del códigos con Jami</string>
+  <string name="share_message">Esta escarnación del códigos con 蓝桥</string>
   <string name="share_message_no_account">Por favor, seleccione una cuenta pa compartir.</string>
   <string name="share_your_account_information">Compartir les mies informaciones de contacto</string>
   <string name="share_contact_information">Compartir información de contautu</string>
@@ -378,13 +378,13 @@
   <string name="dialog_hint_description">Descripción</string>
   <string name="picker_title">Seleccionar contactos</string>
   <string name="picker_btn">Seleccionar contactos</string>
-  <string name="bottomsheet_contact">Contactar con Jami\n%1$s</string>
+  <string name="bottomsheet_contact">Contactar con 蓝桥\n%1$s</string>
   <string name="group_member_invited">Convidaos</string>
   <!--JamiId-->
   <string name="jami_id_validate">Registrar nome d\' usuariu</string>
   <string name="jami_id_choose_username">Escueye un nome d\' usuariu</string>
   <!--WelcomeJami-->
-  <string name="welcome_jami_title">Bienveníu a Jami.</string>
+  <string name="welcome_jami_title">Bienveníu a 蓝桥.</string>
   <!--Conversation details-->
   <string name="details">Detalles</string>
   <string name="Private">Privada</string>

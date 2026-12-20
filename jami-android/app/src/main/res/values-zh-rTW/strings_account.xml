@@ -8,7 +8,7 @@
   <string name="account_selection">選擇帳號</string>
   <string name="add_ring_account_title">新增帳號</string>
   <string name="add_sip_account_title">新增 SIP 帳號</string>
-  <string name="ring_account_default_name">Jami 帳號 %1$s</string>
+  <string name="ring_account_default_name">蓝桥帳號 %1$s</string>
   <string name="account_creation_error">建立帳號時發生錯誤</string>
   <string name="prompt_alias">別名</string>
   <string name="prompt_hostname">主機名稱</string>
@@ -28,7 +28,7 @@
   如此作法只能撥打和接聽 IP 通話。 
   您可以稍後編輯該帳號。</string>
   <string name="account_type_ip2ip">IP 帳號</string>
-  <string name="help_ring">Jami 帳號讓您可以在完全分散式的網路中安全地點對點連絡他人。</string>
+  <string name="help_ring">蓝桥帳號讓您可以在完全分散式的網路中安全地點對點連絡他人。</string>
   <string name="help_sip_title">新增 SIP 帳號</string>
   <string name="help_sip">調整設定現存的 SIP 帳號</string>
   <string name="create_sip_account">調整設定 SIP 帳號</string>
@@ -157,27 +157,27 @@
   <string name="account_export_file_summary">將您的帳號備份到裝置，以便之後能夠還原。</string>
   <string name="account_export_end_decryption_message">密碼不正確。請重試使用正確的密碼。</string>
   <string name="account_enter_password">輸入密碼</string>
-  <string name="account_share_body">聯絡我可使用 “%1$s” ，在 Jami 分散式通訊平臺： %2$s</string>
-  <string name="account_share_body_with_username">聯絡我可以使用 “%1$s” 或我所公開的使用者名稱 “%2$s” ，在 Jami 分散式通訊平臺%3$s</string>
-  <string name="account_contact_me">聯絡我 在 Jami 平台上！</string>
+  <string name="account_share_body">在蓝桥搜尋「%1$s」即可聯絡我。</string>
+  <string name="account_share_body_with_username">在蓝桥搜尋「%1$s」或「%2$s」即可聯絡我。</string>
+  <string name="account_contact_me">聯絡我 在蓝桥平台上！</string>
   <string name="update_account">更新帳號</string>
-  <string name="account_migration">您的 Jami 帳號可以更新。\n請輸入您的密碼。</string>
-  <string name="ring_account">Jami 帳號</string>
+  <string name="account_migration">您的蓝桥帳號可以更新。\n請輸入您的密碼。</string>
+  <string name="ring_account">蓝桥帳號</string>
   <string name="sip_account">SIP 帳號</string>
   <string name="ring_account_identity">身份</string>
   <string name="account_migration_title_dialog">帳號遷移</string>
   <string name="account_migration_message_dialog">您的帳號需要更新。想要前往帳號管理介面進行操作嗎？</string>
   <string name="account_update_needed">需要更新</string>
   <string name="account_cannot_be_found_title">找無帳號</string>
-  <string name="account_cannot_be_found_message">在 Jami 網路上找無帳號。請確定它是自現有裝置上的 Jami 匯出的，且提供的憑證是正確的。</string>
+  <string name="account_cannot_be_found_message">在蓝桥網路上找無帳號。請確定它是自現有裝置上的蓝桥匯出的，且提供的憑證是正確的。</string>
   <string name="jams_account_cannot_be_found_message">連線帳號時發生錯誤。請檢查憑證，然後重試。</string>
   <string name="account_sip_cannot_be_registered_message">您可以繼續帳號建立程序，或是在這裡編輯您的資訊。稍後仍可在帳號設定中編輯。</string>
   <string name="account_no_network_title">網路錯誤</string>
-  <string name="account_no_network_message">無法新增帳號，因為 Jami 無法連線到分散式網路。檢查您裝置的連線狀態。</string>
+  <string name="account_no_network_message">無法新增帳號，因為蓝桥無法連線到分散式網路。檢查您裝置的連線狀態。</string>
   <string name="account_device_added_title">已經新增裝置至帳號中</string>
-  <string name="account_device_added_message">您已經在此裝置上成功設定 Jami 帳號。</string>
+  <string name="account_device_added_message">您已經在此裝置上成功設定蓝桥帳號。</string>
   <string name="account_device_updated_title">已經更新帳號中的裝置</string>
-  <string name="account_device_updated_message">您的 Jami 帳號已經更新成功。</string>
+  <string name="account_device_updated_message">您的蓝桥帳號已經更新成功。</string>
   <string name="account_cannot_be_updated_message">無法更新帳號裝置。請檢查您的密碼。</string>
   <string name="account_sip_success_title">SIP 帳號已經註冊</string>
   <string name="account_sip_success_message">SIP 帳號已經註冊成功。</string>
@@ -187,7 +187,7 @@
   <string name="account_tv_advance_settings_header">進階設定</string>
   <string name="account_tv_add_contact">新增聯絡人</string>
   <string name="account_tv_advanced_settings">變更進階設定</string>
-  <string name="account_tv_about">關於 Jami</string>
+  <string name="account_tv_about">關於蓝桥</string>
   <string name="tv_about_version">版本</string>
   <string name="tv_about_license">授權</string>
   <string name="tv_about_author">版權</string>
@@ -195,7 +195,7 @@
   <string name="account_link_device">自其他裝置連結</string>
   <string name="account_link_button">自網路連結</string>
   <string name="account_link_archive_button">自備份連結</string>
-  <string name="account_new_button">建立 Jami 帳號</string>
+  <string name="account_new_button">建立蓝桥帳號</string>
   <string name="account_link_export_button">連結新裝置</string>
   <string name="account_link_show_button">顯示 %d 更多已經連結的裝置</string>
   <string name="account_link_hide_button">隱藏已經連結的裝置</string>
@@ -231,9 +231,9 @@
   <string name="account_status_offline">離線</string>
   <string name="account_status_error">錯誤</string>
   <!--Create account-->
-  <string name="account_creation_home">歡迎使用 Jami</string>
+  <string name="account_creation_home">歡迎使用蓝桥</string>
   <string name="account_creation_profile">建立您的個人資訊</string>
-  <string name="account_creation_ring">建立自己的 Jami 帳號</string>
+  <string name="account_creation_ring">建立自己的蓝桥帳號</string>
   <string name="account_sip_cannot_be_registered">無法註冊帳號</string>
   <!--Edit profile-->
   <string name="account_edit_profile">修改個人資訊</string>
@@ -245,7 +245,7 @@
   <string name="revoke_device_wait_title">請等待…</string>
   <string name="revoke_device_wait_message">進行撤銷裝置</string>
   <string name="rename_device_title">重新命名此裝置</string>
-  <string name="rename_device_message">輸入裝置名稱以能識別此裝置於您的 Jami 帳號中</string>
+  <string name="rename_device_message">輸入裝置名稱以能識別此裝置於您的蓝桥帳號中</string>
   <string name="rename_device_button">重新命名裝置</string>
   <string name="account_rename_device_hint">選擇新裝置名稱</string>
   <string name="account_device_name_empty">裝置名稱不可空白。</string>
@@ -256,28 +256,28 @@
   <string name="account_device_id">裝置 ID</string>
   <!--Link a new device-->
   <string name="error_format_not_supported">不支援此格式。</string>
-  <string name="account_link_info">在新裝置上的 Jami 應用程式中，掃瞄二維條碼或手動輸入驗證碼。</string>
+  <string name="account_link_info">在新裝置上的蓝桥應用程式中，掃瞄二維條碼或手動輸入驗證碼。</string>
   <string name="account_link_device_title">連結新裝置</string>
   <string name="account_link_password">該帳號採用密碼加密，請輸入密碼以生成驗證碼。</string>
   <string name="account_link_generate_button">生成</string>
   <string name="account_link_time_valid">驗證碼將會失效： %1$秒。</string>
-  <string name="account_link_device_info">選擇〔連結新裝置〕自其他 Jami 應用程式，以顯示二維條碼或驗證碼。</string>
+  <string name="account_link_device_info">選擇〔連結新裝置〕自其他蓝桥應用程式，以顯示二維條碼或驗證碼。</string>
   <string name="account_generate_export_device">在其他裝置上</string>
-  <string name="account_generate_export_info">安裝並啟動 Jami。選擇〔自其他裝置匯入〕，並掃瞄二維條碼。或手動輸入 PIN 碼。</string>
+  <string name="account_generate_export_info">安裝並啟動蓝桥。選擇〔自其他裝置匯入〕，並掃瞄二維條碼。或手動輸入 PIN 碼。</string>
   <string name="content_description_qr_generated">帳號二維條碼</string>
   <string name="account_generate_export_invalid">驗證碼已經失效。\n請輸入密碼並生成新的驗證碼以連線新裝置。</string>
   <string name="account_generate_export_invalid_two">驗證碼已經失效。\n請生成新的驗證碼以連線新裝置。</string>
   <string name="help_pin_info">若帳號為密碼加密，則此步驟必填。</string>
   <string name="account_link_device_button">連線</string>
   <!--Biometry-->
-  <string name="account_biometry_auth_title">解鎖 Jami 帳號</string>
+  <string name="account_biometry_auth_title">解鎖蓝桥帳號</string>
   <string name="account_biometry_auth_message">使用生物特徵解鎖自己的帳號</string>
   <string name="account_biometry_enroll_title">使用生物特徵識別？</string>
   <string name="account_biometry_enroll_message">您的裝置支援安全性生物特徵識別。
-生物特徵或裝置身份驗證是本機解鎖 Jami 帳號的快速方法。您仍然可以使用自己的密碼。</string>
+生物特徵或裝置身份驗證是本機解鎖蓝桥帳號的快速方法。您仍然可以使用自己的密碼。</string>
   <string name="account_biometry_enroll_accept">使用生物特徵</string>
   <string name="no_thanks">否，謝謝</string>
-  <string name="account_biometry_enroll_auth_title">為您的 Jami 帳號新增身份驗證</string>
+  <string name="account_biometry_enroll_auth_title">為您的蓝桥帳號新增身份驗證</string>
   <string name="account_biometry_enroll_auth_message">新增安全生物特徵或裝置身份驗證作為密碼的替代方案</string>
   <string name="account_auth_error">身份驗證錯誤： %1$s</string>
   <string name="account_auth_success">身份驗證成功</string>

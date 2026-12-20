@@ -11,7 +11,7 @@
   <string name="pref_category_extensions">افزونه‌ها</string>
   <string name="pref_category_video_settings">تنظیمات پیشرفته ویدیو</string>
   <string name="pref_mobileData_title">داده همراه</string>
-  <string name="pref_mobileData_summary">اجازه فعالیت جمی روی شبکه‌های 3G و LTE، علاوه بر وای‌فای</string>
+  <string name="pref_mobileData_summary">اجازه فعالیت 蓝桥 روی شبکه‌های 3G و LTE، علاوه بر وای‌فای</string>
   <string name="pref_pushNotifications_title">اعلان‌های پرتابی</string>
   <string name="pref_pushNotifications_summary">استفاده از سرورهای گوگل برای دریافت تماس‌ها/پیام‌ها در پس‌زمینه</string>
   <string name="pref_unifiedPush_summary">استفاده از یک سرویس UnifiedPush برای اجازه دریافت تماس ها/رساله ها در پس زمینه</string>
@@ -26,10 +26,10 @@
   <string name="pref_videoResolution_summary">انتخاب وضوح پیش‌فرض ویدیوی خروجی</string>
   <string name="pref_systemContacts_title">استفاده از مخاطبان سیستم</string>
   <string name="pref_systemContacts_summary">استفاده از مخاطبان سیستم برای نمایش جزییات تماس‌گیرنده.</string>
-  <string name="pref_systemDialer_title">انجام تماس‌های سیستم با استفاده از جمی</string>
-  <string name="pref_systemDialer_summary">استفاده از جمی برای انجام تماس‌های سیستم در صورت امکان.</string>
-  <string name="pref_startOnBoot_title">اجرای جمی هنگام راه‌اندازی</string>
-  <string name="pref_startOnBoot_summary">اجرای جمی در پس‌زمینه هنگام آغاز به کار سیستم.</string>
+  <string name="pref_systemDialer_title">انجام تماس‌های سیستم با استفاده از 蓝桥</string>
+  <string name="pref_systemDialer_summary">استفاده از 蓝桥 برای انجام تماس‌های سیستم در صورت امکان.</string>
+  <string name="pref_startOnBoot_title">اجرای 蓝桥 هنگام راه‌اندازی</string>
+  <string name="pref_startOnBoot_summary">اجرای 蓝桥 در پس‌زمینه هنگام آغاز به کار سیستم.</string>
   <string name="pref_clearHistory_title">پاک‌سازی تاریخچه</string>
   <string name="pref_notification_title">قابلیت مشاهده اعلان</string>
   <string name="pref_notification_summary">قابلیت مشاهده اعلان‌های برنامه را در صفحه قفل تنظیم کنید</string>
@@ -37,7 +37,7 @@
   <string name="pref_blackList_summary">لیست مسدودی خود را بررسی کنید.</string>
   <string name="pref_delete_account_title">حذف حساب</string>
   <string name="pref_newGroup_title">چت گروهی را فعال کن</string>
-  <string name="pref_newGroup_summary">ایجاد گروه در جمی را فعال کن</string>
+  <string name="pref_newGroup_summary">ایجاد گروه در 蓝桥 را فعال کن</string>
   <string name="pref_logs_title">گزارش‌های عیب‌یابی</string>
   <string name="pref_logs_summary">نتظیمات گزارش عیب‌یابی را باز کن</string>
   <string name="pref_logs_start">شروع گزارش‌گیری</string>

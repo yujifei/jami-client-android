@@ -11,7 +11,7 @@
   <string name="pref_category_extensions">الإضافات</string>
   <string name="pref_category_video_settings">إعدادات فيديو متقدمة</string>
   <string name="pref_mobileData_title">بيانات هاتف</string>
-  <string name="pref_mobileData_summary">السماح لـ جامي باستخدام شبكات 3G/LTE بالإضافة لـ Wi-Fi</string>
+  <string name="pref_mobileData_summary">السماح لـ 蓝桥 باستخدام شبكات 3G/LTE بالإضافة لـ Wi-Fi</string>
   <string name="pref_pushNotifications_title">الإشعارات المنبثقة</string>
   <string name="pref_pushNotifications_summary">استخدام خدمات غوغل للسماح باستقبال المكالمات والرسائل في الخلفية</string>
   <string name="pref_unifiedPush_summary">استخدام خدمة UnifiedPush للسماح باستقبال المكالمات/ الرسائل في الخلفية</string>
@@ -26,10 +26,10 @@
   <string name="pref_videoResolution_summary">تحديد دقة الفيديو الصادرة الافتراضية</string>
   <string name="pref_systemContacts_title">استخدام جهات إتصال النظام</string>
   <string name="pref_systemContacts_summary">استخدام جهات إتصال النظام لإظهار تفاصيل المتصل.</string>
-  <string name="pref_systemDialer_title">إجراء مكالمات النظام باستخدام جامي</string>
-  <string name="pref_systemDialer_summary">استخدم جامي لإجراء مكالمات النظام عند الإمكان.</string>
-  <string name="pref_startOnBoot_title">بدء جامي عند بدء تشغيل الجهاز</string>
-  <string name="pref_startOnBoot_summary">تشغيل جامي في الخلفية عندما يبدأ النظام</string>
+  <string name="pref_systemDialer_title">إجراء مكالمات النظام باستخدام 蓝桥</string>
+  <string name="pref_systemDialer_summary">استخدم 蓝桥 لإجراء مكالمات النظام عند الإمكان.</string>
+  <string name="pref_startOnBoot_title">بدء 蓝桥 عند بدء تشغيل الجهاز</string>
+  <string name="pref_startOnBoot_summary">تشغيل 蓝桥 في الخلفية عندما يبدأ النظام</string>
   <string name="pref_clearHistory_title">مسح المؤرخ</string>
   <string name="pref_notification_title">مرونة الإخطار</string>
   <string name="pref_notification_summary">حدد رؤية إشعارات التطبيق على شاشة القفل.</string>
@@ -37,7 +37,7 @@
   <string name="pref_blackList_summary">تحقق من قائمة الحظر.</string>
   <string name="pref_delete_account_title">حذف الحساب</string>
   <string name="pref_newGroup_title">تمكين الدردشة الجماعية</string>
-  <string name="pref_newGroup_summary">تمكين إنشاء مجموعات في جامي.</string>
+  <string name="pref_newGroup_summary">تمكين إنشاء مجموعات في 蓝桥.</string>
   <string name="pref_logs_title">سجلات التشخيص</string>
   <string name="pref_logs_summary">إعدادات سجل التشخيص المفتوحة</string>
   <string name="pref_logs_start">ابدأ في التسجيل</string>

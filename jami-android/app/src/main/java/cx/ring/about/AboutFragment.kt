@@ -36,12 +36,10 @@ class AboutFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
          FragAboutBinding.inflate(inflater, container, false).apply {
              release.text = getString(R.string.app_release, BuildConfig.VERSION_NAME)
-             logo.setOnClickListener { visitWebpage(getString(R.string.app_website)) }
              sflLogo.setOnClickListener { visitWebpage(getString(R.string.savoirfairelinux_website)) }
-             contributeContainer.setOnClickListener { visitWebpage(getString(R.string.app_website_contribute)) }
+             contributeContainer.visibility = View.GONE
              licenseContainer.setOnClickListener { visitWebpage(getString(R.string.gnu_license_website)) }
-             submitIssueContainer
-                 .setOnClickListener { visitWebpage(getString(R.string.submit_issue_link)) }
+             submitIssueContainer.visibility = View.GONE
              credits.setOnClickListener { creditsClicked() }
              toolbar.setNavigationOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
              binding = this

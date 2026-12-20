@@ -1260,8 +1260,8 @@ class CollabEditorActivity : AppCompatActivity() {
     companion object {
         private val TAG = CollabEditorActivity::class.simpleName!!
 
-        const val EXTRA_DOCUMENT_ID = "cx.ring.collab.DOCUMENT_ID"
-        const val EXTRA_DOCUMENT_NAME = "cx.ring.collab.DOCUMENT_NAME"
+        const val EXTRA_DOCUMENT_ID = cx.ring.BuildConfig.APPLICATION_ID + ".collab.DOCUMENT_ID"
+        const val EXTRA_DOCUMENT_NAME = cx.ring.BuildConfig.APPLICATION_ID + ".collab.DOCUMENT_NAME"
 
         /**
          * How long an exported copy is left where the receiving application can

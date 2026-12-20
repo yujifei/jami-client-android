@@ -17,5 +17,4 @@
 package net.jami.home
 
 interface HomeView {
-    fun showDonationReminder(show: Boolean = true)
 }

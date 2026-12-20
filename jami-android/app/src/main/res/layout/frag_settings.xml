@@ -46,22 +46,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:elevation="1dp"
         android:fitsSystemWindows="true">
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/donate_button"
-            android:layout_width="wrap_content"
-            android:layout_height="56dp"
-            android:layout_gravity="bottom|end"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginVertical="10dp"
-            android:outlineProvider="none"
-            android:text="@string/donation_donate"
-            android:textColor="@color/black"
-            android:visibility="gone"
-            app:backgroundTint="@color/donation_card_background_color"
-            app:cornerRadius="16dp"
-            app:icon="@drawable/baseline_favorite_24"
-            app:iconPadding="16dp"
-            app:iconTint="@color/donation_card_favorite_color" />
+
     </FrameLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -132,55 +117,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_centerVertical="true"/>
 
             </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/settings_donate_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:padding="@dimen/padding_large">
-
-                <ImageView
-                    android:id="@+id/donate_image"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    app:srcCompat="@drawable/baseline_favorite_24"
-                    app:tint="?attr/colorControlNormal"
-                    android:layout_marginEnd="32dp"/>
-
-                <TextView
-                    android:id="@+id/donate_title"
-                    style="@style/ListPrimary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:maxLines="3"
-                    android:singleLine="false"
-                    android:text="@string/donation_setting_title"
-                    android:layout_toEndOf="@id/donate_image"
-                    android:layout_marginEnd="16dp" />
-
-                <TextView
-                    style="@style/ListSecondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/donation_setting_description"
-                    android:layout_toEndOf="@id/donate_image"
-                    android:layout_marginEnd="16dp"
-                    android:layout_below="@id/donate_title"/>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/settings_donate_switch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:checked="true"
-                    android:layout_marginStart="16dp"
-                    android:layout_centerVertical="true"/>
-
-            </RelativeLayout>
-
 
             <!-- Contacts settings -->
 

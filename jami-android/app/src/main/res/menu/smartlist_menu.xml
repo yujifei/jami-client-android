@@ -33,12 +33,7 @@
                 app:iconTint="@color/icon_color"
                 app:showAsAction="ifRoom" />
 
-            <item
-                android:id="@+id/menu_donate"
-                android:icon="@drawable/baseline_favorite_24"
-                android:title="@string/donation_donate"
-                app:iconTint="@color/donation_card_favorite_color"
-                app:showAsAction="ifRoom" />
+
 
             <item
                 android:id="@+id/menu_about"

@@ -47,7 +47,6 @@ import cx.ring.settings.extensionssettings.ExtensionDetails
 import cx.ring.settings.extensionssettings.ExtensionPathPreferenceFragment
 import cx.ring.settings.extensionssettings.ExtensionSettingsFragment
 import cx.ring.settings.extensionssettings.ExtensionsListSettingsFragment
-import cx.ring.utils.ActionHelper.openJamiDonateWebPage
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import net.jami.daemon.JamiService
@@ -57,7 +56,6 @@ import net.jami.mvp.GenericView
 import net.jami.services.PreferencesService
 import net.jami.settings.SettingsPresenter
 import net.jami.settings.SettingsViewModel
-import net.jami.utils.DonationUtils
 
 @AndroidEntryPoint
 class SettingsFragment :
@@ -69,7 +67,6 @@ class SettingsFragment :
     }
     private var binding: FragSettingsBinding? = null
     private var currentSettings: Settings? = null
-    private var currentDonationSettings: DonationSettings? = null
     private var mIsRefreshingViewFromPresenter = true
     private var mNotificationVisibility = NOTIFICATION_PRIVATE
     private var mConnectivityMode: ConnectivityType = ConnectivityType.CUSTOM
@@ -89,17 +86,6 @@ class SettingsFragment :
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         FragSettingsBinding.inflate(inflater, container, false).apply {
-
-            if (DonationUtils.isDonationPeriod()) {
-                donateButton.visibility= View.VISIBLE
-                settingsDonateLayout.visibility = View.VISIBLE
-                donateButton.setOnClickListener {
-                    openJamiDonateWebPage(requireContext())
-                }
-                settingsDonateSwitch.setOnCheckedChangeListener { _, _ ->
-                    saveDonationSettings(binding!!)
-                }
-            }
 
             updateConnectionMode()
             settingsConnectivityMode.setOnClickListener {
@@ -186,7 +172,6 @@ class SettingsFragment :
                     .replace(R.id.fragment_container, content, VIDEO_SETTINGS_TAG)
                     .addToBackStack(VIDEO_SETTINGS_TAG).commit()
                 fragmentContainer.isVisible = true
-                donateButton.isVisible = false
                 backPressedCallback.isEnabled = true
             }
 
@@ -361,7 +346,6 @@ class SettingsFragment :
             .replace(R.id.fragment_container, content, VIDEO_SETTINGS_TAG)
             .addToBackStack(VIDEO_SETTINGS_TAG).commit()
         binding.fragmentContainer.isVisible = true
-        binding.donateButton.isVisible = false
         backPressedCallback.isEnabled = true
     }
 
@@ -374,7 +358,6 @@ class SettingsFragment :
             .replace(R.id.fragment_container, content, EXTENSIONS_LIST_SETTINGS_TAG)
             .addToBackStack(EXTENSIONS_LIST_SETTINGS_TAG).commit()
         binding.fragmentContainer.isVisible = true
-        binding.donateButton.isVisible = false
         backPressedCallback.isEnabled = true
     }
 
@@ -387,7 +370,6 @@ class SettingsFragment :
             .replace(R.id.fragment_container, content, SHARED_SERVICES_SETTINGS_TAG)
             .addToBackStack(SHARED_SERVICES_SETTINGS_TAG).commit()
         binding.fragmentContainer.isVisible = true
-        binding.donateButton.isVisible = false
         backPressedCallback.isEnabled = true
     }
 
@@ -434,7 +416,6 @@ class SettingsFragment :
         childFragmentManager.popBackStackImmediate()
         if (childFragmentManager.backStackEntryCount == 0) {
             val binding = binding ?: return
-            binding.donateButton.isVisible = DonationUtils.isDonationPeriod()
             onAppBarScrollTargetViewChanged(binding.scrollview)
             onToolbarTitleChanged(getString(R.string.menu_item_app_settings))
             backPressedCallback.isEnabled = false
@@ -457,17 +438,6 @@ class SettingsFragment :
             pendingOpenSharedServices = false
             view.post { goToSharedServicesSettings() }
         }
-    }
-
-    private fun saveDonationSettings(binding: FragSettingsBinding) {
-        presenter.saveDonationSettings(
-            currentDonationSettings!!.copy(
-                donationReminderVisibility = binding.settingsDonateSwitch.isChecked,
-                lastDismissed =
-                if (!binding.settingsDonateSwitch.isChecked)
-                    currentDonationSettings!!.lastDismissed else 0
-            )
-        )
     }
 
     private fun saveSettings(binding: FragSettingsBinding) {
@@ -513,7 +483,6 @@ class SettingsFragment :
         updateConnectionMode()
         val settings = viewModel.settings
         val donationSettings = viewModel.donationSettings
-        currentDonationSettings = donationSettings
         currentSettings = settings
         mIsRefreshingViewFromPresenter = true
 
@@ -524,7 +493,6 @@ class SettingsFragment :
             settingsTyping.isChecked = settings.enableTypingIndicator
             settingsBlockRecord.isChecked = settings.isRecordingBlocked
             settingsLinkPreview.isChecked = settings.enableLinkPreviews
-            settingsDonateSwitch.isChecked = donationSettings.donationReminderVisibility
         }
         mIsRefreshingViewFromPresenter = false
         mNotificationVisibility = settings.notificationVisibility

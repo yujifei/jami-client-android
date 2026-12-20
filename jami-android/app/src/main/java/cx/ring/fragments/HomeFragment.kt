@@ -43,7 +43,6 @@ import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.AutoTransition
 import androidx.transition.ChangeBounds
 import androidx.transition.Fade
 import androidx.transition.Slide
@@ -80,7 +79,6 @@ import javax.inject.Inject
 import com.google.android.material.search.SearchView.TransitionState
 import com.google.android.material.shape.MaterialShapeDrawable
 import cx.ring.databinding.FragHomeBinding
-import cx.ring.utils.ActionHelper.openJamiDonateWebPage
 import io.reactivex.rxjava3.disposables.Disposable
 import net.jami.model.Uri
 import net.jami.services.NotificationService
@@ -235,7 +233,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
                 R.id.menu_about -> (activity as? HomeActivity)?.goToAbout()
 
-                R.id.menu_donate -> openJamiDonateWebPage(requireContext())
             }
             true
         }
@@ -305,18 +302,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
         // Setup floating button.
         newSwarmFab.setOnClickListener { expandSearchActionView() }
-
-        // Setup donation card
-        donationCard.donationCard.visibility = View.GONE
-        donationCard.donationCard.setOnClickListener {
-            openJamiDonateWebPage(requireContext())
-        }
-        donationCard.donationCardDonateButton.setOnClickListener {
-            openJamiDonateWebPage(requireContext())
-        }
-        donationCard.donationCardNotNowButton.setOnClickListener {
-            presenter.setDonationReminderDismissed()
-        }
 
         // Setup invitation card adapter.
         invitationCard.pendingList.adapter = SmartListAdapter(null,
@@ -453,7 +438,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         (binding.appBar.layoutParams as CoordinatorLayout.LayoutParams).behavior = null
 
         // Hide everything unneeded.
-        binding.donationCard.donationCard.isVisible = false
         binding.searchBar.isVisible = false
         binding.invitationCard.invitationSummary.isVisible = false
         binding.fragmentContainer.isVisible = false
@@ -511,7 +495,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         disableAppBarScroll()
 
         // Show everything needed.
-        binding.donationCard.donationCard.isVisible = presenter.donationCardIsVisible
         binding.searchBar.isVisible = true
         binding.invitationCard.invitationSummary.isVisible = true
         binding.newSwarmFab.isVisible = true
@@ -774,14 +757,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
             else -> {}
         }
-    }
-
-    override fun showDonationReminder(show: Boolean) {
-        mBinding?.appBar?.let {
-            TransitionManager.beginDelayedTransition(it, AutoTransition())
-        }
-        mBinding?.donationCard?.donationCard?.isVisible = show
-        mBinding?.fragmentContainer?.getFragment<SmartListFragment>()?.scrollToTop()
     }
 
     override fun onQueryTextSubmit(query: String?) = true

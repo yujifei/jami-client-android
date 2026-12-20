@@ -67,17 +67,6 @@ object ActionHelper {
     fun View.setPadding(padding: Padding) =
         setPadding(padding.pixelsLeft, padding.pixelsTop, padding.pixelsRight, padding.pixelsBottom)
 
-    fun openJamiDonateWebPage(context: Context) {
-        try {
-            context.startActivity(
-                Intent(Intent.ACTION_VIEW, context.getString(R.string.donation_url).toUri())
-            )
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, context.getString(R.string.error_open_no_app_found, context.getString(R.string.donation_url)),
-                Toast.LENGTH_LONG).show()
-        }
-    }
-
     /**
      * Share the given username with the system share intent.
      * @param context the context

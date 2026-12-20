@@ -31,11 +31,9 @@ import cx.ring.fragments.MediaPreferenceFragment
 import cx.ring.fragments.SecurityAccountFragment
 import cx.ring.mvp.BaseSupportFragment
 import cx.ring.settings.extensionssettings.ExtensionsListSettingsFragment
-import cx.ring.utils.ActionHelper.openJamiDonateWebPage
 import dagger.hilt.android.AndroidEntryPoint
 import net.jami.account.AccountEditionPresenter
 import net.jami.account.AccountEditionView
-import net.jami.utils.DonationUtils
 
 @AndroidEntryPoint
 class AccountEditionFragment : BaseSupportFragment<AccountEditionPresenter, AccountEditionView>(),
@@ -45,13 +43,6 @@ class AccountEditionFragment : BaseSupportFragment<AccountEditionPresenter, Acco
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         FragAccountSettingsBinding.inflate(inflater, container, false).apply {
             toolbar.setNavigationOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
-
-            if (DonationUtils.isDonationPeriod()) {
-                donateButton.visibility = View.VISIBLE
-                donateButton.setOnClickListener {
-                    openJamiDonateWebPage(requireContext())
-                }
-            }
 
             mBinding = this
         }.root

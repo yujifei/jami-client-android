@@ -16,48 +16,7 @@
  */
 package net.jami.home
 
-import net.jami.model.DonationSettings
 import net.jami.mvp.RootPresenter
-import net.jami.services.PreferencesService
-import net.jami.utils.DonationUtils
 import javax.inject.Inject
 
-class HomePresenter @Inject constructor(
-    private val mPreferencesService: PreferencesService,
-) : RootPresenter<HomeView>() {
-
-    var donationCardIsVisible = false
-
-    override fun bindView(view: HomeView) {
-        super.bindView(view)
-
-        if (!DonationUtils.isDonationPeriod())
-            return
-
-        mCompositeDisposable.add(mPreferencesService.donationSettings().subscribe { settings ->
-            // No need to show the reminder if user specified not to display it anymore
-            if (!settings.donationReminderVisibility) {
-                showDonationReminder(false)
-                return@subscribe
-            }
-
-            // Show the reminder if it's been more than 7 days since the last time it was dismissed
-            val lastDismissed = settings.lastDismissed
-            val elapsedDay = (System.currentTimeMillis() - lastDismissed) / 1000 / 60 / 60 / 24
-
-            showDonationReminder(elapsedDay >= 7)
-        })
-    }
-
-    private fun showDonationReminder(show: Boolean) {
-        donationCardIsVisible = show
-        view?.showDonationReminder(show)
-    }
-
-    fun setDonationReminderDismissed() {
-        mPreferencesService.setDonationSettings(
-            DonationSettings(lastDismissed = System.currentTimeMillis())
-        )
-    }
-
-}
+class HomePresenter @Inject constructor() : RootPresenter<HomeView>()

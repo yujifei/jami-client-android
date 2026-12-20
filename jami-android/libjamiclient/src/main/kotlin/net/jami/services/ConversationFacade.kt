@@ -35,6 +35,24 @@ import net.jami.utils.Log
 import java.io.File
 import java.util.concurrent.TimeUnit
 
+// A display row must never create a trust request, a contact or a new swarm.
+internal fun Account.personalRows(rows: List<Conversation>, query: String = ""): List<Conversation> {
+    val id = username ?: return rows
+    val uri = Uri.fromId(id)
+    if (!isJami || !uri.isHexId) return rows
+    val matchesSelf = { chat: Conversation ->
+        chat.accountId == accountId && chat.mode.blockingFirst() in listOf(Conversation.Mode.OneToOne, Conversation.Mode.Legacy) &&
+            chat.contacts.singleOrNull()?.uri?.rawRingId == id
+    }
+    val mine = rows.filter(matchesSelf)
+    val others = rows.filterNot(matchesSelf)
+    val q = query.trim()
+    if (q.isNotEmpty() && listOf("发给自己", "我", id, registeredName, displayname).none { it.contains(q, true) })
+        return others
+    val existing = loadedSelf(id) ?: preferredSelf(id, mine)
+    return listOf(existing ?: getByKey(uri)) + others
+}
+
 class ConversationFacade(
     private val mHistoryService: HistoryService,
     private val mCallService: CallService,
@@ -430,12 +448,17 @@ class ConversationFacade(
         currentAccount.switchMap { account ->
             Observable.combineLatest(
                 account.getConversationsSubject(),
-                query.switchMapSingle { mAccountService.getConversationSearchResults(account, it) },
+                query.switchMapSingle { raw ->
+                    val q = raw.trim()
+                    if (account.isJami && q.isNotEmpty() && ("发给自己".contains(q) || q == "我" ||
+                            q.equals(account.username, true) || q.equals(account.registeredName, true)))
+                        Single.just(SearchResult.EMPTY_RESULT)
+                    else mAccountService.getConversationSearchResults(account, raw)
+                },
                 query
             ) { conversations, searchResults, q ->
                 ConversationList(conversations, searchResults, q)
-            }
-        }.switchMapSingle { list ->
+            }.switchMapSingle { list ->
             if (list.latestQuery.isNotBlank() && list.conversations.isNotEmpty()) {
                 val lq = list.latestQuery.lowercase()
                 Maybe.concatEager(
@@ -449,6 +472,14 @@ class ConversationFacade(
                         ConversationList(newList, list.searchResult, list.latestQuery)
                     }
             } else Single.just(ConversationList(emptyList(), list.searchResult, list.latestQuery))
+            }.map { list ->
+                if (!account.isJami) list else list.copy(
+                    conversations = account.personalRows(list.conversations, list.latestQuery),
+                    searchResult = list.searchResult.copy(result = list.searchResult.result.filterNot {
+                        it.contacts.singleOrNull()?.uri?.rawRingId == account.username
+                    })
+                )
+            }
         }
 
     fun getFullConversationList(currentAccount: Observable<Account>, query: Observable<String>, withBlocked: Boolean = false): Observable<ConversationList> =
@@ -468,8 +499,9 @@ class ConversationFacade(
         }
 
     fun getConversationList(currentAccount: Observable<Account>): Observable<ConversationList> =
-        currentAccount.switchMap { account -> account.getConversationsSubject() }
-            .map { conversations -> ConversationList(conversations) }
+        currentAccount.switchMap { account ->
+            account.getConversationsSubject().map { rows -> ConversationList(account.personalRows(rows)) }
+        }
 
     /**
      * Loads the smartlist from the database and updates the view

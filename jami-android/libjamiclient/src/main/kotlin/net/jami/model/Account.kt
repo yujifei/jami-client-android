@@ -150,6 +150,20 @@ class Account(
         conversationChanged()
     }
 
+    internal fun preferredSelf(id: String, rows: Collection<Conversation>): Conversation? =
+        rows.asSequence().filter { chat ->
+            chat.accountId == accountId && chat.isSwarm && chat.mode.blockingFirst() == Conversation.Mode.OneToOne &&
+                chat.contacts.singleOrNull()?.uri?.rawRingId == id
+        }.minWithOrNull(compareBy<Conversation>({ !it.selfHasHistory }, { it.selfRootTime }, { it.uri.rawRingId }))
+
+    internal fun loadedSelf(id: String): Conversation? =
+        synchronized(conversations) { preferredSelf(id, conversations.values) }
+
+    fun selfConversation(id: String): Single<Conversation> =
+        conversationMapSubject.map { map ->
+            synchronized(conversations) { listOfNotNull(preferredSelf(id, map.values)) }
+        }.filter { it.isNotEmpty() }.map { it.first() }.firstOrError()
+
     fun getSwarm(conversationId: String): Conversation? =
         synchronized(conversations) { swarmConversations[conversationId] }
 

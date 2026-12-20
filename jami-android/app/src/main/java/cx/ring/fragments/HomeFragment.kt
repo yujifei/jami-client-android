@@ -220,6 +220,15 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         searchBar.inflateMenu(R.menu.smartlist_menu)
         searchBar.setOnMenuItemClickListener {
             when (it.itemId) {
+                R.id.menu_self_chat -> {
+                    val account = mAccountService.currentAccount
+                    val id = account?.username
+                    if (account != null && account.isJami && !id.isNullOrBlank())
+                        (activity as? HomeActivity)?.startConversation(account.accountId, Uri.fromId(id))
+                    else
+                        Toast.makeText(requireContext(), R.string.generic_error, Toast.LENGTH_SHORT).show()
+                }
+
                 R.id.menu_account_settings -> (activity as? HomeActivity)?.goToAccountSettings()
 
                 R.id.menu_advanced_settings -> (activity as? HomeActivity)?.goToAdvancedSettings()
@@ -612,6 +621,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
             .subscribe {
                 mBinding?.newSwarm?.isVisible = !it.isSip
                 mBinding?.newFeed?.isVisible = !it.isSip
+                mBinding?.searchBar?.menu?.findItem(R.id.menu_self_chat)?.isVisible = it.isJami
                 mBinding?.searchBar?.menu?.findItem(R.id.menu_account_settings)?.isEnabled = true
             }
         )

@@ -248,6 +248,7 @@ class ContactServiceImpl(val mContext: Context, preferenceService: PreferencesSe
                     val contactNumber = cursorSip.getString(indexSip)
                     if (contactMime != ContactsContract.CommonDataKinds.Im.CONTENT_ITEM_TYPE
                         || net.jami.model.Uri.fromString(contactNumber).isHexId
+                        || "蓝桥" == cursorSip.getString(indexLabel)
                         || "ring".equals(cursorSip.getString(indexLabel),ignoreCase = true)) {
                         contact.addNumber(
                             contactNumber,

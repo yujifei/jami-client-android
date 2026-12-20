@@ -13,6 +13,12 @@
         <menu>
 
             <item
+                android:id="@+id/menu_self_chat"
+                android:title="发给自己"
+                android:visible="false"
+                app:showAsAction="never" />
+
+            <item
                 android:id="@+id/menu_account_settings"
                 android:enabled="false"
                 android:icon="@drawable/baseline_account_settings_24dp"

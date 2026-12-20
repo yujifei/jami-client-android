@@ -270,7 +270,14 @@ class Conversation(
         profileSubject.onNext(profile)
     }
 
+    internal var selfRootTime = Long.MAX_VALUE
+        private set
+    internal var selfHasHistory = false
+        private set
+
     fun updateTimestamps(info: Map<String, String>) {
+        info["selfRootTime"]?.toLongOrNull()?.let { selfRootTime = it }
+        info["selfHasHistory"]?.let { selfHasHistory = it == "1" }
         if (info.containsKey("created") || info.containsKey("createdMs"))
             joinedDateSubject.onNext(TimestampUtils.fromDetails(info, "created"))
     }

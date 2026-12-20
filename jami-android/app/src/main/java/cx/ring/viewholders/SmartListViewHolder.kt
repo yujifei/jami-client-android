@@ -83,9 +83,12 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
                 binding.photo.setAvatar(null)
             }
 
+            val personal = ConversationFilter.Contacts.matches(conversation) &&
+                conversation.contacts.singleOrNull()?.isUser == true
+            if (personal) binding.convParticipant.text = "自己"
             itemView.setOnClickListener { clickListener.onItemClick(conversation) }
             itemView.setOnLongClickListener {
-                clickListener.onItemLongClick(conversation)
+                if (!personal) clickListener.onItemLongClick(conversation)
                 true
             }
 
@@ -114,6 +117,9 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
                     if (state.second) {
                         binding.convLastItem.visibility = View.VISIBLE
                         binding.convLastItem.text = itemView.context.getString(R.string.ongoing_call)
+                    } else if (personal && !conversation.isSwarm) {
+                        binding.convLastItem.visibility = View.VISIBLE
+                        binding.convLastItem.text = "发送消息或文件到我的其他设备"
                     } else if (lastEvent.type != Interaction.InteractionType.INVALID) {
                         binding.convLastItem.visibility = View.VISIBLE
                         binding.convLastItem.text = getLastEventSummary(lastEvent, itemView.context)
@@ -141,6 +147,10 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
                 .observeOn(DeviceUtils.uiScheduler)
                 .subscribe { conversationItemViewModel ->
                     TextUtils.setConversationTitle(binding.convParticipant, conversationItemViewModel)
+                    if (personal) {
+                        val title = conversationItemViewModel.title
+                        binding.convParticipant.text = if (title.isBlank() || title.length >= 40) "自己" else "自己 · $title"
+                    }
                     if (binding.photo.setAvatar(AvatarDrawable.Builder()
                         .withViewModel(conversationItemViewModel)
                         .withCircleCrop(true)

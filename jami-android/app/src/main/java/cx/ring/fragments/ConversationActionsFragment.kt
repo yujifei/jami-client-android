@@ -470,7 +470,7 @@ class ConversationActionsFragment : Fragment() {
         sharingIntent.putExtra(Intent.EXTRA_SUBJECT, getText(R.string.share_contact_intent_title))
         sharingIntent.putExtra(
             Intent.EXTRA_TEXT,
-            getString(R.string.share_contact_intent_body, displayName, getText(R.string.app_website))
+            getString(R.string.share_contact_intent_body, displayName)
         )
         startActivity(Intent.createChooser(sharingIntent, getText(R.string.share_via)))
     }

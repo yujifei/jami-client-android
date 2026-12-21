@@ -29,7 +29,6 @@ class DataTransfer : Interaction {
     var bytesProgress: Long = 0
 
     //private final String mPeerId;
-    private var mExtension: String? = null
     var fileId: String? = null
     @Volatile
     var destination: File? = null
@@ -103,12 +102,7 @@ class DataTransfer : Interaction {
     }
 
     val extension: String?
-        get() {
-            if (body == null) return null
-            if (mExtension == null)
-                mExtension = StringUtils.getFileExtension(body!!).lowercase()
-            return mExtension
-        }
+        get() = body?.let { StringUtils.getFileExtension(it.trim()).lowercase() }
     val isPicture: Boolean
         get() = IMAGE_EXTENSIONS.contains(extension)
     val isAudio: Boolean
@@ -189,8 +183,20 @@ class DataTransfer : Interaction {
 
     companion object {
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "heic", "heif")
-        private val AUDIO_EXTENSIONS = setOf("ogg", "mp3", "aac", "flac", "m4a")
-        private val VIDEO_EXTENSIONS = setOf("webm", "mp4", "mkv")
+        private val AUDIO_EXTENSIONS = setOf("ogg", "oga", "opus", "mp3", "aac", "flac", "m4a", "wav", "amr", "weba", "mka", "aiff", "wma")
+        private val VIDEO_EXTENSIONS = setOf("webm", "mp4", "mkv", "m4v", "mov", "3gp", "3gpp", "avi", "mpeg", "mpg", "wmv", "ts", "ogv")
+
+        fun playbackType(name: String, mime: String?): String? {
+            val suffix = StringUtils.getFileExtension(name.trim()).lowercase()
+            return when {
+                suffix in AUDIO_EXTENSIONS -> "audio/*"
+                suffix in VIDEO_EXTENSIONS -> "video/*"
+                suffix in IMAGE_EXTENSIONS -> null
+                mime?.startsWith("audio/") == true -> "audio/*"
+                mime?.startsWith("video/") == true -> "video/*"
+                else -> null
+            }
+        }
         private const val UNLIMITED_SIZE = 256 * 1024 * 1024
     }
 }

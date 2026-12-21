@@ -568,11 +568,17 @@ object AndroidFileUtils {
 
     fun openFile(c: Context, uri: Uri, displayName: String) {
         try {
-            c.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                setDataAndType(uri, c.contentResolver.getType(uri.buildUpon().appendPath(displayName).build()))
-                putExtra(Intent.EXTRA_STREAM, uri)
-            })
+            val mime = c.contentResolver.getType(uri) ?: getMimeType(displayName)
+            val type = net.jami.model.interaction.DataTransfer.playbackType(displayName, mime)
+            val intent = if (type != null) {
+                Intent(c, cx.ring.client.MediaViewerActivity::class.java)
+                    .setAction(Intent.ACTION_VIEW)
+                    .setDataAndType(uri, type)
+                    .putExtra(Intent.EXTRA_TITLE, displayName)
+            } else {
+                Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).putExtra(Intent.EXTRA_STREAM, uri)
+            }
+            c.startActivity(intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
         } catch (e: Exception) {
             Toast.makeText(c,
                 c.getString(R.string.error_open_no_app_found, displayName), Toast.LENGTH_SHORT).show()

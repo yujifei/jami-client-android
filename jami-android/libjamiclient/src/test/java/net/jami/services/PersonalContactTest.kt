@@ -139,4 +139,16 @@ class PersonalContactTest {
         assertTrue(changes.values().last().isEmpty())
         assertEquals(listOf(live), changes.values()[1])
     }
+
+    @Test fun chatAttachmentPlaybackStaysInApp() {
+        val media = net.jami.model.interaction.DataTransfer.Companion
+        for (name in listOf("audio_12.M4A", "录音.opus", "note.wav", "memo.amr", "a.ogg"))
+            assertEquals("audio/*", media.playbackType(name, "application/octet-stream"))
+        for (name in listOf("a.MOV", "clip.mp4", "video.webm", "a.mkv"))
+            assertEquals("video/*", media.playbackType(name, null))
+        assertEquals("audio/*", media.playbackType("no_extension", "audio/mpeg"))
+        assertEquals("video/*", media.playbackType("no_extension", "video/mp4"))
+        assertNull(media.playbackType("x.jpg", "image/jpeg"))
+        assertNull(media.playbackType("a.mp4.pdf", "application/pdf"))
+    }
 }

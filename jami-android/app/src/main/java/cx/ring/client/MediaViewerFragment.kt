@@ -28,7 +28,6 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.view.MotionEvent
 import android.view.ViewConfiguration
-import android.view.ViewTreeObserver
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -39,9 +38,35 @@ import cx.ring.utils.AndroidFileUtils
 import cx.ring.utils.DeviceUtils
 import kotlin.math.abs
 
+// VideoView normally seeks to a keyframe. With short voice/video clips
+// the only keyframe may be at the beginning.
+class AttachmentVideoView(context: android.content.Context, attrs: android.util.AttributeSet) :
+    android.widget.VideoView(context, attrs) {
+    private var preparedPlayer: android.media.MediaPlayer? = null
+
+    fun prepared(player: android.media.MediaPlayer) {
+        preparedPlayer = player
+    }
+
+    override fun seekTo(msec: Int) {
+        val player = preparedPlayer ?: return super.seekTo(msec)
+        try {
+            player.seekTo(msec.toLong(), android.media.MediaPlayer.SEEK_CLOSEST)
+        } catch (_: IllegalStateException) {
+            preparedPlayer = null
+            super.seekTo(msec)
+        }
+    }
+
+    override fun stopPlayback() {
+        preparedPlayer = null
+        super.stopPlayback()
+    }
+}
+
 class MediaViewerFragment : Fragment() {
     private var mUri: Uri? = null
-    private var videoView: android.widget.VideoView? = null
+    private var videoView: AttachmentVideoView? = null
     private var mediaController: android.widget.MediaController? = null
     private var previewWidth = 0
     private var previewHeight = 0
@@ -67,10 +92,16 @@ class MediaViewerFragment : Fragment() {
         val bottomAppBar = view.findViewById<BottomAppBar>(R.id.bottomAppBar)
         val shareButton = view.findViewById<Button>(R.id.shareBtn)
         val uri = mUri ?: return view
-        val mimeType = AndroidFileUtils.getMimeType(requireContext().contentResolver, uri)
+        val name = requireActivity().intent.getStringExtra(Intent.EXTRA_TITLE)
+            ?: uri.getQueryParameter("displayName") ?: uri.lastPathSegment.orEmpty()
+        val mimeType = requireActivity().intent.type
+            ?: AndroidFileUtils.getMimeType(requireContext().contentResolver, uri)
+        val media = net.jami.model.interaction.DataTransfer.playbackType(name, mimeType)
         val edgeThreshold = ViewConfiguration.get(requireContext()).scaledEdgeSlop
 
-        if (mimeType?.startsWith("video/") == true) {
+        if (media != null) {
+            bottomAppBar.menu.findItem(R.id.conv_action_open)?.isVisible = false
+            startPostponedEnterTransition()
             if (previewWidth > 0 && previewHeight > 0) {
                 val screenWidth = resources.displayMetrics.widthPixels
                 val screenHeight = resources.displayMetrics.heightPixels
@@ -94,18 +125,43 @@ class MediaViewerFragment : Fragment() {
             imageView.visibility = View.GONE
             videoView?.visibility = View.VISIBLE
             videoView?.apply {
-                mediaController = android.widget.MediaController(requireContext()).apply {
-                    setAnchorView(this@apply)
+                val controls = android.widget.MediaController(requireContext())
+                mediaController = controls
+                setMediaController(controls)
+                setOnErrorListener { _, _, _ ->
+                    if (isAdded) {
+                        Toast.makeText(requireContext(), R.string.invalid_file, Toast.LENGTH_LONG).show()
+                        activity?.finish()
+                    }
+                    true
                 }
-                setMediaController(mediaController)
-                setVideoURI(uri)
+                setOnCompletionListener { controls.show(0) }
                 setOnPreparedListener { mp ->
+                    prepared(mp)
                     val videoWidth = mp.videoWidth
                     val videoHeight = mp.videoHeight
                     val thumbRatio = calculateAspectRatio(previewWidth, previewHeight)
                     val videoRatio = calculateAspectRatio(videoWidth, videoHeight)
 
-                    if (abs(thumbRatio - videoRatio) > 0.01f) {
+                    val audioOnly = videoWidth == 0 || videoHeight == 0
+                    if (audioOnly) {
+                        val frame = view.findViewById<FrameLayout>(R.id.video_container)
+                        frame.findViewWithTag<View>("audioLabel")?.let { frame.removeView(it) }
+                        val label = android.widget.TextView(requireContext()).apply {
+                            tag = "audioLabel"
+                            text = "♫\n" + name
+                            gravity = Gravity.CENTER
+                            textSize = 18f
+                            setTextColor(android.graphics.Color.WHITE)
+                            setBackgroundColor(android.graphics.Color.rgb(21, 40, 64))
+                            setPadding(32, 0, 32, 0)
+                            setOnClickListener {
+                                if (mp.isPlaying) mp.pause() else mp.start()
+                                controls.show(0)
+                            }
+                        }
+                        frame.addView(label)
+                    } else if (abs(thumbRatio - videoRatio) > 0.01f) {
                         val screenWidth = resources.displayMetrics.widthPixels
                         val screenHeight = resources.displayMetrics.heightPixels
                         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -124,17 +180,13 @@ class MediaViewerFragment : Fragment() {
                         }
                     }
 
-                    start()
-
-                    view.findViewById<ViewGroup>(R.id.video_container)?.viewTreeObserver
-                        ?.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
-                            override fun onPreDraw(): Boolean {
-                                view.viewTreeObserver.removeOnPreDrawListener(this)
-                                startPostponedEnterTransition()
-                                return true
-                            }
-                        })
+                    if (isResumed) start()
+                    post {
+                        if (isAttachedToWindow && isResumed)
+                            controls.show(if (audioOnly) 0 else 3000)
+                    }
                 }
+                setVideoURI(uri)
             }
         } else {
             videoView?.visibility = View.GONE
@@ -174,6 +226,7 @@ class MediaViewerFragment : Fragment() {
     }
 
     override fun onPause() {
+        mediaController?.hide()
         videoView?.pause()
         super.onPause()
     }
@@ -187,6 +240,14 @@ class MediaViewerFragment : Fragment() {
                 }
             }
         }
+    }
+
+    override fun onDestroyView() {
+        mediaController?.hide()
+        mediaController = null
+        videoView?.stopPlayback()
+        videoView = null
+        super.onDestroyView()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

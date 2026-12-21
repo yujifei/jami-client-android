@@ -806,6 +806,7 @@ class ConversationAdapter(
         holder.itemView.setOnLongClickListener(null)
         holder.mImage?.setOnLongClickListener(null)
 
+        holder.mAudioInfoLayout?.setOnClickListener(null)
         holder.video?.let { video ->
             video.setOnClickListener(null)
         }
@@ -870,8 +871,12 @@ class ConversationAdapter(
         }
     }
 
-    private fun configureAudio(viewHolder: ConversationViewHolder, path: File, isOutgoing: Boolean, cacheKey: String?) {
+    private fun configureAudio(viewHolder: ConversationViewHolder, path: File, isOutgoing: Boolean, cacheKey: String?, name: String) {
         val context = viewHolder.itemView.context
+        viewHolder.player?.release()
+        viewHolder.player = null
+        viewHolder.btnAccept?.setOnClickListener { cx.ring.utils.AndroidFileUtils.openFile(context, path, name) }
+        viewHolder.mAudioInfoLayout?.setOnClickListener { viewHolder.btnAccept?.performClick() }
         try {
             val playBtn = viewHolder.btnAccept as MaterialButton
             val waveform = viewHolder.mAudioWaveform
@@ -884,10 +889,7 @@ class ConversationAdapter(
             }
             val player = MediaPlayer.create(context, getUriForFile(context, path))
             viewHolder.player = player
-            if (player == null) {
-                playBtn.setOnClickListener(null)
-                return
-            }
+            if (player == null) return
             // Capture the total duration once: querying it again after completion can return 0.
             // Recorded clips sometimes report 0 from MediaPlayer until played, so fall back to the
             // container metadata to get a reliable value up front.
@@ -1401,7 +1403,7 @@ class ConversationAdapter(
                         context.getColor(R.color.conversation_secondary_background)
                     )
                 }
-                configureAudio(viewHolder, path, file.isOutgoing, file.fileId)
+                configureAudio(viewHolder, path, file.isOutgoing, file.fileId, file.displayName)
             }
 
             MessageType.TransferType.FILE -> {

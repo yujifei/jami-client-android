@@ -63,6 +63,55 @@ class CallPresenterScreenShareTest {
     }
 
     @Test
+    fun outgoingVoiceKeepsScreenUntilTerminalStateAndDialsOnce() {
+        val ui = io.reactivex.rxjava3.schedulers.TestScheduler()
+        val contacts = mock(ContactService::class.java)
+        net.jami.utils.Log.injectLogService(mock(net.jami.services.LogService::class.java))
+        val model = CallPresenter(
+            mock(AccountService::class.java), contacts, hardware, calls,
+            mock(DeviceRuntimeService::class.java), mock(ConversationFacade::class.java),
+            mock(NotificationService::class.java), ui
+        )
+        val me = Uri.fromId("a".repeat(40))
+        val active = Call("account", "out", me, false)
+        active.setMediaList(listOf(Media.DEFAULT_AUDIO))
+        active.setCallState(Call.CallStatus.INACTIVE)
+        val conf = Conference(active)
+        val events = io.reactivex.rxjava3.subjects.PublishSubject.create<Conference>()
+        val attempts = java.util.concurrent.atomic.AtomicInteger()
+        `when`(calls.placeCallIfAllowed("account", null, Uri.fromString(me.uri), false))
+            .thenReturn(io.reactivex.rxjava3.core.Single.fromCallable { attempts.incrementAndGet(); active })
+        `when`(calls.getConfUpdates(active)).thenReturn(events.startWithItem(conf))
+        `when`(hardware.getAudioState(conf)).thenReturn(Observable.never())
+        `when`(contacts.getLoadedContact("account", emptySet<net.jami.model.Contact>(), false))
+            .thenReturn(io.reactivex.rxjava3.core.Single.just(emptyList()))
+        model.bindView(view)
+        try {
+            model.initOutGoing("account", null, me.uri, false)
+            ui.triggerActions()
+            verify(view, never()).finish(CallPresenter.HangupReason.LOCAL)
+            verify(view, atLeastOnce()).initOutGoingCallDisplay(false)
+            model.initOutGoing("account", null, me.uri, false)
+            ui.triggerActions()
+            org.junit.Assert.assertEquals(1, attempts.get())
+            for (status in listOf(Call.CallStatus.RINGING, Call.CallStatus.CURRENT)) {
+                active.setCallState(status)
+                events.onNext(conf)
+                ui.triggerActions()
+            }
+            verify(view, atLeastOnce()).initNormalStateDisplay()
+            verify(view, never()).finish(CallPresenter.HangupReason.LOCAL)
+            active.setCallState(Call.CallStatus.OVER)
+            events.onNext(conf)
+            ui.triggerActions()
+            verify(view).finish(CallPresenter.HangupReason.LOCAL)
+        } finally {
+            model.unbindView()
+            model.onDestroy()
+        }
+    }
+
+    @Test
     fun stoppingScreenShareInAudioOnlyCallKeepsCameraMuted() {
         startSharing()
 

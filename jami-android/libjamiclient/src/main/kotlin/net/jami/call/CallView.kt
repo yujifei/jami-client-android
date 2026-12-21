@@ -30,6 +30,7 @@ interface CallView {
     fun displayDialPadKeyboard()
     fun updateAudioState(state: AudioState, hasVideo: Boolean)
     fun updateTime(duration: Long)
+    fun bindCallId(id: String) {}
     fun updateCallStatus(callState: CallStatus)
     fun updateBottomSheetButtonStatus(isConference: Boolean, isSpeakerOn: Boolean, isMicrophoneMuted: Boolean, hasMultipleCamera: Boolean, canDial: Boolean, showExtensionBtn: Boolean, onGoingCall: Boolean, hasActiveCameraVideo: Boolean, hasActiveScreenShare: Boolean)
     fun resetBottomSheetState()

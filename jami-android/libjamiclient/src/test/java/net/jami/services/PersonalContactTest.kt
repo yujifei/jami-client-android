@@ -116,4 +116,27 @@ class PersonalContactTest {
             assertNull(c.getMessage("other"))
         }
     }
+
+    @Test fun personalThreadsShareLiveCallAndClearTogether() {
+        val owner = account()
+        fun thread(key: String): Conversation {
+            val chat = owner.newSwarm(key, Conversation.Mode.OneToOne)
+            chat.addContact(owner.getContactFromCache(id), MemberRole.MEMBER)
+            chat.updateTimestamps(mapOf("selfRootTime" to "30", "selfHasHistory" to "1"))
+            owner.conversationStarted(chat)
+            return chat
+        }
+        val first = thread("a")
+        val second = thread("b")
+        val live = Conference(Call("local", "outbound", Uri.fromId(id), false, second.uri))
+        val changes = first.calls.test()
+        second.addConference(live)
+        assertSame(live, first.currentCall)
+        assertSame(live, first.getConference("outbound"))
+        assertEquals(listOf(live), changes.values().last())
+        first.removeConference(live)
+        assertNull(second.currentCall)
+        assertTrue(changes.values().last().isEmpty())
+        assertEquals(listOf(live), changes.values()[1])
+    }
 }

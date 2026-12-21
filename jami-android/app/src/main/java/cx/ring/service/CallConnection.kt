@@ -88,11 +88,9 @@ class CallConnection(
             field = value
             disposable.clear()
             if (value != null) {
-                if (value.callStatus == CallStatus.RINGING)
-                    setRinging()
-                connectionStateSubject.onNext(state)
                 disposable.add(service.callService.callsUpdates
                     .filter { it === value }
+                    .startWithItem(value)
                     .subscribe { call ->
                         val status = call.callStatus
                         // Set the HOLD capability if the call is current
@@ -105,6 +103,8 @@ class CallConnection(
                             callAudioState?.let { emitAudioState(it) }
                         // Update call status
                         when (status) {
+                            CallStatus.NONE, CallStatus.SEARCHING, CallStatus.CONNECTING ->
+                                if (!call.isIncoming) setDialing()
                             CallStatus.RINGING -> if (call.isIncoming) setRinging() else setDialing()
                             CallStatus.CURRENT -> setActive()
                             CallStatus.HOLD -> setOnHold()

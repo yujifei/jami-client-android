@@ -80,7 +80,9 @@ class CallActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        intent?.let { handleNewIntent(it) }
+        // The fragment keeps the live connection when coming back from a
+        // permission dialog or another app. Never replay the original dial intent.
+        if (callFragment == null) intent?.let { handleNewIntent(it) }
     }
 
     override fun onBackPressed() {
@@ -144,10 +146,9 @@ class CallActivity : AppCompatActivity() {
     }
 
     private fun restartNoInteractionTimer() {
-        handler?.let { handler ->
-            handler.removeCallbacks(onNoInteraction)
-            handler.postDelayed(onNoInteraction, 5L * 1000L)
-        }
+        handler?.removeCallbacks(onNoInteraction)
+        if (callFragment?.presenter?.isVideoActive() == true)
+            handler?.postDelayed(onNoInteraction, 5L * 1000L)
     }
 
     override fun onUserInteraction() {
@@ -179,6 +180,7 @@ class CallActivity : AppCompatActivity() {
 
     fun hideSystemUI() {
         val callFragment = callFragment ?: return
+        if (!callFragment.presenter.isVideoActive() && !isInPictureInPictureMode) return
         KeyboardVisibilityManager.hideKeyboard(this)
         callFragment.resetBottomSheetState()
         callFragment.moveBottomSheet(CallFragment.BottomSheetAnimation.DOWN)

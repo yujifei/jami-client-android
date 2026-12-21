@@ -125,7 +125,10 @@ class Call(
         get() = isConferenceParticipant// && duration == 0L
 
     fun setCallState(callStatus: CallStatus) {
-        this.callStatus = callStatus
+        // The daemon can report INACTIVE while an outgoing device leg is still
+        // being established. A disconnect here would close both Telecom and the UI.
+        this.callStatus = if (!isIncoming && callStatus == CallStatus.INACTIVE &&
+            this.callStatus.isRinging && isMissed) CallStatus.CONNECTING else callStatus
         if (callStatus == CallStatus.CURRENT) {
             isMissed = false
         }

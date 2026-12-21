@@ -56,6 +56,7 @@ class CallPresenter @Inject constructor(
     private var permissionChanged = false
     private var incomingIsFullIntent = true
     private var callInitialized = false
+    private var outgoingStarted = false
     private var currentSurfaceId: String? = null
     private var currentExtensionSurfaceId: String? = null
     private var timeUpdateTask: Disposable? = null
@@ -97,13 +98,18 @@ class CallPresenter @Inject constructor(
             hangupCall()
             return
         }
+        // A permission result can cover both camera and microphone. Dial once.
+        if (outgoingStarted) return
+        outgoingStarted = true
         val pHasVideo = hasVideo && mHardwareService.hasCamera()
+        view?.updateCallStatus(CallStatus.CONNECTING)
+        view?.initOutGoingCallDisplay(pHasVideo)
         val callObservable = mCallService
             .placeCallIfAllowed(accountId, conversationUri, fromString(toNumber(contactUri)), pHasVideo)
             .flatMapObservable { mCallService.getConfUpdates(it) }
-            .share()
-        mCompositeDisposable.add(callObservable
             .observeOn(mUiScheduler)
+            .replay(1)
+        mCompositeDisposable.add(callObservable
             .subscribe({ conference ->
                 confUpdate(conference)
             }) { e: Throwable ->
@@ -111,6 +117,8 @@ class CallPresenter @Inject constructor(
                 Log.e(TAG, "Error with initOutgoing: " + e.message, e)
             })
         showConference(callObservable)
+        // Subscribe all UI observers before a fast local call can emit.
+        mCompositeDisposable.add(callObservable.connect())
     }
 
     /**
@@ -410,6 +418,9 @@ class CallPresenter @Inject constructor(
     }
 
     fun onCallViewDestroyed() {
+        timeUpdateTask?.dispose()
+        timeUpdateTask = null
+        outgoingStarted = false
         mHardwareService.cameraCleanup()
     }
 
@@ -430,6 +441,7 @@ class CallPresenter @Inject constructor(
      * */
     private fun confUpdate(call: Conference) {
         mConference = call
+        view?.bindCallId(call.id)
         val isHold = call.state == CallStatus.HOLD
         val status = call.state
         view?.displayHoldOverlay(isHold)
@@ -458,8 +470,8 @@ class CallPresenter @Inject constructor(
             }*/
             timeUpdateTask?.dispose()
             timeUpdateTask = mUiScheduler.schedulePeriodicallyDirect({ updateTime() }, 0, 1, TimeUnit.SECONDS)
-        } else if (call.isRinging) {
-            val scall = call.call!!
+        } else if (call.isRinging && call.call != null) {
+            val scall = call.call ?: return
             view.handleCallWakelock(!hasVideo)
             if (scall.isIncoming) {
                 if (mAccountService.getAccount(scall.account)?.isAutoanswerEnabled == true) {

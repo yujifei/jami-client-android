@@ -254,7 +254,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
         binding?.let { b ->
             try {
                 val bounds = b.participantOverlayContainer.getMainLocationInWindow()
-                if (!bounds.isEmpty) {
+                if (!bounds.isEmpty && presenter.isVideoActive()) {
                     activity?.setPictureInPictureParams(
                         PictureInPictureParams.Builder()
                             .setAutoEnterEnabled(true)
@@ -943,25 +943,6 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
         val binding = binding ?: return
         mConferenceMode = participantInfo.size > 1
 
-        val activity = activity
-        if (activity != null) {
-            val call = if (participantInfo.isNotEmpty()) participantInfo[0].call else conf.firstCall
-            val conversationUri = conf.conversationId?.let { Uri(Uri.SWARM_SCHEME, it) }
-                ?: call?.conversationUri ?: call?.contact?.conversationUri?.blockingFirst()
-            val confId = conf.id
-            if (conversationUri != null) {
-                activity.intent = Intent(
-                    Intent.ACTION_VIEW,
-                    ConversationPath.toUri(conf.accountId, conversationUri), context, CallActivity::class.java
-                )
-                    .apply { putExtra(NotificationService.KEY_CALL_ID, confId) }
-                arguments = Bundle().apply {
-                    putString(KEY_ACTION, Intent.ACTION_VIEW)
-                    putString(NotificationService.KEY_CALL_ID, confId)
-                }
-            }
-        }
-
         if (participantInfo.isNotEmpty()) {
             val username = if (participantInfo.size > 1)
                 "Conference with ${participantInfo.size} people"
@@ -1072,6 +1053,19 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
             binding.recordIndicator.animation = blinkingAnimation
             binding.recordName.text = getString(R.string.remote_recording, names)
         }
+    }
+
+    // Bind by call ID before contact/profile loading. The same account can
+    // have several personal histories but only one live call for this ID.
+    override fun bindCallId(id: String) {
+        val host = activity ?: return
+        val args = arguments ?: return
+        if (args.getString(KEY_ACTION) == Intent.ACTION_VIEW &&
+            args.getString(NotificationService.KEY_CALL_ID) == id) return
+        args.putString(KEY_ACTION, Intent.ACTION_VIEW)
+        args.putString(NotificationService.KEY_CALL_ID, id)
+        host.intent = Intent(Intent.ACTION_VIEW, null, host, CallActivity::class.java)
+            .putExtra(NotificationService.KEY_CALL_ID, id)
     }
 
     override fun updateCallStatus(callState: CallStatus) {
@@ -1240,6 +1234,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
         Log.w(CallPresenter.TAG, "initNormalStateDisplay")
         binding?.apply {
             callModeToggleBtn.visibility = View.GONE
+            callEndBtn.isVisible = false
             callBtnRow.isVisible = false
             callAcceptBtn.isVisible = false
             callRefuseBtn.isVisible = false
@@ -1248,8 +1243,8 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
             participantOverlayContainer.isVisible = true
         }
 
-        val callActivity = activity as CallActivity?
-        callActivity?.showSystemUI()
+        if (!isInPIP) (activity as? CallActivity)?.showSystemUI()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) updatePipParams()
     }
 
     override fun initIncomingCallDisplay(hasVideo: Boolean) {
@@ -1277,6 +1272,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
         Log.w(TAG, "initOutGoingCallDisplay")
         binding?.apply {
             callBtnRow.isGone = true
+            participantOverlayContainer.isVisible = false
             callEndBtn.isVisible = true
             callModeToggleBtn.visibility = View.GONE
             contactBubbleLayout.isVisible = true
@@ -1420,7 +1416,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
             Toast.makeText(context, R.string.call_error, Toast.LENGTH_SHORT).show()
 
         activity?.let { activity ->
-            activity.finishAndRemoveTask()
+            activity.finish()
             if (mBackstackLost) {
                 startActivity(
                     Intent.makeMainActivity(ComponentName(activity, HomeActivity::class.java))

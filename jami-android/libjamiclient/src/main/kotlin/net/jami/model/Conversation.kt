@@ -126,7 +126,7 @@ class Conversation(
         get() = timeline?.cleared ?: clearedSubject
 
     val calls: Observable<List<Conference>>
-        get() = callsSubject
+        get() = timeline?.calls ?: callsSubject
 
     val activeCalls: Observable<List<ActiveCall>>
         get() = activeCallsSubject
@@ -166,7 +166,7 @@ class Conversation(
     val currentStateObservable: Observable<Pair<Interaction, Boolean>>
         get() = Observable.combineLatest(
             lastEventObservable,
-            callsSubject.map { calls ->
+            calls.map { calls ->
                 for (call in calls)
                     if (call.isOnGoing)
                         return@map true
@@ -183,6 +183,7 @@ class Conversation(
     }
 
     fun getConference(confId: String?): Conference? {
+        timeline?.let { return it.getConference(confId) }
         val id = confId ?: return null
         for (c in currentCalls)
             if (c.id == id || c.getCallById(id) != null)
@@ -304,6 +305,7 @@ class Conversation(
     }
 
     fun addConference(conference: Conference) {
+        timeline?.let { return it.addConference(conference) }
         for (i in currentCalls.indices) {
             val currentConference = currentCalls[i]
             if (currentConference === conference) {
@@ -311,17 +313,18 @@ class Conversation(
             }
             if (currentConference.id == conference.id) {
                 currentCalls[i] = conference
-                callsSubject.onNext(currentCalls)
+                callsSubject.onNext(currentCalls.toList())
                 return
             }
         }
         currentCalls.add(conference)
-        callsSubject.onNext(currentCalls)
+        callsSubject.onNext(currentCalls.toList())
     }
 
     fun removeConference(c: Conference) {
+        timeline?.let { return it.removeConference(c) }
         currentCalls.remove(c)
-        callsSubject.onNext(currentCalls)
+        callsSubject.onNext(currentCalls.toList())
     }
 
     var isVisible: Boolean
@@ -534,7 +537,7 @@ class Conversation(
     }
 
     val currentCall: Conference?
-        get() = if (currentCalls.isEmpty()) null else currentCalls[0]
+        get() = timeline?.currentCall ?: currentCalls.firstOrNull()
 
     private val callHistory: Collection<CallHistory>
         get() {

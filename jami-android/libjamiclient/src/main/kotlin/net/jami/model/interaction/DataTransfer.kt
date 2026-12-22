@@ -78,6 +78,7 @@ class DataTransfer : Interaction {
         contact = interaction.contact
         mIsRead = 1
         isIncoming = interaction.isIncoming
+        fromOtherDevice = interaction.fromOtherDevice
     }
 
     constructor(

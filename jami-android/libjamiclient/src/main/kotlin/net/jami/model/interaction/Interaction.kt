@@ -32,6 +32,10 @@ import net.jami.model.ConversationHistory
 open class Interaction {
     var account: String? = null
     var isIncoming = false
+    // Personal chats use device origin for layout only. Transfer direction and
+    // author permissions still belong to the account.
+    var fromOtherDevice = false
+    val displayIncoming: Boolean get() = isIncoming || fromOtherDevice
     var contact: Contact? = null
     var replyToId: String? = null
     var replyTo: Single<Interaction>? = null

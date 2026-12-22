@@ -1667,6 +1667,7 @@ class AccountService(
             "application/update-profile" -> Interaction(conversation, Interaction.InteractionType.INVALID)
             else -> Interaction(conversation, Interaction.InteractionType.INVALID)
         }
+        interaction.fromOtherDevice = conversation.isPersonal && message["fromOtherDevice"] == "1"
         interaction.replyToId = replyTo
         interaction.reactToId = reactTo
         interaction.edit = edit

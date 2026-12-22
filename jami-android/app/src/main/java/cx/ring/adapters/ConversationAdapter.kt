@@ -408,13 +408,13 @@ class ConversationAdapter(
             Interaction.InteractionType.CALL -> {
                 if ((interaction as CallHistory).isGroupCall) {
                     MessageType.ONGOING_GROUP_CALL.ordinal
-                } else if (interaction.isIncoming) {
+                } else if (interaction.displayIncoming) {
                     MessageType.INCOMING_CALL_INFORMATION.ordinal
                 } else MessageType.OUTGOING_CALL_INFORMATION.ordinal
             }
 
             Interaction.InteractionType.TEXT -> {
-                if (interaction.isIncoming) {
+                if (interaction.displayIncoming) {
                     MessageType.INCOMING_TEXT_MESSAGE.ordinal
                 } else {
                     MessageType.OUTGOING_TEXT_MESSAGE.ordinal
@@ -424,7 +424,7 @@ class ConversationAdapter(
             Interaction.InteractionType.DATA_TRANSFER -> {
                 val file = interaction as DataTransfer
                 if (file.transferStatus == TransferStatus.TRANSFER_FINISHED) {
-                    if (interaction.isIncoming) {
+                    if (interaction.displayIncoming) {
                         when {
                             file.isPicture -> MessageType.INCOMING_IMAGE.ordinal
                             file.isAudio -> MessageType.INCOMING_AUDIO.ordinal
@@ -441,11 +441,11 @@ class ConversationAdapter(
                     }
                 } else if (file.transferStatus == TransferStatus.FILE_REMOVED) {
                     // display msg for a user in the same way as deleted text messages
-                    if (interaction.isIncoming) {
+                    if (interaction.displayIncoming) {
                         MessageType.INCOMING_TEXT_MESSAGE.ordinal
                     } else MessageType.OUTGOING_TEXT_MESSAGE.ordinal
                 } else {
-                    if (interaction.isIncoming) {
+                    if (interaction.displayIncoming) {
                         MessageType.INCOMING_FILE.ordinal
                     } else MessageType.OUTGOING_FILE.ordinal
                 }
@@ -472,6 +472,10 @@ class ConversationAdapter(
         interaction: Interaction
     ) {
         val statusIcon = conversationViewHolder.mStatusIcon ?: return
+        if (interaction.fromOtherDevice) {
+            statusIcon.updateNone()
+            return
+        }
         val messageToAttach = conversationViewHolder.mLayoutStatusIconId?.id ?: return
 
         val conversation = interaction.conversation
@@ -607,7 +611,7 @@ class ConversationAdapter(
                                 setStroke(
                                     context.resources
                                         .getDimensionPixelSize(R.dimen.message_reaction_stroke),
-                                    if (!interaction.isIncoming) convColor
+                                    if (!interaction.displayIncoming) convColor
                                     else context.getColor(R.color.conversation_secondary_background)
                                 )
                             }
@@ -617,7 +621,7 @@ class ConversationAdapter(
                             chip.isFocusable = true
                             //chip.isChecked = false
                         }
-                        conversationViewHolder.updateThreadFooter(interaction.isIncoming)
+                        conversationViewHolder.updateThreadFooter(interaction.displayIncoming)
                     }
                 }
         )
@@ -665,7 +669,7 @@ class ConversationAdapter(
 
                         // Apply the correct color depending if message is incoming or not.
                         val textColor:Int
-                        if (i.first.isIncoming){
+                        if (i.first.displayIncoming){
                             textColor = context.getColor(R.color.colorOnSurface)
                             replyBubble.background.setTint(
                                 context.getColor(R.color.conversation_secondary_background)
@@ -780,7 +784,7 @@ class ConversationAdapter(
                 interaction.messageId?.let { conversationFragment.openThread(it) }
             }
         }
-        conversationViewHolder.updateThreadFooter(interaction.isIncoming)
+        conversationViewHolder.updateThreadFooter(interaction.displayIncoming)
         bindChatRow(conversationViewHolder, interaction)
 
         if (isSearch)
@@ -798,7 +802,7 @@ class ConversationAdapter(
         val photo = holder.mAvatar ?: return
         if (item is CallHistory && item.isGroupCall) return
         val ctx = photo.context
-        val incoming = item.isIncoming
+        val incoming = item.displayIncoming
         val ink = ctx.getColor(R.color.lq_ink)
         val bubble = if (incoming) R.drawable.lq_received else R.drawable.lq_sent
         holder.mFileTime?.visibility = View.GONE
@@ -819,7 +823,7 @@ class ConversationAdapter(
         photo.visibility = View.VISIBLE
         val contact = item.contact
         val accountId = item.account ?: return
-        val self = !incoming || contact?.isUser == true
+        val self = !incoming || item.fromOtherDevice || contact?.isUser == true
         photo.setAvatar(AvatarDrawable.Builder().withId(if (self) accountId else contact?.primaryNumber ?: "")
             .withCircleCrop(false).build(ctx))
         val stream = if (self) myAvatar else contact?.let {
@@ -1406,14 +1410,14 @@ class ConversationAdapter(
 
         if (type == MessageType.TransferType.AUDIO || type == MessageType.TransferType.FILE) {
             longPressView.applyMessageBubbleCorners(
-                msgBGLayouts[msgSequenceType.ordinal + (if (file.isIncoming) 4 else 0)],
+                msgBGLayouts[msgSequenceType.ordinal + (if (file.displayIncoming) 4 else 0)],
                 uniformCorners = msgSequenceType == SequenceType.SINGLE
             ).setTintList(null)
         }
 
         longPressView.setOnLongClickListener { v: View ->
             if (type == MessageType.TransferType.AUDIO || type == MessageType.TransferType.FILE) {
-                if (file.isIncoming) {
+                if (file.displayIncoming) {
                     longPressView.background.setTint(context.getColor(R.color.grey_500))
                 } else {
                     longPressView.background.setTint(convColorTint)
@@ -1451,14 +1455,14 @@ class ConversationAdapter(
                 }
                 viewHolder.mAudioInfoLayout?.setOnClickListener(null)
                 // Set the tint of the audio file background
-                if (file.isOutgoing) {
+                if (!file.displayIncoming) {
                     viewHolder.mAudioInfoLayout?.background?.setTint(convColor)
                 } else {
                     viewHolder.mAudioInfoLayout?.background?.setTint(
                         context.getColor(R.color.conversation_secondary_background)
                     )
                 }
-                configureAudio(viewHolder, path, file.isOutgoing, file.fileId, file.displayName)
+                configureAudio(viewHolder, path, !file.displayIncoming, file.fileId, file.displayName)
             }
 
             MessageType.TransferType.FILE -> {
@@ -1473,11 +1477,11 @@ class ConversationAdapter(
                 viewHolder.mIcon?.setPadding(res.getDimensionPixelSize(R.dimen.padding_large))
                 viewHolder.mIcon?.setClipToOutline(true)
                 viewHolder.mIcon?.imageTintList = context.getColorStateList(R.color.file_icon_out)
-                viewHolder.mIcon?.backgroundTintList = context.getColorStateList(if (file.isOutgoing) R.color.file_icon_background_out else R.color.file_icon_background_in)
+                viewHolder.mIcon?.backgroundTintList = context.getColorStateList(if (!file.displayIncoming) R.color.file_icon_background_out else R.color.file_icon_background_in)
                 viewHolder.mFileTitle?.text = file.displayName
                 viewHolder.mFileInfoLayout?.setOnClickListener(null)
                 // Set the tint of the file background
-                if (file.isOutgoing) viewHolder.mFileInfoLayout?.background?.setTint(convColor)
+                if (!file.displayIncoming) viewHolder.mFileInfoLayout?.background?.setTint(convColor)
 
                 when {
                     !file.hasExactContent && (status == TransferStatus.TRANSFER_AWAITING_HOST ||
@@ -1697,13 +1701,13 @@ class ConversationAdapter(
             isOnlyEmoji = StringUtils.isOnlyEmoji(message),
             isReplying = isReplying,
             isDeleted = isDeleted,
-            isIncoming = interaction.isIncoming
+            isIncoming = interaction.displayIncoming
         )
 
         // Manage long press.
         messageBubble.setOnLongClickListener { v: View ->
             openItemMenu(viewHolder, v, interaction)
-            if (interaction.isIncoming)
+            if (interaction.displayIncoming)
                 messageBubble.setBubbleColor(context.getColor(R.color.grey_500))
             else messageBubble.setBubbleColor(convColor)
             true
@@ -2039,7 +2043,7 @@ class ConversationAdapter(
                 || msgSequenceType == SequenceType.SINGLE
         val startOfSeq = msgSequenceType == SequenceType.FIRST
                 || msgSequenceType == SequenceType.SINGLE
-        val resIndex = msgSequenceType.ordinal + (if (callHistory.isIncoming) 1 else 0) * 4
+        val resIndex = msgSequenceType.ordinal + (if (callHistory.displayIncoming) 1 else 0) * 4
 
         // Add margin if message need to be separated.
         val isMessageSeparationNeeded = isMessageSeparationNeeded(isDateShown, position)
@@ -2115,7 +2119,7 @@ class ConversationAdapter(
             // Set the background to the call started message.
             callAcceptLayout.background = ContextCompat.getDrawable(context, msgBGLayouts[resIndex])
 
-            if (callHistory.isIncoming) {
+            if (callHistory.displayIncoming) {
                 // Show the avatar of the caller if last or single.
 
                 // We can call ourselves in a group call with different devices.
@@ -2174,7 +2178,7 @@ class ConversationAdapter(
             callInfoLayout.background = ContextCompat.getDrawable(context, msgBGLayouts[resIndex])
             callInfoLayout.setPadding(callPadding)
             // Manage background to convColor if it is outgoing and not missed.
-            if (convColor != 0 && !callHistory.isIncoming) {
+            if (convColor != 0 && !callHistory.displayIncoming) {
                 callInfoLayout.background.setTint(convColor)
             } else {
                 callInfoLayout.background.setTintList(null)
@@ -2189,7 +2193,7 @@ class ConversationAdapter(
 
             // After a call, a message is displayed with call information.
             // Manage the call message layout.
-            if (callHistory.isIncoming) {
+            if (callHistory.displayIncoming) {
                 // Set the color of the time duration.
                 detailCall.setTextColor(context.getColor(R.color.colorOnSurface))
 
@@ -2237,7 +2241,7 @@ class ConversationAdapter(
                 false -> context.getString(R.string.ab_action_audio_call)
                 null -> null
             }
-            callInfoLayout.setBackgroundResource(if (callHistory.isIncoming) R.drawable.lq_received else R.drawable.lq_sent)
+            callInfoLayout.setBackgroundResource(if (callHistory.displayIncoming) R.drawable.lq_received else R.drawable.lq_sent)
             val dp = context.resources.displayMetrics.density
             callInfoLayout.setPadding((15 * dp).toInt(), (9 * dp).toInt(), (15 * dp).toInt(), (9 * dp).toInt())
             typeCall.setTextColor(context.getColor(R.color.lq_ink))

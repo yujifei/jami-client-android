@@ -458,7 +458,9 @@ class Messaging {
         pressBack()
 
         // Check if the conversation symbol is changed.
-        onView(withId(R.id.emoji_send)).check(matches(withText(R.string.default_emoji_5)))
+        onView(withId(R.id.emoji_send)).check(matches(androidx.test.espresso.matcher.ViewMatchers.withContentDescription(
+            org.hamcrest.Matchers.containsString(androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.default_emoji_5))
+        )))
     }
 
     @Test
@@ -474,8 +476,8 @@ class Messaging {
             )
         )
 
-        // Click on the symbol button.
-        onView(withId(R.id.emoji_send)).perform(click())
+        // Long press to send the configured symbol directly.
+        onView(withId(R.id.emoji_send)).perform(longClick())
 
         // Check if the symbol is displayed.
         onView(isRoot()).perform(

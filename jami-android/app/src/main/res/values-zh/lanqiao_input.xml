@@ -1,0 +1,7 @@
+<resources>
+    <string name="lq_hold">按住 说话</string>
+    <string name="lq_voice">语音消息</string>
+    <string name="lq_keyboard">键盘</string>
+    <string name="lq_expand">展开输入框</string>
+    <string name="lq_collapse">收起输入框</string>
+</resources>

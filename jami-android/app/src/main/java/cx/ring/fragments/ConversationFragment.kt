@@ -177,6 +177,50 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     private var mConversationItem: ConversationItemViewModel? = null
     private var mPeerServicesCheckDisposable: Disposable? = null
 
+    private var voiceMode = false
+    private var expandedInput = false
+    private var quickEmoji: CharSequence? = null
+
+    private fun FragConversationBinding.refreshComposer(
+        canText: Boolean = presenter.canSendText(outgoingReplyTarget()),
+        canFile: Boolean = presenter.canSendFile(outgoingReplyTarget())
+    ) {
+        voiceMode = canFile && (voiceMode || !canText)
+        val typing = canText && !voiceMode
+        val hasText = typing && msgInputTxt.length() > 0
+        editorBox.isVisible = typing
+        btnAudioRecord.isVisible = voiceMode
+        btnMic.isVisible = canFile
+        btnVoice.isVisible = canText && canFile
+        btnVoice.setImageResource(if (voiceMode) R.drawable.lq_keyboard else R.drawable.lq_voice)
+        btnVoice.setContentDescription(getString(if (voiceMode) R.string.lq_keyboard else R.string.lq_voice))
+        if (msgInputTxt.length() == 0 || !typing) expandedInput = false
+        val lines = if (expandedInput) (resources.configuration.screenHeightDp / 76).coerceIn(5, 10) else 5
+        if (msgInputTxt.maxLines != lines) msgInputTxt.maxLines = lines
+        val minimum = if (expandedInput) lines else 1
+        if (msgInputTxt.minLines != minimum) msgInputTxt.minLines = minimum
+        btnExpand.isVisible = typing && (expandedInput || msgInputTxt.lineCount >= 3)
+        btnExpand.setImageResource(if (expandedInput) R.drawable.lq_collapse else R.drawable.lq_expand)
+        btnExpand.contentDescription = getString(if (expandedInput) R.string.lq_collapse else R.string.lq_expand)
+        voiceColumn.isVisible = canText
+        emojiSend.isVisible = canText
+        msgSend.isVisible = hasText
+        btnMenu.isVisible = !hasText
+    }
+
+    private fun FragConversationBinding.switchInput(voice: Boolean) {
+        voiceMode = voice
+        refreshComposer()
+        val keyboard = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        if (voiceMode) {
+            msgInputTxt.clearFocus()
+            keyboard.hideSoftInputFromWindow(root.windowToken, 0)
+        } else {
+            msgInputTxt.requestFocus()
+            keyboard.showSoftInput(msgInputTxt, InputMethodManager.SHOW_IMPLICIT)
+        }
+    }
+
     private var inlineAudioRecorder: InlineAudioRecorder? = null
 
     @Inject lateinit var peerServicesService: PeerServicesService
@@ -420,20 +464,16 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             binding.histList.updatePadding(bottom = (currentBottomView?.takeIf { it.isVisible }?.height ?: 0) + marginPxTotal)
         }
         if (!canFile) inlineAudioRecorder?.release()
-        binding.msgInputTxt.isVisible = canText
         binding.msgInputTxt.isEnabled = canCompose && canText
-        binding.msgInputTxt.setHint(
-            if (root == null) R.string.write_a_message else R.string.conversation_thread_reply_hint
-        )
-        binding.msgSend.isVisible = canText && !binding.msgInputTxt.text.isNullOrEmpty()
-        binding.emojiSend.isVisible = canText && binding.msgInputTxt.text.isNullOrEmpty()
+        binding.msgInputTxt.hint = if (root == null) null else getString(R.string.conversation_thread_reply_hint)
         binding.msgSend.isEnabled = canCompose && canText
         binding.emojiSend.isEnabled = canCompose && canText
         binding.btnMenu.isEnabled = canCompose && (canText || canFile)
-        binding.btnTakePicture.isVisible = canFile
-        binding.btnAudioRecord.isVisible = canFile
-        binding.btnTakePicture.isEnabled = canCompose && canFile
+        binding.btnVoice.isEnabled = canCompose && canFile
+        binding.btnMic.isEnabled = canCompose && canFile
         binding.btnAudioRecord.isEnabled = canCompose && canFile
+        binding.btnExpand.isEnabled = canCompose && canText
+        binding.refreshComposer(canText, canFile)
         threadBack.isEnabled = root != null || threadNavigation.target != null ||
             threadScreenAnimation != null
     }
@@ -820,9 +860,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                     val message = s.toString()
                     val hasMessage = !TextUtils.isEmpty(message)
                     presenter.onComposingChanged(hasMessage)
-                    val canText = presenter.canSendText(outgoingReplyTarget())
-                    msgSend.isVisible = hasMessage && canText
-                    emojiSend.isVisible = !hasMessage && canText
+                    refreshComposer()
                     mPreferences?.let { preferences ->
                         if (hasMessage)
                             preferences.edit { putString(threadState.draftKey, message) }
@@ -855,12 +893,33 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             ongoingCallPane.setOnClickListener { presenter.clickOnGoingPane() }
             msgSend.setOnClickListener { sendMessageText() }
             setupInlineAudioRecorder(this)
-            emojiSend.setOnClickListener { sendEmoji() }
-            btnMenu.setOnClickListener { expandMenu(it) }
-            btnTakePicture.setOnClickListener {
-                attachmentReplyTarget = outgoingReplyTarget()
-                takePicture()
+            btnVoice.setOnClickListener { switchInput(!voiceMode) }
+            btnMic.setOnClickListener { sendAudioMessage() }
+            btnAudioRecord.setOnClickListener { sendAudioMessage() }
+            btnExpand.setOnClickListener {
+                expandedInput = !expandedInput
+                refreshComposer()
+                msgInputTxt.requestFocus()
             }
+            msgInputTxt.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                btnExpand.isVisible = editorBox.isVisible && (expandedInput || msgInputTxt.lineCount >= 3)
+            }
+            emojiSend.setOnClickListener {
+                if (voiceMode) switchInput(false)
+                cx.ring.client.EmojiChooserBottomSheet { emoji ->
+                    val input = binding?.msgInputTxt ?: return@EmojiChooserBottomSheet
+                    if (emoji != null && input.isEnabled) {
+                        val start = input.selectionStart.takeIf { it >= 0 } ?: input.length()
+                        val end = input.selectionEnd.takeIf { it >= 0 } ?: start
+                        input.text.replace(minOf(start, end), maxOf(start, end), emoji)
+                        input.setSelection(minOf(start, end) + emoji.length)
+                        input.requestFocus()
+                    }
+                }.show(childFragmentManager, "composer-emoji")
+            }
+            emojiSend.setOnLongClickListener { sendEmoji(); true }
+            btnMenu.setOnClickListener { expandMenu(it) }
+            msgSend.setOnLongClickListener { expandMenu(it); true }
             threadClose.setOnClickListener { closeThread() }
             unknownContactButton.setOnClickListener { presenter.onAddContact() }
             btnBlock.setOnClickListener { presenter.onBlockIncomingContactRequest() }
@@ -942,7 +1001,8 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     }
 
     override fun setConversationSymbol(symbol: CharSequence) {
-        binding?.emojiSend?.text = getConversationSymbol(requireContext(), symbol)
+        quickEmoji = getConversationSymbol(requireContext(), symbol)
+        binding?.emojiSend?.contentDescription = getString(R.string.conversation_preference_emoji) + " " + quickEmoji
     }
 
     override fun onDestroyView() {
@@ -1009,7 +1069,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             return
         }
         presenter.sendTextMessage(
-            binding!!.emojiSend.text.toString(), replyingTo ?: currentThreadRoot()
+            (quickEmoji ?: getString(R.string.conversation_default_emoji)).toString(), replyingTo ?: currentThreadRoot()
         )
         clearReply()
     }
@@ -1018,7 +1078,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         if (!canSendThreadReply()) return
         val popup = PopupMenu(requireContext(), v)
         popup.inflate(R.menu.conversation_share_actions)
-        val fileActions = setOf(R.id.conv_send_video, R.id.conv_send_file, R.id.conv_select_media)
+        val fileActions = setOf(R.id.conv_take_photo, R.id.conv_send_video, R.id.conv_send_file, R.id.conv_select_media)
         popup.setOnMenuItemClickListener { item: MenuItem ->
             attachmentReplyTarget = outgoingReplyTarget()
             if (item.itemId in fileActions && !presenter.canSendFile(attachmentReplyTarget)) {
@@ -1026,7 +1086,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 return@setOnMenuItemClickListener false
             }
             when (item.itemId) {
-                //R.id.conv_send_audio -> sendAudioMessage()
+                R.id.conv_take_photo -> takePicture()
                 R.id.conv_send_video -> sendVideoMessage()
                 R.id.conv_send_file -> openFilePicker()
                 R.id.conv_select_media -> openGallery()
@@ -1933,13 +1993,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
 
     private fun setLoading(isLoading: Boolean) {
         val binding = binding ?: return
-        if (isLoading) {
-            binding.btnTakePicture.visibility = View.GONE
-            binding.pbDataTransfer.visibility = View.VISIBLE
-        } else {
-            binding.btnTakePicture.visibility = View.VISIBLE
-            binding.pbDataTransfer.visibility = View.GONE
-        }
+        binding.pbDataTransfer.isVisible = isLoading
     }
 
     override fun openConversation(accountId: String, conversationUri: net.jami.model.Uri) {
@@ -2054,6 +2108,10 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             errorMsgPane.visibility = View.VISIBLE
             errorMsgPane.setOnClickListener(null)
             errorMsgPane.setText(R.string.error_account_offline)
+            msgInputTxt.isEnabled = false
+            btnMic.isEnabled = false
+            btnVoice.isEnabled = false
+            btnExpand.isEnabled = false
             for (idx in 0 until btnContainer.childCount) {
                 btnContainer.getChildAt(idx).isEnabled = false
             }

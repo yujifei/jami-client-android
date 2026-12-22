@@ -26,8 +26,8 @@ android {
         applicationId = lanqiaoPackage
         minSdk = 26
         targetSdk = 37
-        versionCode = 522
-        versionName = "20261208-14-LanQiao"
+        versionCode = 523
+        versionName = "20261208-15-LanQiao"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {

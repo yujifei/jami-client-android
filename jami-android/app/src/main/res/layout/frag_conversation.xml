@@ -428,9 +428,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="2dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="4dp"
                 android:layout_marginRight="2dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="4dp"
                 android:minHeight="48dp"
                 android:visibility="invisible"
                 app:cardBackgroundColor="@color/lq_bar"
@@ -487,21 +487,31 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     <LinearLayout
                         android:id="@+id/btn_container"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="4dp">
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
 
-                        <ImageButton
-                            android:id="@+id/btn_audio_record"
-                            android:layout_width="42dp"
-                            android:layout_height="match_parent"
-                            android:background="?selectableItemBackgroundBorderless"
-                            android:contentDescription="@string/take_a_photo"
-                            android:padding="8dp"
-                            app:srcCompat="@drawable/baseline_mic_24" />
+                        <FrameLayout
+                            android:id="@+id/voice_column"
+                            android:layout_width="46dp"
+                            android:layout_height="match_parent">
+                            <ImageButton
+                                android:id="@+id/btn_voice"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:background="?selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/lq_voice"
+                                android:padding="9dp"
+                                app:srcCompat="@drawable/lq_voice" android:layout_gravity="bottom" />
+                            <ImageButton
+                                android:id="@+id/btn_expand"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="?selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/lq_expand"
+                                android:padding="8dp"
+                                app:srcCompat="@drawable/lq_expand" android:layout_gravity="top|center_horizontal" android:visibility="gone" />
+                        </FrameLayout>
 
                         <ProgressBar
                             android:id="@+id/pb_data_transfer"
@@ -517,61 +527,90 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                             android:visibility="gone"
                             tools:listitem="@layout/item_number_selected" />
 
-                        <EditText
-                            android:id="@+id/msg_input_txt"
-                            android:saveEnabled="false"
+                        <FrameLayout
+                            android:id="@+id/editor_box"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:background="@drawable/lq_input"
-                            android:minHeight="40dp"
-                            android:hint="@string/write_a_message"
-                            android:imeOptions="actionSend|flagNoExtractUi"
-                            android:importantForAutofill="no"
-                            android:inputType="textShortMessage|textImeMultiLine|text|textMultiLine|textCapSentences"
-                            android:maxLines="5"
-                            android:padding="8dp" />
+                            android:layout_height="wrap_content"
+                            android:layout_marginVertical="3dp"
+                            android:background="@drawable/lq_input">
+
+                            <EditText
+                                android:id="@+id/msg_input_txt"
+                                android:saveEnabled="false"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@null"
+                                android:gravity="start|center_vertical"
+                                android:minHeight="40dp"
+                                android:paddingStart="9dp"
+                                android:paddingEnd="34dp"
+                                android:paddingVertical="7dp"
+                                android:textSize="16sp"
+                                android:textColor="@color/lq_ink"
+                                android:imeOptions="actionSend|flagNoExtractUi"
+                                android:importantForAutofill="no"
+                                android:inputType="textShortMessage|textImeMultiLine|text|textMultiLine|textCapSentences"
+                                android:maxLines="5" />
+
+                            <ImageButton
+                                android:id="@+id/btn_mic"
+                                android:layout_width="34dp"
+                                android:layout_height="40dp"
+                                android:layout_gravity="bottom|end"
+                                android:padding="6dp"
+                                android:background="?selectableItemBackgroundBorderless"
+                                android:contentDescription="@string/lq_voice"
+                                app:tint="@color/lq_muted"
+                                app:srcCompat="@drawable/baseline_mic_24" />
+                        </FrameLayout>
 
                         <TextView
-                            android:id="@+id/emoji_send"
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:background="?selectableItemBackgroundBorderless"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="8dp"
-                            android:textSize="18sp"
-                            tools:text="@string/conversation_default_emoji" />
+                            android:id="@+id/btn_audio_record"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="40dp"
+                            android:layout_marginVertical="3dp"
+                            android:background="@drawable/lq_input"
+                            android:gravity="center"
+                            android:text="@string/lq_hold"
+                            android:textColor="@color/lq_ink"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:visibility="gone" />
 
                         <ImageButton
+                            android:id="@+id/emoji_send"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:background="?selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/conversation_preference_emoji"
+                            android:padding="9dp"
+                            app:srcCompat="@drawable/lq_smile" />
+
+                        <TextView
                             android:id="@+id/msg_send"
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:background="?selectableItemBackgroundBorderless"
-                            android:contentDescription="@string/send_message"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="8dp"
-                            android:visibility="gone"
-                            app:srcCompat="@drawable/send_24px"
-                            tools:visibility="visible" />
-
-                        <ImageButton
-                            android:id="@+id/btn_take_picture"
-                            android:layout_width="36dp"
-                            android:layout_height="match_parent"
-                            android:background="?selectableItemBackgroundBorderless"
-                            android:contentDescription="@string/take_a_photo"
-                            android:padding="8dp"
-                            app:srcCompat="@drawable/baseline_photo_camera_24" />
+                            android:layout_height="34dp"
+                            android:layout_marginBottom="6dp"
+                            android:layout_marginEnd="8dp"
+                            android:minWidth="50dp"
+                            android:paddingHorizontal="8dp"
+                            android:background="@drawable/lq_send"
+                            android:gravity="center"
+                            android:text="@string/audio_recording_send"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:visibility="gone" />
 
                         <ImageButton
                             android:id="@+id/btn_menu"
-                            android:layout_width="44dp"
-                            android:layout_height="match_parent"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
                             android:background="?selectableItemBackgroundBorderless"
                             android:contentDescription="@string/share_label"
-                            android:padding="8dp"
+                            android:padding="9dp"
                             app:srcCompat="@drawable/lq_plus" />
-
                     </LinearLayout>
                 </LinearLayout>
 

@@ -18,6 +18,11 @@
         tools:ignore="AlwaysShowAction" />
 
     <item
+        android:id="@+id/conv_take_photo"
+        android:icon="@drawable/baseline_photo_camera_24"
+        android:title="@string/take_a_photo" />
+
+    <item
         android:id="@+id/conv_select_media"
         android:icon="@drawable/baseline_photo_library_24"
         android:title="@string/select_media"

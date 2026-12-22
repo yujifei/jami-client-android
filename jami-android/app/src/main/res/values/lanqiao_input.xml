@@ -1,0 +1,7 @@
+<resources>
+    <string name="lq_hold">Hold to talk</string>
+    <string name="lq_voice">Voice message</string>
+    <string name="lq_keyboard">Keyboard</string>
+    <string name="lq_expand">Expand input</string>
+    <string name="lq_collapse">Collapse input</string>
+</resources>

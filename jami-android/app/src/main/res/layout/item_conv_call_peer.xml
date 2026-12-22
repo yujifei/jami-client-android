@@ -21,16 +21,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     android:id="@+id/callLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/padding_xsmall">
+    android:paddingBottom="14dp">
 
     <TextView
         android:id="@+id/msg_details_txt_perm"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:paddingVertical="@dimen/conversation_date_padding"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="@dimen/conversation_timestamp_textsize"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/lq_muted"
+        android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -55,22 +56,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         tools:visibility="visible" />
     <!-- maxEms="8" to have around 16 characters displayed -->
 
-    <cx.ring.views.AvatarView
-        android:id="@+id/photo"
-        android:layout_width="@dimen/conversation_avatar_size"
-        android:layout_height="@dimen/conversation_avatar_size"
-        android:layout_gravity="start|bottom"
-        android:layout_marginStart="16dp"
-        app:layout_constraintBottom_toBottomOf="@id/callInfoLayout"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:srcCompat="@color/blue_200"
-        tools:visibility="visible" />
+
 
     <LinearLayout
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintHorizontal_bias="0"
         android:id="@+id/callInfoLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/conditional_left_conversation_margin"
+        android:layout_marginStart="6dp"
         android:layout_marginEnd="@dimen/conversation_avatar_size"
         android:paddingHorizontal="@dimen/text_message_padding"
         android:paddingVertical="@dimen/padding_call_vertical"
@@ -80,7 +75,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
         <ImageView
             android:id="@+id/call_icon"
-            android:layout_width="15dp"
+            android:layout_width="20dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="0dp"
@@ -98,7 +93,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:scrollHorizontally="true"
             android:singleLine="true"
             android:textColor="@color/colorOnSurface"
-            android:textSize="13sp"
+            android:textSize="16sp"
             tools:text="Incoming call" />
 
         <TextView
@@ -108,7 +103,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/colorOnSurface"
-            android:textSize="13sp"
+            android:textSize="16sp"
             tools:text="- Lasted 17:26" />
 
         <TextView
@@ -119,7 +114,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/file_time_text_in"
-            android:textSize="@dimen/conversation_timestamp_textsize"
+            android:textSize="12sp"
             tools:text="11:36am" />
 
     </LinearLayout>
@@ -136,4 +131,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         tools:layout_width="@dimen/conversation_avatar_size_small"
         tools:visibility="visible" />
 
+    <cx.ring.views.AvatarView
+        android:id="@+id/photo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/lq_input"
+        android:clipToOutline="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/callInfoLayout" />
 </androidx.constraintlayout.widget.ConstraintLayout>

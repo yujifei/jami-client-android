@@ -711,7 +711,9 @@ class ConversationFacade(
             // For a one to one conversation, contact is strongly related, so remove the contact.
             // This will remove related conversations
             val conversation = account.getSwarm(conversationUri.rawRingId)
+            if (conversation?.isPersonal == true) return Completable.complete()
             if (conversation != null && conversation.mode.blockingFirst() === Conversation.Mode.OneToOne) {
+                if (conversation.contact?.isUser == true) return Completable.complete()
                 if (!shouldClearConversation) {
                     val contact = conversation.contact
                     mAccountService.removeContact(accountId, contact!!.uri.rawRingId, false)

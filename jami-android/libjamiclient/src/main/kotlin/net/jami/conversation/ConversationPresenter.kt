@@ -448,6 +448,10 @@ class ConversationPresenter @Inject constructor(
      *
      * @param withCamera Indicates whether the call should include camera functionality.
      */
+    fun conversationAccount() = accountService.getAccount(mConversation?.accountId)
+
+    fun canRedial(): Boolean = canCall() && !isGroup() && mConversation?.currentCall == null
+
     fun goToCall(withCamera: Boolean) {
         if (!canCall()) {
             view?.displayErrorToast(Error.PERMISSION_DENIED)

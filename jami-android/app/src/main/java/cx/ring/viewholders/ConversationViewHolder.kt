@@ -60,16 +60,7 @@ class ConversationViewHolder(v: ViewGroup, val type: MessageType) : RecyclerView
     var mMsgTxt: TextView? = null
     var mMsgDetailTxt: TextView? = null
     var mMsgDetailTxtPerm: TextView? = null
-    val mAvatar: AvatarView? = when (type) {
-        MessageType.INCOMING_CALL_INFORMATION,
-        MessageType.INCOMING_TEXT_MESSAGE,
-        MessageType.ONGOING_GROUP_CALL,
-        MessageType.INCOMING_FILE,
-        MessageType.INCOMING_IMAGE,
-        MessageType.INCOMING_AUDIO,
-        MessageType.INCOMING_VIDEO-> v.findViewById(R.id.photo)
-        else -> null
-    }
+    val mAvatar: AvatarView? = v.findViewById(R.id.photo)
     val mImage: ImageView? = when (type) {
         MessageType.INCOMING_IMAGE,
         MessageType.OUTGOING_IMAGE -> v.findViewById(R.id.image)

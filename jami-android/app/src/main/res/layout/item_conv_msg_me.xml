@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     android:id="@+id/message_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/padding_xsmall">
+    android:paddingBottom="14dp">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/left_guideline"
@@ -35,9 +35,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:id="@+id/message_time_permanent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/conversation_date_padding"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="@dimen/conversation_timestamp_textsize"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/lq_muted"
+        android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -51,7 +52,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:layout_marginStart="70dp"
-        android:layout_marginEnd="@dimen/conversation_me_margin_end"
+        android:layout_marginEnd="58dp"
         android:background="@drawable/textmsg_bg_out"
         android:backgroundTint="@color/conversation_secondary_background"
         android:padding="5dp"
@@ -98,11 +99,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="-6.5dp"
-        android:layout_marginEnd="@dimen/conversation_me_margin_end"
+        android:layout_marginEnd="58dp"
         android:background="@drawable/textmsg_bg_out_reply"
         android:clipToPadding="false"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="5dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="17dp"
+        android:paddingVertical="9dp"
         android:theme="@style/OutgoingTextMesssage"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="parent"
@@ -127,7 +129,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:id="@+id/status_icon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="5dp"
+        android:layout_marginEnd="46dp"
         app:layout_constraintBottom_toBottomOf="@id/message_content"
         app:layout_constraintEnd_toEndOf="parent"
         tools:background="@color/purple_300"
@@ -152,4 +154,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         tools:text="👍 😍 3"
         tools:visibility="visible" />
 
+    <cx.ring.views.AvatarView
+        android:id="@+id/photo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/lq_input"
+        android:clipToOutline="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/message_content" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -50,6 +50,7 @@ class CallHistory : Interaction {
     var contactNumber: String? = null
         private set
 
+    var callMedia: String? = null
     var confId: String? = null
     var hostDevice: String? = null
     var hostUri: String? = null

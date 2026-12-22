@@ -1776,7 +1776,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             setConversationTitle(threadConversationName, conversation)
             if (conversation.uriTitle != conversation.title) {
                 contactSubtitle.text = conversation.uriTitle
-                contactSubtitle.visibility = View.VISIBLE
+                contactSubtitle.visibility = View.GONE
             } else {
                 contactSubtitle.text = ""
                 contactSubtitle.visibility = View.GONE

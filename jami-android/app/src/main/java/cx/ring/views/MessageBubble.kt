@@ -48,7 +48,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
     // Dimensions
     private val infoTextSize = resources.getDimension(R.dimen.custom_message_bubble_info_text_size)
     private val defaultTextSize =
-        resources.getDimension(R.dimen.custom_message_bubble_default_text_size)
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 17f, resources.displayMetrics)
     private val emojiOnlyTextSize = resources
         .getDimension(R.dimen.custom_message_bubble_emoji_only_text_size)
     private val infoLeftPadding = resources
@@ -92,9 +92,10 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
             val message = a.getString(R.styleable.MessageBubble_message)
             val time = a.getString(R.styleable.MessageBubble_time)
             val edited = a.getBoolean(R.styleable.MessageBubble_edited, false)
-            defaultTextColor = a.getColor(R.styleable.MessageBubble_android_textColor, context.getColor(R.color.colorOnSurface))
+            defaultTextColor = context.getColor(R.color.lq_ink)
             messageText.text = message
             messageTime.text = time
+            messageTime.isVisible = !time.isNullOrEmpty()
             messageEdited.isVisible = edited
             updateTextColor(defaultTextColor)
         }
@@ -135,6 +136,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
             text = message
         }
         messageTime.text = time
+        messageTime.isVisible = time.isNotEmpty()
         updateTextColor(defaultTextColor)
     }
 
@@ -144,6 +146,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
     fun updateDeleted(time: String, username: String) {
         messageEdited.visibility = GONE
         messageTime.text = time
+        messageTime.isVisible = time.isNotEmpty()
         messageText.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSize)
         messageText.setTypeface(null, Typeface.ITALIC)
         messageText.text = String.format(context.getString(R.string.conversation_message_deleted), username)
@@ -163,6 +166,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
         messageText.text = text
         messageText.setTextIsSelectable(true)
         messageTime.text = time
+        messageTime.isVisible = time.isNotEmpty()
         // Emoji is not in the bubble, so should be contrasted with conversation background.
         updateTextColor(contrastedDefaultTextColor)
     }

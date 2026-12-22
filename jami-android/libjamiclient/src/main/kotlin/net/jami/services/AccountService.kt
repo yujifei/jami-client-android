@@ -1647,6 +1647,7 @@ class AccountService(
                     if (contact.isUser) Direction.OUTGOING else Direction.INCOMING
                 CallHistory(null, account.accountId, authorUri.rawUriString, callDirection, timestamp)
                     .apply {
+                        callMedia = message["callMedia"]
                         message["duration"]?.let { d -> duration = d.toLong() }
                         message["confId"]?.let { c -> confId = c }
                         message["device"]?.let { d -> hostDevice = d }

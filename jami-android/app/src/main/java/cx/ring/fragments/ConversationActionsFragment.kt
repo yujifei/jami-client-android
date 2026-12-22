@@ -362,6 +362,11 @@ class ConversationActionsFragment : Fragment() {
             } else {
                 conversationDelete.text = resources.getString(R.string.delete_contact)
             }
+            if (conversation.isPersonal || conversation.contact?.isUser == true) {
+                conversationDelete.isVisible = false
+                conversationRemove.isVisible = false
+                blockContact.isVisible = false
+            }
         } else {    // If conversation mode is not one to one
             contactPanel.isVisible = false
             contactSectionHeader.isVisible = false

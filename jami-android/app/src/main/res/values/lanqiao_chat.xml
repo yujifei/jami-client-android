@@ -1,0 +1,8 @@
+<resources>
+    <color name="lq_chat">#EDEDED</color>
+    <color name="lq_bar">#F7F7F7</color>
+    <color name="lq_received">#FFFFFF</color>
+    <color name="lq_sent">#95EC69</color>
+    <color name="lq_ink">#171717</color>
+    <color name="lq_muted">#888888</color>
+</resources>

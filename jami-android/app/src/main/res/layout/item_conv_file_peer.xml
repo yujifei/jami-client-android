@@ -25,7 +25,7 @@
     android:clickable="true"
     android:descendantFocusability="blocksDescendants"
     android:focusable="true"
-    android:paddingBottom="@dimen/padding_xsmall">
+    android:paddingBottom="14dp">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/right_guideline"
@@ -38,9 +38,10 @@
         android:id="@+id/message_time_permanent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/conversation_date_padding"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="@dimen/conversation_timestamp_textsize"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/lq_muted"
+        android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -65,20 +66,13 @@
         tools:text="Bob"
         tools:visibility="visible" />
 
-    <cx.ring.views.AvatarView
-        android:id="@+id/photo"
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/conversation_avatar_size"
-        android:layout_marginStart="@dimen/base_left_conversation_margin"
-        app:layout_constraintBottom_toBottomOf="@id/fileInfoLayout"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:avatar="@tools:sample/avatars" />
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/fileInfoLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/conditional_left_conversation_margin"
+        android:layout_marginStart="6dp"
         android:animateLayoutChanges="true"
         android:background="@drawable/filemsg_background_in"
         app:layout_constrainedWidth="true"
@@ -162,7 +156,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="@color/file_time_text_in"
-            android:textSize="@dimen/conversation_timestamp_textsize"
+            android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1"
@@ -200,4 +194,13 @@
         tools:layout_height="@dimen/conversation_avatar_size_small"
         tools:layout_width="@dimen/conversation_avatar_size_small" />
 
+    <cx.ring.views.AvatarView
+        android:id="@+id/photo"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/lq_input"
+        android:clipToOutline="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/fileInfoLayout" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -215,6 +215,10 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
     }
 
     override fun onItemLongClick(item: Conversation) {
+        if (item.isPersonal || (!item.isGroup() && item.contact?.isUser == true)) {
+            openConversationDetails(item)
+            return
+        }
         if (item.isSwarm) {
             val effectiveMode = item.effectiveMode
             if (effectiveMode.isGroup) {

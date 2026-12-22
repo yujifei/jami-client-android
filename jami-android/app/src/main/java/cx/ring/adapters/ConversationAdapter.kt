@@ -112,6 +112,7 @@ class ConversationAdapter(
     private val isSearch: Boolean = false,
     private val isThreadProjection: Boolean = false
 ) : RecyclerView.Adapter<ConversationViewHolder>() {
+    private var lastRedial: Long = -1000L
     private var mInteractions: MutableList<Interaction> = ArrayList<Interaction>()
     private val res = conversationFragment.resources
     private val mPictureMaxSize =
@@ -229,7 +230,13 @@ class ConversationAdapter(
     private fun configureTimestamp(viewHolder: ConversationViewHolder, interaction: Interaction, isDateShown: Boolean) {
         if (isDateShown) {
             viewHolder.compositeDisposable.add(timestampUpdateTimer
-                .map { TextUtils.timestampToDate(viewHolder.itemView.context, formatter, interaction.timestamp) }
+                .observeOn(DeviceUtils.uiScheduler)
+                .map {
+                    val ctx = viewHolder.itemView.context
+                    val time = TextUtils.timestampToTime(ctx, formatter, interaction.timestamp)
+                    if (DateUtils.isToday(interaction.timestamp)) time
+                    else TextUtils.timestampToDate(ctx, formatter, interaction.timestamp) + " " + time
+                }
                 .observeOn(DeviceUtils.uiScheduler)
                 .subscribe { viewHolder.mMsgDetailTxtPerm?.text = it })
             viewHolder.mMsgDetailTxtPerm?.visibility = View.VISIBLE
@@ -774,9 +781,55 @@ class ConversationAdapter(
             }
         }
         conversationViewHolder.updateThreadFooter(interaction.isIncoming)
+        bindChatRow(conversationViewHolder, interaction)
 
         if (isSearch)
             configureSearchResult(conversationViewHolder, interaction)
+    }
+
+    private val myAvatar by lazy {
+        presenter.conversationAccount()?.let { account ->
+            AvatarDrawable.load(conversationFragment.requireContext().applicationContext, account, false)
+                .replay(1).refCount()
+        }
+    }
+
+    private fun bindChatRow(holder: ConversationViewHolder, item: Interaction) {
+        val photo = holder.mAvatar ?: return
+        if (item is CallHistory && item.isGroupCall) return
+        val ctx = photo.context
+        val incoming = item.isIncoming
+        val ink = ctx.getColor(R.color.lq_ink)
+        val bubble = if (incoming) R.drawable.lq_received else R.drawable.lq_sent
+        holder.mFileTime?.visibility = View.GONE
+        holder.mCallTime?.visibility = View.GONE
+        holder.mMessageBubble?.let {
+            if (it.background != null) {
+                it.setBubbleColor(null)
+                it.setBackgroundResource(bubble)
+            }
+        }
+        holder.mFileInfoLayout?.apply {
+            setBackgroundResource(if (incoming) R.drawable.lq_incoming_card else R.drawable.lq_card)
+            holder.mFileTitle?.setTextColor(ink)
+            holder.mFileSize?.setTextColor(ctx.getColor(R.color.lq_muted))
+        }
+        photo.clearAnimation()
+        photo.alpha = 1f
+        photo.visibility = View.VISIBLE
+        val contact = item.contact
+        val accountId = item.account ?: return
+        val self = !incoming || contact?.isUser == true
+        photo.setAvatar(AvatarDrawable.Builder().withId(if (self) accountId else contact?.primaryNumber ?: "")
+            .withCircleCrop(false).build(ctx))
+        val stream = if (self) myAvatar else contact?.let {
+            presenter.contactService.observeContact(accountId, it, false)
+                .observeOn(DeviceUtils.uiScheduler)
+                .map { model -> AvatarDrawable.Builder().withContact(model)
+                    .withCircleCrop(false).withPresence(false).build(ctx) }
+        }
+        if (stream != null) holder.compositeDisposable.add(stream.observeOn(DeviceUtils.uiScheduler)
+            .subscribe({ photo.setAvatar(AvatarDrawable(it)) }, { /* Keep the local placeholder. */ }))
     }
 
     override fun onViewAttachedToWindow(holder: ConversationViewHolder) {
@@ -1161,6 +1214,8 @@ class ConversationAdapter(
                 ) {
                     view.background?.setTint(convColor)
                 } else view.background?.setTintList(null)
+                viewHolder.mMessageBubble?.setBubbleColor(null)
+                viewHolder.mFileInfoLayout?.background?.setTintList(null)
 
                 viewHolder.compositeDisposable.remove(disposable)
             }
@@ -1614,7 +1669,7 @@ class ConversationAdapter(
         val msgSequenceType = getMsgSequencing(position, isDateShown)
 
         val message = interaction.body?.trim() ?: ""
-        val messageTime = TextUtils.timestampToTime(context, formatter, mInteractions[position].timestamp)
+        val messageTime = ""
         val timePermanent = viewHolder.mMsgDetailTxtPerm
 
         // Add margin if message need to be separated.
@@ -2172,7 +2227,53 @@ class ConversationAdapter(
                 }
             }
 
-            typeCall.text = typeCallTxt
+            val video = when (callHistory.callMedia) {
+                "video" -> true
+                "audio" -> false
+                else -> null
+            }
+            val label = when (video) {
+                true -> context.getString(R.string.ab_action_video_call)
+                false -> context.getString(R.string.ab_action_audio_call)
+                null -> null
+            }
+            callInfoLayout.setBackgroundResource(if (callHistory.isIncoming) R.drawable.lq_received else R.drawable.lq_sent)
+            val dp = context.resources.displayMetrics.density
+            callInfoLayout.setPadding((15 * dp).toInt(), (9 * dp).toInt(), (15 * dp).toInt(), (9 * dp).toInt())
+            typeCall.setTextColor(context.getColor(R.color.lq_ink))
+            detailCall.text = null
+            val duration = callHistory.duration ?: 0L
+            val chinese = java.util.Locale.getDefault().language == "zh"
+            typeCall.text = if (duration > 0L) {
+                val time = DateUtils.formatElapsedTime(null, duration / 1000)
+                if (chinese) "通话时长 $time" else context.getString(R.string.call_duration, time)
+            } else typeCallTxt
+            callInfoLayout.contentDescription = listOfNotNull(label, typeCall.text).joinToString(" ")
+            callIcon.scaleX = 1f
+            callIcon.setImageResource(if (video == true) R.drawable.outline_videocam_24 else R.drawable.outline_call_24)
+            callIcon.drawable.setTint(context.getColor(if (callHistory.isMissed) R.color.call_missed else R.color.lq_ink))
+            callInfoLayout.setOnClickListener(null)
+            callInfoLayout.isClickable = false
+            if (!isSearch && !isThreadProjection && !callHistory.isConferenceParticipant && !presenter.isGroup()) {
+                fun dial(withCamera: Boolean) {
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    if (!presenter.canRedial() || now - lastRedial < 1000L) return
+                    lastRedial = now
+                    presenter.goToCall(withCamera)
+                }
+                callInfoLayout.setOnClickListener {
+                    if (!presenter.canRedial()) return@setOnClickListener
+                    if (video != null) {
+                        dial(video)
+                    } else {
+                        MaterialAlertDialogBuilder(context)
+                            .setItems(arrayOf(context.getString(R.string.ab_action_audio_call),
+                                context.getString(R.string.ab_action_video_call))) { _, which -> dial(which == 1) }
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show()
+                    }
+                }
+            }
         }
     }
 
@@ -2274,7 +2375,9 @@ class ConversationAdapter(
     // Used to show the date between messages.
     private fun hasPermanentDateString(message: Interaction, position: Int): Boolean {
         val previousMessageTimestamp =
-            getPreviousInteractionFromPosition(position)?.timestamp ?: return false
+            getPreviousInteractionFromPosition(position)?.timestamp ?: return true
+        if (kotlin.math.abs(message.timestamp - previousMessageTimestamp) >= TimeUnit.MINUTES.toMillis(5))
+            return true
 
         // Create Calendar instances for each timestamp
         val calendar1 = Calendar.getInstance().apply { timeInMillis = message.timestamp }

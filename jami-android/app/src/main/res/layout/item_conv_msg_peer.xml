@@ -21,15 +21,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     android:id="@+id/message_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="@dimen/padding_xsmall">
+    android:paddingBottom="14dp">
 
     <TextView
         android:id="@+id/message_time_permanent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/conversation_date_padding"
-        android:textColor="@color/textColorSecondary"
-        android:textSize="@dimen/conversation_timestamp_textsize"
+        android:paddingTop="6dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/lq_muted"
+        android:textSize="12sp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -112,12 +113,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:id="@+id/message_content"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/conditional_left_conversation_margin"
+        android:layout_marginStart="6dp"
         android:layout_marginTop="-6.5dp"
         android:background="@drawable/textmsg_bg_in_reply"
         android:clipToPadding="false"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="5dp"
+        android:paddingStart="17dp"
+        android:paddingEnd="12dp"
+        android:paddingVertical="9dp"
         android:theme="@style/IncomingTextMessage"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="@+id/right_guideline"
@@ -168,12 +170,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     <cx.ring.views.AvatarView
         android:id="@+id/photo"
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/conversation_avatar_size"
-        android:layout_marginStart="@dimen/base_left_conversation_margin"
-        app:layout_constraintBottom_toBottomOf="@id/message_content"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/lq_input"
+        android:clipToOutline="true"
         app:layout_constraintStart_toStartOf="parent"
-        tools:srcCompat="@color/blue_200"
-        tools:visibility="visible" />
-
+        app:layout_constraintTop_toTopOf="@id/message_content" />
 </androidx.constraintlayout.widget.ConstraintLayout>

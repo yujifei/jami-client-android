@@ -27,7 +27,6 @@ import android.os.Bundle
 import android.os.IBinder
 import android.os.Handler
 import android.os.Looper
-import android.system.Os
 import android.telecom.PhoneAccount
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
@@ -182,6 +181,11 @@ abstract class JamiApplication : Application() {
                     if (!JamiBackupAgent.canStartRuntime(backupGeneration) || daemon.isStarted) {
                         false
                     } else {
+                        // Install the packaged CA bundle before the first directory request.
+                        val caName = getString(R.string.ca_root_file)
+                        val caFile = File(filesDir, caName)
+                        check(AndroidFileUtils.copyAsset(assets, caName, caFile))
+                        check(JamiService.configureDirectoryCa(caFile.absolutePath))
                         daemon.startDaemon()
                         true
                     }
@@ -321,11 +325,6 @@ abstract class JamiApplication : Application() {
 
         mPreferencesService.loadDarkMode()
         Completable.fromAction {
-            val caRootFile = getString(R.string.ca_root_file)
-            val dest = File(filesDir, caRootFile)
-            AndroidFileUtils.copyAsset(assets, caRootFile, dest)
-            Os.setenv("CA_ROOT_FILE", dest.absolutePath, true)
-
             val path = AndroidFileUtils.ringtonesPath(this)
             val defaultRingtone = File(path, getString(R.string.ringtone_default_name))
             val defaultLink = File(path, "default.opus")

@@ -106,6 +106,7 @@ class JamiAccountSummaryFragment :
             childFragmentManager.popBackStack()
         }
     }
+    private var inviteDialog: AlertDialog? = null
     private var mWaitDialog: AlertDialog? = null
     private var mAccountHasPassword = true
     private var mBestName = ""
@@ -170,6 +171,7 @@ class JamiAccountSummaryFragment :
         FragAccSummaryBinding.inflate(inflater, container, false).apply {
             onAppBarScrollTargetViewChanged(scrollview)
             toolbar.setNavigationOnClickListener { activity?.onBackPressedDispatcher?.onBackPressed() }
+            createMemberInvite.setOnClickListener { generateMemberInvite() }
             setupPasswordLogin.setOnClickListener { configureLogin() }
             linkNewDevice.setOnClickListener { showLinkNewDevice() }
             linkedDevices.setRightDrawableOnClickListener { onDeviceRename() }
@@ -194,6 +196,8 @@ class JamiAccountSummaryFragment :
     }
 
     override fun onDestroyView() {
+        inviteDialog?.dismiss()
+        inviteDialog = null
         super.onDestroyView()
         mDisposableBag.clear()
         mBinding = null
@@ -243,6 +247,7 @@ class JamiAccountSummaryFragment :
             binding.userPhoto.setOnClickListener { profileContainerClicked(account) }
             binding.linkedDevices.text = account.deviceName
             setLinkedDevicesAdapter(account)
+            binding.createMemberInvite.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             binding.setupPasswordLogin.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             binding.linkNewDevice.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             mAccountHasPassword = account.hasPassword()
@@ -729,6 +734,52 @@ class JamiAccountSummaryFragment :
 
     override fun onDeviceRename(newName: String) {
         presenter.renameDevice(newName)
+    }
+
+    private fun generateMemberInvite() {
+        val id = mAccount?.accountId ?: return
+        val button = mBinding?.createMemberInvite ?: return
+        button.isEnabled = false
+        button.text = "正在生成…"
+        fun complete(result: String) {
+            button.isEnabled = true
+            button.text = "生成邀请码"
+            val ctx = context ?: return
+            if (mBinding == null || mAccount?.accountId != id) return
+            if (result.length != 39) {
+                val error = when (result) {
+                    "limited" -> "已达生成上限，请稍后再试或联系管理员撤销未用码。"
+                    "denied" -> "请确认账户已登录且未被停用。"
+                    else -> "生成失败，请检查网络后重试。"
+                }
+                android.widget.Toast.makeText(ctx, error, android.widget.Toast.LENGTH_LONG).show()
+                return
+            }
+            inviteDialog = MaterialAlertDialogBuilder(ctx)
+                .setTitle("一次性邀请码")
+                .setMessage("$result\n\n24 小时内有效，仅可使用一次。关闭后无法再次查看，请仅私下分享给一人。")
+                .setNegativeButton("关闭", null)
+                .setPositiveButton("复制邀请码") { _, _ ->
+                    val clip = android.content.ClipData.newPlainText("蓝桥邀请码", result)
+                    if (android.os.Build.VERSION.SDK_INT >= 24) {
+                        clip.description.extras = android.os.PersistableBundle().apply {
+                            putBoolean("android.content.extra.IS_SENSITIVE", true)
+                        }
+                    }
+                    val clipboard = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                        as android.content.ClipboardManager
+                    clipboard.setPrimaryClip(clip)
+                    android.widget.Toast.makeText(ctx, "邀请码已复制", android.widget.Toast.LENGTH_SHORT).show()
+                }
+                .setOnDismissListener { inviteDialog = null }
+                .show()
+            inviteDialog?.window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        }
+        mDisposableBag.add(Single.fromCallable {
+            net.jami.daemon.JamiService.createMemberInvite(id)
+        }.subscribeOn(io.reactivex.rxjava3.schedulers.Schedulers.io())
+            .observeOn(io.reactivex.rxjava3.android.schedulers.AndroidSchedulers.mainThread())
+            .subscribe({ complete(it.orEmpty()) }, { complete("") }))
     }
 
     private fun configureLogin() {

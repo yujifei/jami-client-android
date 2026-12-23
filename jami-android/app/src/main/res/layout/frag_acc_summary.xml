@@ -344,6 +344,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:paddingRight="4dp" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/create_member_invite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="生成邀请码" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/setup_password_login"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:text="设置登录密码" />

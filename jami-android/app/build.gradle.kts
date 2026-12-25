@@ -26,8 +26,8 @@ android {
         applicationId = lanqiaoPackage
         minSdk = 26
         targetSdk = 37
-        versionCode = 525
-        versionName = "20261208-17-LanQiao"
+        versionCode = 526
+        versionName = "20261208-18-LanQiao"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
@@ -61,6 +61,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+    // Compress native libraries for direct APK downloads. Android extracts them at install time.
+    // Use -PlanqiaoDirectLoad=true to load libraries from the APK and save device space.
+    packaging.jniLibs.useLegacyPackaging = !providers.gradleProperty("lanqiaoDirectLoad").map { it.toBoolean() }.getOrElse(false)
+    androidResources.localeFilters += listOf("zh", "zh-rCN", "zh-rTW", "zh-rHK", "b+zh+Hans", "b+zh+Hant", "en", "en-rUS", "en-rGB")
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -172,7 +176,6 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.leanback)
     implementation(libs.androidx.leanback.preference)
-    implementation(libs.androidx.car.app)
     implementation(libs.androidx.tvprovider)
     implementation(libs.androidx.media)
     implementation(libs.androidx.sharetarget)

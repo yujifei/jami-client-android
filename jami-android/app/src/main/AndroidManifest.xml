@@ -52,7 +52,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
-    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" tools:node="remove" />
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" tools:node="remove" />
 
     <uses-feature
         android:name="android.hardware.wifi"
@@ -65,9 +66,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:required="false" />
     <uses-feature
         android:name="android.hardware.bluetooth"
-        android:required="false" />
-    <uses-feature
-        android:name="android.software.leanback"
         android:required="false" />
     <uses-feature
         android:name="android.hardware.camera"
@@ -102,7 +100,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
-        android:banner="@mipmap/ic_banner"
         android:label="@string/app_name"
         android:hasFragileUserData="true"
         android:resizeableActivity="true"
@@ -117,9 +114,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <activity
             android:name="com.journeyapps.barcodescanner.CaptureActivity"
             tools:node="remove" />
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
         <meta-data
             android:name="firebase_analytics_collection_deactivated"
             android:value="true" />
@@ -366,135 +360,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             <intent-filter>
                 <action android:name=".service.DRingService" />
             </intent-filter>
-        </service> <!-- AndroidTV section -->
-        <activity
-            android:name=".tv.main.HomeActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Jami.Leanback.Main">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.BROWSABLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data
-                    android:host="${applicationId}"
-                    android:path="/home"
-                    android:scheme="lanqiaotv" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".tv.account.TVImportArchiveReceiverActivity"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:theme="@style/Theme.Leanback">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:mimeType="application/octet-stream" />
-                <data android:host="*" />
-                <data android:pathPattern=".*\\.jac" />
-            </intent-filter>
-        </activity>
-
-        <receiver
-            android:name=".tv.main.ChannelActionHandler"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <action android:name="android.media.tv.ACTION_INITIALIZE_PROGRAMS" />
-                <action android:name="android.media.tv.ACTION_PREVIEW_PROGRAM_BROWSABLE_DISABLED" />
-                <action android:name="android.media.tv.ACTION_PREVIEW_PROGRAM_ADDED_TO_WATCH_NEXT" />
-                <action android:name="android.media.tv.ACTION_WATCH_NEXT_PROGRAM_BROWSABLE_DISABLED" />
-            </intent-filter>
-        </receiver>
-
-        <activity
-            android:name=".tv.account.TVAccountWizard"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".tv.account.TVImportWizard"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".tv.account.TVExportWizard"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".tv.search.SearchActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Leanback" />
-        <activity
-            android:name=".tv.account.TVShareActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Ring.Leanback" />
-        <activity
-            android:name=".tv.call.TVCallActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
-            android:exported="false"
-            android:resizeableActivity="true"
-            android:showOnLockScreen="true"
-            android:supportsPictureInPicture="true"
-            android:theme="@style/AppTheme">
-            <intent-filter>
-                <action android:name="${applicationId}.action.CALL" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".tv.camera.CustomCameraActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme">
-            <intent-filter>
-                <action android:name="${applicationId}.action.CALL" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".tv.contact.TVContactActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Leanback.Details">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.BROWSABLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-
-                <data
-                    android:host="${applicationId}"
-                    android:pathPrefix="/conversation/"
-                    android:scheme="lanqiaotv" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".tv.settings.TVSettingsActivity"
-            android:exported="false"
-            android:theme="@style/LeanbackPreferences" />
-        <activity
-            android:name=".tv.contact.more.TVContactMoreActivity"
-            android:exported="false"
-            android:theme="@style/LeanbackPreferences" />
+        </service>
 
         <provider
             android:name="androidx.core.content.FileProvider"

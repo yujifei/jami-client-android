@@ -34,8 +34,6 @@ import android.text.format.Formatter
 import android.util.JsonWriter
 import android.util.Log
 import android.util.SparseArray
-import androidx.car.app.notification.CarAppExtender
-import androidx.car.app.notification.CarNotificationManager
 import androidx.core.app.*
 import androidx.core.app.Person
 import androidx.core.app.RemoteInput
@@ -54,10 +52,8 @@ import cx.ring.fragments.ConversationFragment
 import cx.ring.service.CallNotificationService
 import cx.ring.service.DRingService
 import cx.ring.settings.SettingsFragment
-import cx.ring.tv.call.TVCallActivity
 import cx.ring.utils.ContentUri
 import cx.ring.utils.ConversationPath
-import cx.ring.utils.DeviceUtils
 import cx.ring.views.AvatarDrawable
 import cx.ring.views.AvatarFactory
 import cx.ring.views.AvatarFactory.toAdaptiveIcon
@@ -109,25 +105,13 @@ class NotificationServiceImpl(
         }
     }
 
-    /**
-     * Starts the call activity directly for Android TV
-     *
-     * @param callId the call ID
-     */
-    private fun startCallActivity(callId: String) {
-        mContext.startActivity(Intent(Intent.ACTION_VIEW)
-                .putExtra(NotificationService.KEY_CALL_ID, callId)
-                .setClass(mContext.applicationContext, TVCallActivity::class.java)
-                .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
-    }
-
     private fun buildCallNotification(conference: Conference): Maybe<Notification> {
         val call = conference.firstCall ?: return Maybe.empty()
         val accountId = call.account
         val peer = call.contact ?: return Maybe.empty()
         return getProfileSingle(accountId, peer)
             .flatMapMaybe { contact ->
-                val callClass = if (DeviceUtils.isTv(mContext)) TVCallActivity::class.java else CallActivity::class.java
+                val callClass = CallActivity::class.java
                 val viewIntent = PendingIntent.getActivity(mContext, random.nextInt(), Intent(Intent.ACTION_VIEW)
                     .setClass(mContext, callClass)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -338,11 +322,6 @@ class NotificationServiceImpl(
             state == Connection.STATE_HOLDING
 
     private fun manageCallNotification(conference: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
-        if (DeviceUtils.isTv(mContext)) {
-            if (!remove) startCallActivity(conference.id)
-            return Completable.complete()
-        }
-
         val id = conference.id
         // remove+put is how the entry is moved to the end of the LinkedHashMap iteration order.
         // It must be atomic: the intermediate state is empty, and a concurrent chain reading
@@ -553,8 +532,6 @@ class NotificationServiceImpl(
      */
     override fun handleDataTransferNotification(transfer: DataTransfer, conversation: Conversation, remove: Boolean) {
         Log.d(TAG, "handleDataTransferNotification, a data transfer event is in progress $remove")
-        if (DeviceUtils.isTv(mContext))
-            return
         if (!remove) {
             showFileTransferNotification(conversation, transfer)
         } else {
@@ -634,7 +611,7 @@ class NotificationServiceImpl(
         val notificationId = getTextNotificationId(cpath.accountId, cvm.uri)
 
         if (remove) { // Remove the notification if the call is no longer in progress.
-            CarNotificationManager.from(mContext).cancel(notificationId)
+            notificationManager.cancel(notificationId)
             return
         }
 
@@ -671,7 +648,7 @@ class NotificationServiceImpl(
             .setLargeIcon(conversationProfile.first)
 
         // Notify the notification
-        CarNotificationManager.from(mContext).notify(notificationId, messageNotificationBuilder)
+        notificationManager.notify(notificationId, messageNotificationBuilder.build())
         // Save the notification builder for future reference
         mNotificationBuilders.put(notificationId, messageNotificationBuilder)
     }
@@ -778,7 +755,6 @@ class NotificationServiceImpl(
         val readPendingIntent = PendingIntent.getService(mContext, markAsReadId,
             Intent(DRingService.ACTION_CONV_READ, path, mContext, DRingService::class.java), ContentUri.immutable())
         messageNotificationBuilder
-            .extend(CarAppExtender.Builder().build())
             .addAction(NotificationCompat.Action.Builder(R.drawable.baseline_reply_24, replyLabel, replyPendingIntent)
                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
                 .setShowsUserInterface(false)
@@ -790,7 +766,7 @@ class NotificationServiceImpl(
                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
                 .setShowsUserInterface(false)
                 .build())
-        CarNotificationManager.from(mContext).notify(notificationId, messageNotificationBuilder)
+        notificationManager.notify(notificationId, messageNotificationBuilder.build())
         mNotificationBuilders.put(notificationId, messageNotificationBuilder)
     }
 

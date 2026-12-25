@@ -54,7 +54,6 @@ import androidx.recyclerview.widget.RecyclerView
 import cx.ring.R
 import cx.ring.adapters.ConversationAdapter
 import cx.ring.client.CallActivity
-import cx.ring.client.CollabDocuments
 import cx.ring.client.ConversationDetailsActivity
 import cx.ring.client.ConversationActivity
 import cx.ring.client.ConversationDetailsActivity.Companion.EXIT_REASON
@@ -1091,68 +1090,15 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_send_file -> openFilePicker()
                 R.id.conv_select_media -> openGallery()
                 R.id.conv_share_location -> shareLocation()
-                R.id.conv_new_document -> newCollabDocument()
-                R.id.chat_extensions -> presenter.showExtensionListHandlers()
             }
             false
         }
         fileActions.forEach { popup.menu.findItem(it).isVisible = presenter.canSendFile(outgoingReplyTarget()) }
-        popup.menu.findItem(R.id.conv_new_document).isVisible = presenter.canCreateDocument()
-        popup.menu.findItem(R.id.chat_extensions).isVisible = JamiService.getPluginsEnabled() && !JamiService.getChatHandlers().isEmpty()
         if (threadState.rootId != null) {
             popup.menu.findItem(R.id.conv_share_location).isVisible = false
-            popup.menu.findItem(R.id.conv_new_document).isVisible = false
-            popup.menu.findItem(R.id.chat_extensions).isVisible = false
         }
         popup.setForceShowIcon(true)
         popup.show()
-    }
-
-    private fun newCollabDocument() {
-        if (!presenter.canCreateDocument()) {
-            displayErrorToast(Error.PERMISSION_DENIED)
-            return
-        }
-        val path = ConversationPath.fromBundle(arguments) ?: return
-        CollabDocuments.promptNew(
-            requireContext(), path, presenter.collaborationService, mCompositeDisposable
-        )
-    }
-
-    override fun showExtensionListHandlers(accountId: String, contactId: String) {
-        Log.w(TAG, "show Extension Chat Handlers List")
-        val fragment = ExtensionHandlersListFragment.newInstance(accountId, contactId)
-        childFragmentManager.beginTransaction()
-            .add(R.id.extensionListHandlers, fragment, ExtensionHandlersListFragment.TAG)
-            .commit()
-        binding?.let { binding ->
-            val params = binding.mapCard.layoutParams as RelativeLayout.LayoutParams
-            if (params.width != ViewGroup.LayoutParams.MATCH_PARENT) {
-                params.width = ViewGroup.LayoutParams.MATCH_PARENT
-                params.height = ViewGroup.LayoutParams.MATCH_PARENT
-                binding.mapCard.layoutParams = params
-            }
-            binding.mapCard.visibility = View.VISIBLE
-        }
-    }
-
-    fun hideExtensionListHandlers() {
-        if (binding!!.mapCard.visibility != View.GONE) {
-            binding!!.mapCard.visibility = View.GONE
-            val fragmentManager = childFragmentManager
-            val fragment = fragmentManager.findFragmentById(R.id.extensionListHandlers)
-            if (fragment != null) {
-                fragmentManager.beginTransaction()
-                    .remove(fragment)
-                    .commit()
-            }
-        }
-        val params = binding!!.mapCard.layoutParams as RelativeLayout.LayoutParams
-        if (params.width != mapWidth) {
-            params.width = mapWidth
-            params.height = mapHeight
-            binding!!.mapCard.layoutParams = params
-        }
     }
 
     private fun shareLocation() {

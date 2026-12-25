@@ -36,7 +36,4 @@ class HomeAccountCreationPresenter @Inject constructor() : RootPresenter<HomeAcc
         view?.goToAccountConnect()
     }
 
-    fun clickOnCreateSIPAccount() {
-        view?.goToSIPAccountCreation()
-    }
 }

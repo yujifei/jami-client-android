@@ -92,9 +92,6 @@ class HardwareServiceImpl(
     private var mIsOutputMuted = false
     private val mMuteState = BehaviorSubject.createDefault(false)
     private val mHasSpeakerPhone: Boolean by lazy { hasSpeakerphone() }
-    private var mIsChooseExtension = false
-    private var mMediaHandlerId: String? = null
-    private var mExtensionCallId: String? = null
     private var mPreviewCamId: String? = null
     private val sharedPreferences: SharedPreferences = context
         .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -627,20 +624,6 @@ class HardwareServiceImpl(
         cameraService.setParameters(camId, format, width, height, rate, windowManager.defaultDisplay.rotation)
     }
 
-    override fun startMediaHandler(mediaHandlerId: String?) {
-        mIsChooseExtension = true
-        mMediaHandlerId = mediaHandlerId
-    }
-
-    private fun toggleMediaHandler(callId: String) {
-        if (mMediaHandlerId != null) JamiService.toggleCallMediaHandler(mMediaHandlerId, callId, true)
-    }
-
-    override fun stopMediaHandler() {
-        mIsChooseExtension = false
-        mMediaHandlerId = null
-    }
-
     override fun startCameraPreview(videoPreview: Boolean) {
         val surface = (if (videoPreview) mFullScreenPreviewSurface else mCameraPreviewSurface).get()
         if (surface == null || !surface.isAvailable || surface.surfaceTexture == null) {
@@ -649,7 +632,7 @@ class HardwareServiceImpl(
         }
         val conf = mCameraPreviewCall.get()
         val useHardwareCodec =
-            mPreferenceService.isHardwareAccelerationEnabled && (conf == null || !conf.isConference) && !mIsChooseExtension
+            mPreferenceService.isHardwareAccelerationEnabled && (conf == null || !conf.isConference)
         mPreviewCamId = cameraService.switchInput(true) ?: return
         val videoParams = cameraService.getParams(mPreviewCamId) ?: return
 
@@ -670,7 +653,6 @@ class HardwareServiceImpl(
                 resumeCapture,
                 false,
                 onOpened = {
-                    handleExtensionMediaHandler(conf?.id)
                     if (pendingStartCodec.contains(videoParams.id))
                         startPendingCodec(videoParams)
                 }
@@ -730,21 +712,6 @@ class HardwareServiceImpl(
         ))
     }
 
-    private fun handleExtensionMediaHandler(callId: String?) {
-        val currentCallId = callId ?: return
-        if (mExtensionCallId != null && mExtensionCallId != currentCallId) {
-            mMediaHandlerId?.let {
-                JamiService.toggleCallMediaHandler(it, currentCallId, false)
-            }
-            mIsChooseExtension = false
-            mMediaHandlerId = null
-            mExtensionCallId = null
-        } else if (mIsChooseExtension && mMediaHandlerId != null) {
-            mExtensionCallId = currentCallId
-            toggleMediaHandler(currentCallId)
-        }
-    }
-
     private fun startPendingCodec(videoParams: VideoParams) {
         cameraService.startCodec(videoParams) {
             pendingStartCodec.remove(videoParams.id)
@@ -753,7 +720,7 @@ class HardwareServiceImpl(
 
     override fun startCapture(camId: String?) {
         val cam = camId ?: cameraService.switchInput(true) ?: return
-        Log.i(TAG, "startCapture > camId: $camId, cam: $cam, mIsChooseExtension: $mIsChooseExtension")
+        Log.i(TAG, "startCapture > camId: $camId, cam: $cam")
         shouldCapture.add(cam)
         val videoParams = cameraService.getParams(cam) ?: return
 
@@ -766,7 +733,7 @@ class HardwareServiceImpl(
         }
         val conf = mCameraPreviewCall.get()
         val useHardwareCodec =
-            mPreferenceService.isHardwareAccelerationEnabled && (conf == null || !conf.isConference) && !mIsChooseExtension
+            mPreferenceService.isHardwareAccelerationEnabled && (conf == null || !conf.isConference)
         if (conf != null && useHardwareCodec) {
             val call = conf.call
             if (call != null) {
@@ -795,7 +762,6 @@ class HardwareServiceImpl(
                 true,
                 false,
                 onOpened = {
-                    handleExtensionMediaHandler(conf?.id)
                 }
             )
         } else {

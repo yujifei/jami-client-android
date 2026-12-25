@@ -92,7 +92,6 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
     }
 
     override fun goToHomeCreation() {}
-    override fun goToSipCreation() {}
     override fun onBackPressed() {
         when (GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(supportFragmentManager)) {
             is TVProfileCreationFragment -> finish()

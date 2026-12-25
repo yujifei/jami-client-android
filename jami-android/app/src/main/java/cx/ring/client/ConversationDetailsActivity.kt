@@ -50,7 +50,6 @@ import cx.ring.databinding.DialogSwarmTitleBinding
 import cx.ring.fragments.CallFragment
 import cx.ring.fragments.ContactPickerFragment
 import cx.ring.fragments.ConversationActionsFragment
-import cx.ring.fragments.CollabDocumentsFragment
 import cx.ring.fragments.ConversationGalleryFragment
 import cx.ring.fragments.ConversationMembersFragment
 import cx.ring.utils.*
@@ -562,12 +561,10 @@ class ConversationDetailsActivity : AppCompatActivity(), ContactPickerFragment.O
                         titles = listOf(
                             getString(R.string.details),
                             getString(R.string.tab_files),
-                            getString(R.string.collab_documents)
                         )
                         fragments = listOf(
                             ConversationActionsFragment.newInstance(accountId, conversationId),
                             ConversationGalleryFragment.newInstance(accountId, conversationId),
-                            CollabDocumentsFragment.newInstance(accountId, conversationId)
                         )
                     }
 
@@ -607,7 +604,6 @@ class ConversationDetailsActivity : AppCompatActivity(), ContactPickerFragment.O
                             ConversationDetailsTab.Details -> ConversationActionsFragment.newInstance(accountId, conversationId)
                             ConversationDetailsTab.Members -> ConversationMembersFragment.newInstance(accountId, conversationId)
                             ConversationDetailsTab.Files -> ConversationGalleryFragment.newInstance(accountId, conversationId)
-                            ConversationDetailsTab.Documents -> CollabDocumentsFragment.newInstance(accountId, conversationId)
                         }
                     }
                 }
@@ -637,7 +633,6 @@ internal enum class ConversationDetailsTab(val title: Int) {
     Details(R.string.details),
     Members(R.string.tab_members),
     Files(R.string.tab_files),
-    Documents(R.string.collab_documents)
 }
 
 internal fun groupConversationDetailsTabs(mode: Conversation.Mode): List<ConversationDetailsTab> =
@@ -645,6 +640,4 @@ internal fun groupConversationDetailsTabs(mode: Conversation.Mode): List<Convers
         ConversationDetailsTab.Details,
         ConversationDetailsTab.Members,
         ConversationDetailsTab.Files
-    ).let { tabs ->
-        if (mode == Conversation.Mode.Feed) tabs else tabs + ConversationDetailsTab.Documents
-    }
+    )

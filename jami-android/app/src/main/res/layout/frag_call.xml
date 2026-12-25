@@ -73,38 +73,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/extension_preview_container"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_marginLeft="@dimen/call_preview_margin"
-            android:layout_marginTop="@dimen/call_preview_margin"
-            android:layout_marginRight="@dimen/call_preview_margin"
-            android:layout_marginBottom="@dimen/call_preview_margin"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/black"
-            app:cardPreventCornerOverlap="false"
-            tools:visibility="visible">
-
-            <cx.ring.views.AutoFitSurfaceView
-                android:id="@+id/extension_preview_surface"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="visible" />
-
-            <ImageView
-                android:id="@+id/extension_preview_handle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="right|center_vertical"
-                android:layout_marginHorizontal="@dimen/call_preview_margin_handle"
-                android:alpha="0"
-                android:visibility="visible"
-                app:srcCompat="@drawable/ic_preview_handle" />
-
-        </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
             android:id="@+id/preview_container"
@@ -315,13 +283,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <EditText
-            android:id="@+id/dialpad_edit_text"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:ems="10"
-            android:inputType="phone"
-            android:visibility="visible" />
 
         <LinearLayout
             android:id="@+id/record_layout"
@@ -653,42 +614,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     </LinearLayout>
 
                     <!-- Dialpad button -->
-                    <LinearLayout
-                        android:id="@+id/dialpad_btn_container"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_rowWeight="1"
-                        android:layout_columnWeight="1"
-                        android:orientation="vertical"
-                        android:padding="5dp"
-                        android:visibility="gone"
-                        tools:visibility="visible">
-
-                        <cx.ring.views.CheckableImageButton
-                            android:id="@+id/call_dialpad_btn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:background="@drawable/call_button_background_checkable"
-                            android:contentDescription="@string/bottomSheet_dialpad_btn"
-                            android:padding="16dp"
-                            app:srcCompat="@drawable/baseline_dialpad_24"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            android:id="@+id/textView_call_dialpad_btn"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="2dp"
-                            android:ellipsize="end"
-                            android:scrollHorizontally="false"
-                            android:singleLine="true"
-                            android:text="@string/bottomSheet_dialpad_btn"
-                            android:textAlignment="center"
-                            android:textColor="@color/white"
-                            android:textSize="11sp" />
-                    </LinearLayout>
 
                     <!-- Raise Hand button -->
                     <LinearLayout
@@ -726,40 +651,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     </LinearLayout>
 
                     <!-- Extensions list button -->
-                    <LinearLayout
-                        android:id="@+id/extensions_btn_container"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_rowWeight="1"
-                        android:layout_columnWeight="1"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-
-                        <cx.ring.views.CheckableImageButton
-                            android:id="@+id/call_extensions_btn"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:background="@drawable/call_button_background_checkable"
-                            android:contentDescription="@string/bottomSheet_extensions_btn"
-                            android:padding="16dp"
-                            app:srcCompat="@drawable/baseline_settings_24"
-                            app:tint="@color/white" />
-
-                        <TextView
-                            android:id="@+id/textView_call_extensions_btn"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="2dp"
-                            android:ellipsize="end"
-                            android:scrollHorizontally="false"
-                            android:singleLine="true"
-                            android:text="@string/bottomSheet_extensions_btn"
-                            android:textAlignment="center"
-                            android:textColor="@color/white"
-                            android:textSize="11sp" />
-                    </LinearLayout>
 
                 </cx.ring.views.CustomGridLayout>
 
@@ -779,19 +670,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
                 <!-- Recycler view for participants in call -->
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/extensions_list_container"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:visibility="gone"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/call_parameters_grid"
-                    tools:itemCount="2"
-                    tools:listitem="@layout/frag_extensions_list_item"
-                    tools:visibility="visible" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

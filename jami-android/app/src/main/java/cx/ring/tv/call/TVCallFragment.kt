@@ -261,7 +261,6 @@ class TVCallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView 
         }
     }
 
-    override fun displayDialPadKeyboard() {}
     override fun updateAudioState(state: AudioState, hasVideo: Boolean) {}
 
     /*
@@ -289,8 +288,6 @@ class TVCallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView 
         isSpeakerOn: Boolean,
         isMicrophoneMuted: Boolean,
         displayFlip: Boolean,
-        canDial: Boolean,
-        showExtensionBtn: Boolean,
         onGoingCall: Boolean,
         hasActiveVideo: Boolean,
         hasActiveScreenShare: Boolean) {
@@ -435,10 +432,6 @@ class TVCallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView 
 
     override fun goToContact(accountId: String, contact: Contact) {
         startActivity(Intent(Intent.ACTION_VIEW, ConversationPath.toUri(accountId, contact.uri), requireContext(), ConversationDetailsActivity::class.java))
-    }
-
-    override fun displayExtensionsButton(): Boolean {
-        return false
     }
 
     @SuppressLint("RestrictedApi")

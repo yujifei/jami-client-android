@@ -47,13 +47,6 @@ class DeviceRuntimeServiceImpl(
     private val mExecutor: ScheduledExecutorService,
     private val logService: LogService
 ) : DeviceRuntimeService() {
-    private fun copyAssets() {
-        val extensionsPath = File(mContext.filesDir, "extensions")
-        Log.w(TAG, "Extensions: " + extensionsPath.absolutePath)
-        // Overwrite existing extensions folder in order to use newer extensions
-        AndroidFileUtils.copyAssetFolder(mContext.assets, "extensions", extensionsPath)
-    }
-
     override fun loadNativeLibrary() {
         logService.w(TAG, "loadNativeLibrary")
         Os.setenv("JAMI_LANG", Locale.getDefault().toString(), true)

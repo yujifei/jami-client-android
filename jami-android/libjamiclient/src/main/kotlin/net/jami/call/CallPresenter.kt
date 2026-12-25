@@ -58,7 +58,6 @@ class CallPresenter @Inject constructor(
     private var callInitialized = false
     private var outgoingStarted = false
     private var currentSurfaceId: String? = null
-    private var currentExtensionSurfaceId: String? = null
     private var timeUpdateTask: Disposable? = null
     private var cameraMuteStateBeforeScreenShare: Boolean? = null
     fun isSpeakerphoneOn(): Boolean = mHardwareService.isSpeakerphoneOn()
@@ -230,14 +229,11 @@ class CallPresenter @Inject constructor(
      * */
     fun prepareBottomSheetButtonsStatus() {
         val conference = mConference ?: return
-        val canDial = mOnGoingCall
-        val displayExtensionsButton = view?.displayExtensionsButton() == true
-        val showExtensionBtn = displayExtensionsButton && mOnGoingCall
         val hasActiveCameraVideo = conference.hasActiveNonScreenShareVideo()
         val hasActiveScreenShare = conference.hasActiveScreenSharing()
         val hasMultipleCamera = mHardwareService.cameraCount() > 1 && mOnGoingCall && hasActiveCameraVideo
         val isConference = conference.isConference
-        view?.updateBottomSheetButtonStatus(isConference, isSpeakerphoneOn(), conference.isAudioMuted, hasMultipleCamera, canDial, showExtensionBtn, mOnGoingCall, hasActiveCameraVideo, hasActiveScreenShare)
+        view?.updateBottomSheetButtonStatus(isConference, isSpeakerphoneOn(), conference.isAudioMuted, hasMultipleCamera, mOnGoingCall, hasActiveCameraVideo, hasActiveScreenShare)
     }
 
     fun chatClick() {
@@ -299,10 +295,6 @@ class CallPresenter @Inject constructor(
         mHardwareService.setDeviceOrientation(rotation)
     }
 
-    fun dialpadClick() {
-        view?.displayDialPadKeyboard()
-    }
-
     fun acceptCall(hasVideo: Boolean) {
         mConference?.let { mCallService.accept(it.accountId, it.id, hasVideo) }
     }
@@ -350,34 +342,6 @@ class CallPresenter @Inject constructor(
         }
     }
 
-    fun extensionSurfaceCreated(holder: Any) {
-        val conference = mConference ?: return
-        var newId : String
-        if (conference.hasActiveVideo()) {
-            val mediaList = conference.getMediaList()
-            for (m in mediaList) if (m.mediaType == Media.MediaType.MEDIA_TYPE_VIDEO) {
-                newId = m.source!!
-                if (newId != currentExtensionSurfaceId) {
-                    currentExtensionSurfaceId?.let { id ->
-                        mHardwareService.removeVideoSurface(id)
-                    }
-                    currentExtensionSurfaceId = newId
-                }
-                mHardwareService.addVideoSurface(newId, holder)
-                //view?.displayContactBubble(false)
-            }
-        }
-    }
-
-    private fun extensionSurfaceUpdateId(newId: String) {
-        if (newId != currentExtensionSurfaceId) {
-            currentExtensionSurfaceId?.let { oldId ->
-                mHardwareService.updateVideoSurfaceId(oldId, newId)
-            }
-            currentExtensionSurfaceId = newId
-        }
-    }
-
     fun previewVideoSurfaceCreated(holder: Any) {
         mHardwareService.addPreviewVideoSurface(holder, mConference)
         mHardwareService.startCameraPreview(false)
@@ -397,13 +361,6 @@ class CallPresenter @Inject constructor(
         currentSurfaceId?.let { id ->
             mHardwareService.removeVideoSurface(id)
             currentSurfaceId = null
-        }
-    }
-
-    fun extensionSurfaceDestroyed() {
-        currentExtensionSurfaceId?.let { id ->
-            mHardwareService.removeVideoSurface(id)
-            currentExtensionSurfaceId = null
         }
     }
 
@@ -457,7 +414,6 @@ class CallPresenter @Inject constructor(
                 mHardwareService.setPreviewSettings()
                 mHardwareService.updatePreviewVideoSurface(call)
                 videoSurfaceUpdateId(call.id)
-                extensionSurfaceUpdateId(call.extensionId)
                 view.displayLocalVideo(hasActiveCameraVideo && mDeviceRuntimeService.hasVideoPermission())
                 if (permissionChanged) {
                     val camId = mHardwareService.changeCamera(true)
@@ -594,19 +550,6 @@ class CallPresenter @Inject constructor(
         if (conference.isOnGoing && conference.hasVideo()) {
             view?.enterPipMode(conference.accountId, conference.firstCall?.id)
         }
-    }
-
-    fun toggleCallMediaHandler(id: String, toggle: Boolean) {
-        val conference = mConference ?: return
-        if (conference.isOnGoing && conference.hasVideo()) {
-            mCompositeDisposable.add(Observable.fromCallable {
-                JamiService.toggleCallMediaHandler(id, conference.id, toggle)
-            }.subscribeOn(Schedulers.io()).subscribe())
-        }
-    }
-
-    fun sendDtmf(s: CharSequence) {
-        mCallService.playDtmf(s.toString())
     }
 
     fun addConferenceParticipant(accountId: String, uri: Uri) {
@@ -746,31 +689,6 @@ class CallPresenter @Inject constructor(
 
     fun isMaximized(info: ParticipantInfo): Boolean {
         return mConference?.maximizedParticipant == info.contact.contact
-    }
-
-    fun startExtension(mediaHandlerId: String) {
-        mHardwareService.startMediaHandler(mediaHandlerId)
-        val conference = mConference ?: return
-        val media = conference.getMediaList()
-        val source = media.firstOrNull {
-            it.mediaType == Media.MediaType.MEDIA_TYPE_VIDEO && it.source != "camera://desktop"
-        }?.source ?: return
-        mHardwareService.switchInput(conference.accountId, conference.id, source)
-    }
-
-    fun stopExtension() {
-        mHardwareService.stopMediaHandler()
-        val conference = mConference ?: return
-        val media = conference.getMediaList() ?: return
-        val source = media.firstOrNull {
-            it.mediaType == Media.MediaType.MEDIA_TYPE_VIDEO &&
-                    it.source != "camera://desktop"
-        }?.source ?: return
-        mHardwareService.switchInput(
-            conference.accountId,
-            conference.id,
-            source
-        )
     }
 
     fun getDeviceId(): String? {

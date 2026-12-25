@@ -29,7 +29,6 @@ import com.google.android.material.snackbar.Snackbar
 import cx.ring.R
 import cx.ring.client.HomeActivity
 import cx.ring.databinding.FragAccHomeCreateBinding
-import cx.ring.fragments.SIPAccountCreationFragment
 import cx.ring.mvp.BaseSupportFragment
 import cx.ring.utils.AndroidFileUtils.getCacheFile
 import dagger.hilt.android.AndroidEntryPoint
@@ -98,7 +97,6 @@ class HomeAccountCreationFragment :
             ringCreateBtn.setOnClickListener { presenter.clickOnCreateAccount() }
             accountConnectServer.setOnClickListener { presenter.clickOnConnectAccount() }
             ringImportAccount.setOnClickListener { presenter.clickOnBackupAccountLink() }
-            sipAddAccount.setOnClickListener { presenter.clickOnCreateSIPAccount() }
             binding = this
         }.root
 
@@ -125,10 +123,6 @@ class HomeAccountCreationFragment :
 
     override fun goToAccountConnect() {
         replaceFragmentWithSlide(JamiAccountConnectFragment(), JamiAccountConnectFragment.TAG, R.id.wizard_container)
-    }
-
-    override fun goToSIPAccountCreation() {
-        replaceFragmentWithSlide(SIPAccountCreationFragment(), SIPAccountCreationFragment.TAG, R.id.wizard_container)
     }
 
     override fun goToBackupAccountLink() {

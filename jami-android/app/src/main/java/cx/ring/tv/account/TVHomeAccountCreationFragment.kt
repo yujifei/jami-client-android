@@ -124,9 +124,6 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
         add(parentFragmentManager, TVJamiLinkAccountFragment())
     }
 
-    override fun goToSIPAccountCreation() {
-        //TODO
-    }
 
     override fun onProvideTheme(): Int = R.style.Theme_Ring_Leanback_GuidedStep_First
 

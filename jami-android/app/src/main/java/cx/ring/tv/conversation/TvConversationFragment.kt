@@ -597,7 +597,6 @@ class TvConversationFragment : BaseSupportFragment<ConversationPresenter, Conver
     override fun startShareLocation(accountId: String, conversationId: String) {}
     override fun showMap(accountId: String, contactId: String, open: Boolean) {}
     override fun hideMap() {}
-    override fun showExtensionListHandlers(accountId: String, contactId: String) {}
     override fun hideErrorPanel() {}
     override fun displayNetworkErrorPanel() {}
     override fun displayAccountOfflineErrorPanel() {}

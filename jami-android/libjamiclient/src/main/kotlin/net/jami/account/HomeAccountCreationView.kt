@@ -21,5 +21,4 @@ interface HomeAccountCreationView {
     fun goToAccountLink()
     fun goToBackupAccountLink()
     fun goToAccountConnect()
-    fun goToSIPAccountCreation()
 }

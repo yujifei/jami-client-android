@@ -44,13 +44,8 @@ class AccountWizardPresenter @Inject constructor(
     private var newAccount: Observable<Account>? = null
 
     fun init(accountType: String) {
-        mAccountType = accountType
-
-        if (AccountConfig.ACCOUNT_TYPE_SIP == mAccountType) {
-            view?.goToSipCreation()
-        } else {
-            view?.goToHomeCreation()
-        }
+        mAccountType = AccountConfig.ACCOUNT_TYPE_JAMI
+        view?.goToHomeCreation()
     }
 
     private fun setProxyDetails(accountCreationModel: AccountCreationModel, details: MutableMap<String, String>) {

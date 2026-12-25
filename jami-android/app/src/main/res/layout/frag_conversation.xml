@@ -266,12 +266,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:clickable="false"
                 tools:background="@color/light_green_400" />
 
-            <RelativeLayout
-                android:id="@+id/extensionListHandlers"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clickable="false"
-                tools:background="@color/light_green_400" />
 
         </androidx.cardview.widget.CardView>
 

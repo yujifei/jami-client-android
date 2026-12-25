@@ -36,7 +36,6 @@ import cx.ring.application.JamiApplication
 import cx.ring.client.HomeActivity
 import cx.ring.databinding.ItemProgressDialogBinding
 import cx.ring.fragments.AccountMigrationFragment
-import cx.ring.fragments.SIPAccountCreationFragment
 import cx.ring.mvp.BaseActivity
 import cx.ring.utils.BiometricHelper
 import cx.ring.utils.BitmapUtils
@@ -152,13 +151,6 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         supportFragmentManager
                 .beginTransaction()
                 .replace(R.id.wizard_container, HomeAccountCreationFragment(), HomeAccountCreationFragment.TAG)
-                .commit()
-    }
-
-    override fun goToSipCreation() {
-        supportFragmentManager
-                .beginTransaction()
-                .replace(R.id.wizard_container, SIPAccountCreationFragment(), SIPAccountCreationFragment.TAG)
                 .commit()
     }
 

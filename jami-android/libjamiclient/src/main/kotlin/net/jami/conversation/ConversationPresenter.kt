@@ -51,7 +51,6 @@ class ConversationPresenter @Inject constructor(
     val conversationFacade: ConversationFacade,
     private val vCardService: VCardService,
     val deviceRuntimeService: DeviceRuntimeService,
-    val collaborationService: CollaborationService,
     private val preferencesService: PreferencesService,
     @param:Named("UiScheduler") private val uiScheduler: Scheduler
 ) : RootPresenter<ConversationView>() {
@@ -536,9 +535,6 @@ class ConversationPresenter @Inject constructor(
             .subscribe { conversation -> view?.startShareLocation(conversation.accountId, conversation.uri.uri) })
     }
 
-    fun showExtensionListHandlers() {
-        view?.showExtensionListHandlers(mConversation!!.accountId, mConversationUri!!.uri)
-    }
 
     val path: Pair<String, Uri>
         get() = Pair(mConversation!!.accountId, mConversationUri!!)

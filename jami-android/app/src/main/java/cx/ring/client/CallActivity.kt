@@ -185,9 +185,6 @@ class CallActivity : AppCompatActivity() {
         callFragment.resetBottomSheetState()
         callFragment.moveBottomSheet(CallFragment.BottomSheetAnimation.DOWN)
         isFullscreen = true
-        if (!callFragment.isChooseExtensionMode) {
-            //callFragment.toggleVideoExtensionsCarousel(false)
-        }
         handler?.removeCallbacks(onNoInteraction)
     }
 

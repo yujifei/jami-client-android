@@ -34,7 +34,6 @@ enum class MessageType(@LayoutRes val layout: Int) {
     ONGOING_GROUP_CALL(R.layout.item_conv_group_call),
     INCOMING_TEXT_MESSAGE(R.layout.item_conv_msg_peer),
     OUTGOING_TEXT_MESSAGE(R.layout.item_conv_msg_me),
-    COLLAB_DOCUMENT(R.layout.item_conv_collab_doc),
     COMPOSING_INDICATION(R.layout.item_conv_composing),
     HEADER(R.layout.tv_header_blank),
     INVALID(-1);

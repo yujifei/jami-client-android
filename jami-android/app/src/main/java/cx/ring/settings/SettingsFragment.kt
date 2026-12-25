@@ -43,13 +43,8 @@ import cx.ring.databinding.FragSettingsBinding
 import cx.ring.fragments.ConnectionMonitorFragment
 import cx.ring.interfaces.AppBarStateListener
 import cx.ring.mvp.BaseSupportFragment
-import cx.ring.settings.extensionssettings.ExtensionDetails
-import cx.ring.settings.extensionssettings.ExtensionPathPreferenceFragment
-import cx.ring.settings.extensionssettings.ExtensionSettingsFragment
-import cx.ring.settings.extensionssettings.ExtensionsListSettingsFragment
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import net.jami.daemon.JamiService
 import net.jami.model.DonationSettings
 import net.jami.model.Settings
 import net.jami.mvp.GenericView
@@ -112,21 +107,8 @@ class SettingsFragment :
                     }
                     .show()
             }
-            settingsExtensionsLayout.setOnClickListener {
-                if (JamiService.getPluginsEnabled()) {
-                    goToExtensionsListSettings()
-                }
-            }
             settingsDarkTheme.setOnCheckedChangeListener { _, isChecked: Boolean ->
                 presenter.darkMode = isChecked
-            }
-            settingsExtensionsSwitch.setOnCheckedChangeListener { _, isChecked: Boolean ->
-                JamiService.setPluginsEnabled(isChecked)
-                if (isChecked) {
-                    settingsExtensionsLayout.visibility = View.VISIBLE
-                } else {
-                    settingsExtensionsLayout.visibility = View.GONE
-                }
             }
             val save = CompoundButton.OnCheckedChangeListener { _, isChecked: Boolean ->
                 if (!mIsRefreshingViewFromPresenter) saveSettings(this)
@@ -187,12 +169,8 @@ class SettingsFragment :
                 activity?.onBackPressedDispatcher?.onBackPressed()
             }
             settingsDarkTheme.isChecked = presenter.darkMode
-            settingsExtensionsSwitch.isChecked = JamiService.getPluginsEnabled()
             if (JamiApplication.instance?.pushToken == null) {
                 settingsPushNotificationsLayout.visibility = View.GONE
-            }
-            if (!JamiService.getPluginsEnabled()) {
-                settingsExtensionsLayout.visibility = View.GONE
             }
             binding = this
         }.root
@@ -349,18 +327,6 @@ class SettingsFragment :
         backPressedCallback.isEnabled = true
     }
 
-    private fun goToExtensionsListSettings(accountId: String? = "") {
-        val binding = binding ?: return
-        val content = ExtensionsListSettingsFragment.newInstance(accountId)
-        childFragmentManager
-            .beginTransaction()
-            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
-            .replace(R.id.fragment_container, content, EXTENSIONS_LIST_SETTINGS_TAG)
-            .addToBackStack(EXTENSIONS_LIST_SETTINGS_TAG).commit()
-        binding.fragmentContainer.isVisible = true
-        backPressedCallback.isEnabled = true
-    }
-
     private fun goToSharedServicesSettings(accountId: String? = "") {
         val binding = binding ?: return
         val content = ExposedServicesSettingsFragment.newInstance(accountId ?: "")
@@ -382,34 +348,6 @@ class SettingsFragment :
             return
         }
         goToSharedServicesSettings()
-    }
-
-    fun goToExtensionSettings(extensionDetails: ExtensionDetails) {
-        val content = ExtensionSettingsFragment.newInstance(extensionDetails)
-        val fragmentTransaction = childFragmentManager
-            .beginTransaction()
-            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
-            .replace(R.id.fragment_container, content, EXTENSION_SETTINGS_TAG)
-        val backStackEntryCount = childFragmentManager.backStackEntryCount
-        if(backStackEntryCount > 0) {
-            val topBackStackEntry = childFragmentManager.getBackStackEntryAt(backStackEntryCount-1)
-            if (topBackStackEntry.name != EXTENSION_SETTINGS_TAG)
-                fragmentTransaction.addToBackStack(EXTENSION_SETTINGS_TAG)
-        }
-        fragmentTransaction.commit()
-        binding!!.fragmentContainer.isVisible = true
-        backPressedCallback.isEnabled = true
-    }
-
-    fun goToExtensionPathPreference(extensionDetails: ExtensionDetails, preferenceKey: String) {
-        val content = ExtensionPathPreferenceFragment.newInstance(extensionDetails, preferenceKey)
-        childFragmentManager
-            .beginTransaction()
-            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
-            .replace(R.id.fragment_container, content, EXTENSION_PATH_PREFERENCE_TAG)
-            .addToBackStack(EXTENSION_PATH_PREFERENCE_TAG).commit()
-        binding!!.fragmentContainer.isVisible = true
-        backPressedCallback.isEnabled = true
     }
 
     fun popBackStack() {

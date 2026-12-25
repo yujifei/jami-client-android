@@ -20,7 +20,7 @@ class ConversationMessagingErrorTest {
         val presenter = ConversationPresenter(
             mock(ContactService::class.java), mock(AccountService::class.java),
             mock(HardwareService::class.java), facade, mock(VCardService::class.java),
-            mock(DeviceRuntimeService::class.java), mock(CollaborationService::class.java),
+            mock(DeviceRuntimeService::class.java),
             mock(PreferencesService::class.java), Schedulers.trampoline()
         )
         val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "feed"), Conversation.Mode.Feed)

@@ -27,12 +27,11 @@ import net.jami.services.HardwareService.AudioState
 interface CallView {
     fun displayLocalVideo(display: Boolean)
     fun displayHangupButton(display: Boolean)
-    fun displayDialPadKeyboard()
     fun updateAudioState(state: AudioState, hasVideo: Boolean)
     fun updateTime(duration: Long)
     fun bindCallId(id: String) {}
     fun updateCallStatus(callState: CallStatus)
-    fun updateBottomSheetButtonStatus(isConference: Boolean, isSpeakerOn: Boolean, isMicrophoneMuted: Boolean, hasMultipleCamera: Boolean, canDial: Boolean, showExtensionBtn: Boolean, onGoingCall: Boolean, hasActiveCameraVideo: Boolean, hasActiveScreenShare: Boolean)
+    fun updateBottomSheetButtonStatus(isConference: Boolean, isSpeakerOn: Boolean, isMicrophoneMuted: Boolean, hasMultipleCamera: Boolean, onGoingCall: Boolean, hasActiveCameraVideo: Boolean, hasActiveScreenShare: Boolean)
     fun resetBottomSheetState()
     fun initNormalStateDisplay()
     fun initIncomingCallDisplay(hasVideo: Boolean)
@@ -48,7 +47,6 @@ interface CallView {
     fun prepareCall(acceptIncomingCall: Boolean)
     fun handleCallWakelock(isAudioOnly: Boolean)
     fun goToContact(accountId: String, contact: Contact)
-    fun displayExtensionsButton(): Boolean
     fun updateConfInfo(conf: Conference, info: List<ParticipantInfo>)
     fun updateParticipantRecording(contacts: List<ContactViewModel>)
     fun getMediaProjection(resultCode: Int, data: Any): Any?

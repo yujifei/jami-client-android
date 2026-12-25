@@ -9,7 +9,6 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Scheduler
 import net.jami.services.AccountService
 import net.jami.services.CallService
-import net.jami.services.CollaborationService
 import net.jami.services.ContactService
 import net.jami.services.ConversationFacade
 import net.jami.services.DaemonService
@@ -35,9 +34,6 @@ object UiServicesModule {
 
     @Provides @Singleton
     fun calls(): CallService = mock(CallService::class.java)
-
-    @Provides @Singleton
-    fun collaboration(): CollaborationService = mock(CollaborationService::class.java)
 
     @Provides @Singleton
     fun contacts(): ContactService = mock(ContactService::class.java)

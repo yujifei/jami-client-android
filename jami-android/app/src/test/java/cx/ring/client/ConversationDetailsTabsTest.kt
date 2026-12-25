@@ -18,7 +18,7 @@ class ConversationDetailsTabsTest {
     }
 
     @Test
-    fun normalGroupsRetainTheirDocumentsTab() {
+    fun normalGroupsKeepOnlyChatTabs() {
         for (mode in listOf(
             Conversation.Mode.AdminInvitesOnly,
             Conversation.Mode.InvitesOnly,
@@ -29,7 +29,6 @@ class ConversationDetailsTabsTest {
                     ConversationDetailsTab.Details,
                     ConversationDetailsTab.Members,
                     ConversationDetailsTab.Files,
-                    ConversationDetailsTab.Documents
                 ),
                 groupConversationDetailsTabs(mode)
             )

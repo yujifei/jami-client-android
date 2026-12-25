@@ -96,8 +96,7 @@ object ServiceInjectionModule {
                              callService: CallService,
                              hardwareService: HardwareService,
                              accountService: AccountService,
-                             peerServicesService: PeerServicesService,
-                             collaborationService: CollaborationService): DaemonService {
+                             peerServicesService: PeerServicesService): DaemonService {
         return DaemonService(
             deviceRuntimeService,
             executor,
@@ -105,15 +104,8 @@ object ServiceInjectionModule {
             hardwareService,
             accountService,
             peerServicesService,
-            collaborationService
         )
     }
-
-    @Provides
-    @Singleton
-    fun provideCollaborationService(
-        @Named("DaemonExecutor") executor: ScheduledExecutorService
-    ): CollaborationService = CollaborationService(executor)
 
     @Provides
     @Singleton

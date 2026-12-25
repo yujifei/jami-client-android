@@ -23,7 +23,6 @@ import net.jami.model.AccountCreationModel
 
 interface AccountWizardView {
     fun goToHomeCreation()
-    fun goToSipCreation()
     fun displayProgress(display: Boolean)
     fun displayCreationError()
     fun blockOrientation()

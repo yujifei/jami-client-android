@@ -1404,15 +1404,15 @@ class ConversationAdapter(
             longPressView.applyMessageBubbleCorners(
                 msgBGLayouts[msgSequenceType.ordinal + (if (file.displayIncoming) 4 else 0)],
                 uniformCorners = msgSequenceType == SequenceType.SINGLE
-            ).setTintList(null)
+            )?.setTintList(null)
         }
 
         longPressView.setOnLongClickListener { v: View ->
             if (type == MessageType.TransferType.AUDIO || type == MessageType.TransferType.FILE) {
                 if (file.displayIncoming) {
-                    longPressView.background.setTint(context.getColor(R.color.grey_500))
+                    longPressView.background?.setTint(context.getColor(R.color.grey_500))
                 } else {
-                    longPressView.background.setTint(convColorTint)
+                    longPressView.background?.setTint(convColorTint)
                 }
             }
             openItemMenu(viewHolder, v, file)

@@ -172,7 +172,7 @@ class AccountService(
     }
 
     private val incomingMessageSubject: Subject<Message> = PublishSubject.create()
-    private val incomingSwarmMessageSubject: Subject<Interaction> = PublishSubject.create()
+    private val incomingSwarmMessageSubject = PublishSubject.create<Interaction>().toSerialized()
     val incomingMessages: Observable<Pair<Account, TextMessage>> = incomingMessageSubject
         .concatMapMaybe { msg -> getAccountSingle(msg.accountId)
           .flatMapMaybe { a: Account ->
@@ -247,10 +247,8 @@ class AccountService(
         get() = registeredNameSubject
     private val searchResults: Observable<UserSearchResult>
         get() = searchResultSubject
-    val incomingSwarmMessages: Observable<TextMessage>
+    val incomingSwarmMessages: Observable<Interaction>
         get() = incomingSwarmMessageSubject
-            .filter { i: Interaction -> i is TextMessage }
-            .map { i: Interaction -> i as TextMessage }
     val messageStateChanges: Observable<Interaction>
         get() = messageSubject
     val incomingRequests: Observable<TrustRequest>
@@ -1955,6 +1953,7 @@ class AccountService(
     private fun swarmMessageReceivedNow(accountId: String, conversationId: String, message: SwarmMessageData) {
         getAccount(accountId)?.let { account -> account.getSwarm(conversationId)?.let { conversation ->
             val interaction = synchronized(conversation) {
+                val exists = conversation.getMessage(message.id) != null
                 val interaction = getInteractionFromSwarmMessage(account, conversation, message)
                 if (interaction is DataTransfer) {
                     pendingTransferDestinations.remove(Triple(accountId, conversationId, message.id))?.let {
@@ -1962,13 +1961,13 @@ class AccountService(
                     }
                 }
                 conversation.addSwarmElement(interaction, true)
-                interaction
+                interaction to !exists
             }
-            val isIncoming = !interaction.contact!!.isUser
-            if (isIncoming)
-                incomingSwarmMessageSubject.onNext(interaction)
-            if (interaction is DataTransfer) {
-                hydrateDataTransfer(accountId, conversationId, interaction, emitAlways = true)
+            val (item, fresh) = interaction
+            if (fresh && item.displayIncoming && (item is TextMessage || item is DataTransfer))
+                incomingSwarmMessageSubject.onNext(item)
+            if (item is DataTransfer) {
+                hydrateDataTransfer(accountId, conversationId, item, emitAlways = true)
             }
         }}
     }

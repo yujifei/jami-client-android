@@ -127,14 +127,17 @@ class ConversationFacade(
     }
 
     fun readMessages(account: Account, conversation: Conversation, cancelNotification: Boolean): String? {
-        val lastMessage = readMessages(conversation) ?: return null
-
-        // Mark the message as read (daemon will deal with "read receipt" parameter on his own).
-        mAccountService.setMessageDisplayed(account.accountId, conversation.uri, lastMessage)
-
+        val lastMessage = readMessages(conversation)
         if (cancelNotification) {
             mNotificationService.cancelTextNotification(account.accountId, conversation.uri)
+            if (conversation.isPersonal) {
+                account.personalSwarms().filter { it.uri != conversation.uri }.forEach {
+                    mNotificationService.cancelTextNotification(account.accountId, it.uri)
+                }
+            }
         }
+        if (lastMessage == null) return null
+        mAccountService.setMessageDisplayed(account.accountId, conversation.uri, lastMessage)
         return lastMessage
     }
 
@@ -803,7 +806,14 @@ class ConversationFacade(
                 { e: Throwable -> Log.e(TAG, "Error adding text message", e) })
 
         mDisposableBag.add(mAccountService.incomingSwarmMessages
-                .subscribe({ txt: TextMessage -> parseNewMessage(txt) },
+                .subscribe({ item ->
+                    val chat = item.conversation as? Conversation ?: return@subscribe
+                    if (item.isRead && item.messageId != null)
+                        mAccountService.setMessageDisplayed(chat.accountId, chat.uri, item.messageId!!)
+                    val account = mAccountService.getAccount(chat.accountId)
+                    val target = if (chat.isPersonal) account?.username?.let { account.loadedSelf(it) } ?: chat else chat
+                    if (chat.isNotificationEnabled) mNotificationService.showTextNotification(target)
+                },
                     { e: Throwable -> Log.e(TAG, "Error adding text message", e) }))
 
         mDisposableBag.add(mAccountService.locationUpdates

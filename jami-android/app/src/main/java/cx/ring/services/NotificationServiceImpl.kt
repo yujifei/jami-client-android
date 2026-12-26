@@ -100,9 +100,7 @@ class NotificationServiceImpl(
     @Volatile private var callServiceStarted = false
 
     init {
-        Schedulers.io().createWorker().schedule {
-            registerNotificationChannels(mContext, notificationManager)
-        }
+        registerNotificationChannels(mContext, notificationManager)
     }
 
     private fun buildCallNotification(conference: Conference): Maybe<Notification> {
@@ -566,23 +564,62 @@ class NotificationServiceImpl(
         return dataTransferNotifications[notificationId]
     }
 
+    // A read action or a newer message invalidates pending avatar/profile work.
+    private val pendingAlerts = ConcurrentHashMap<Int, Any>()
+
     override fun showTextNotification(conversation: Conversation) {
-        val texts = conversation.unreadTextMessages
-        if (!conversation.isNotificationEnabled) {
+        val id = getTextNotificationId(conversation.accountId, conversation.uri)
+        if (!conversation.isNotificationEnabled || (!conversation.isBubble && conversation.isVisible)) {
             cancelTextNotification(conversation.accountId, conversation.uri)
             return
         }
-        if (!conversation.isBubble && (texts.isEmpty() || conversation.isVisible)) {
-            cancelTextNotification(conversation.accountId, conversation.uri)
-            return
-        }
-        if ((conversation.isBubble && texts.isEmpty()) || texts.lastEntry()!!.value.isNotified) {
-            return
-        }
-        Log.w(TAG, "showTextNotification " + conversation.accountId + " " + conversation.uri)
+        if (!notificationManager.areNotificationsEnabled()) return
+        val token = Any()
+        pendingAlerts[id] = token
         mContactService.getLoadedConversation(conversation)
-            .subscribe({ cvm -> textNotification(texts, cvm) })
-        { e: Throwable -> Log.w(TAG, "Can't load contact", e) }
+            .subscribeOn(Schedulers.io())
+            .timeout(3, java.util.concurrent.TimeUnit.SECONDS)
+            .observeOn(Schedulers.io())
+            .subscribe({ vm -> publishUnread(conversation, id, token, vm) },
+                       { publishUnread(conversation, id, token, null) })
+    }
+
+    private fun publishUnread(chat: Conversation, id: Int, token: Any, vm: ConversationItemViewModel?) {
+        if (pendingAlerts[id] !== token) return
+        val texts = chat.unreadTextMessages
+        if (texts.isEmpty()) {
+            if (pendingAlerts.remove(id, token) && !chat.isBubble) notificationManager.cancel(id)
+            return
+        }
+        val builder = try {
+            vm?.let { textNotification(texts, it) }
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not format conversation notification", e)
+            null
+        } ?: run {
+            // An unavailable contact photo must not suppress delivery or reveal the message on the lock screen.
+            val intent = Intent(Intent.ACTION_VIEW, ConversationPath.toUri(chat), mContext, HomeActivity::class.java)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            NotificationCompat.Builder(mContext, NOTIF_CHANNEL_MESSAGE)
+                .setSmallIcon(R.drawable.ic_ring_logo_white)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+                .setVisibility(NotificationCompat.VISIBILITY_SECRET)
+                .setContentTitle("蓝桥")
+                .setContentText("收到新消息")
+                .setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(mContext, id, intent, ContentUri.immutable()))
+        }
+        builder.setNumber(texts.size).setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
+        synchronized(pendingAlerts) {
+            if (!pendingAlerts.remove(id, token) || !chat.isNotificationEnabled ||
+                (!chat.isBubble && chat.isVisible) || !notificationManager.areNotificationsEnabled()) return
+            try {
+                notificationManager.notify(id, builder.build())
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Message notification permission unavailable")
+            }
+        }
     }
 
     /**
@@ -656,7 +693,7 @@ class NotificationServiceImpl(
     private fun textNotification(
         texts: TreeMap<Long, TextMessage>,
         cvm: ConversationItemViewModel
-    ) {
+    ): NotificationCompat.Builder {
         val cpath = ConversationPath(cvm.accountId, cvm.uri)
         val path = cpath.toUri()
         val key = cpath.toKey()
@@ -732,8 +769,10 @@ class NotificationServiceImpl(
             persons[contact.contact.uri.uri] = contactPerson
         }
         for (textMessage in texts.values) {
-            val contact = textMessage.contact!!
-            val contactPerson = if (contact.isUser) null else persons[contact.uri.uri]
+            val contact = textMessage.contact
+            val contactPerson = if (textMessage.fromOtherDevice)
+                Person.Builder().setName("我的其他设备").setKey("other-device").build()
+            else if (contact == null || contact.isUser) null else persons[contact.uri.uri]
             history.addMessage(NotificationCompat.MessagingStyle.Message(
                 textMessage.body,
                 textMessage.timestamp,
@@ -766,8 +805,7 @@ class NotificationServiceImpl(
                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
                 .setShowsUserInterface(false)
                 .build())
-        notificationManager.notify(notificationId, messageNotificationBuilder.build())
-        mNotificationBuilders.put(notificationId, messageNotificationBuilder)
+        return messageNotificationBuilder
     }
 
     private fun getRequestNotificationBuilder(): NotificationCompat.Builder {
@@ -885,6 +923,10 @@ class NotificationServiceImpl(
         // Ignore new notification if conversation is muted.
         if (!conversation.isNotificationEnabled) return
 
+        if (event.isOver && conversation.isSwarm && info.displayIncoming && info.isComplete) {
+            // The chat already has one actionable notification for this incoming attachment.
+            return
+        }
         if(event.isOver){
             val notif = NotificationCompat.Builder(mContext, NOTIF_CHANNEL_FILE_TRANSFER)
                 .setSmallIcon(R.drawable.ic_ring_logo_white)
@@ -1054,7 +1096,10 @@ class NotificationServiceImpl(
 
     override fun cancelTextNotification(accountId: String, contact: net.jami.model.Uri) {
         val notificationId = getTextNotificationId(accountId, contact)
-        notificationManager.cancel(notificationId)
+        synchronized(pendingAlerts) {
+            pendingAlerts.remove(notificationId)
+            notificationManager.cancel(notificationId)
+        }
         mNotificationBuilders.remove(notificationId)
     }
 
@@ -1233,6 +1278,7 @@ class NotificationServiceImpl(
                 context.getString(R.string.notif_channel_messages),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
+                setShowBadge(true)
                 lockscreenVisibility = Notification.VISIBILITY_SECRET
                 enableVibration(true)
                 setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION), soundAttributes)

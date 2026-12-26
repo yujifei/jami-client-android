@@ -77,7 +77,7 @@ class Conversation(
     val permissions: Observable<Set<String>> = permissionsSubject.distinctUntilChanged()
 
     // runtime flag set to true if the user is currently viewing this conversation
-    private var mVisible = false
+    @Volatile private var mVisible = false
     private val mVisibleSubject: Subject<Boolean> = BehaviorSubject.createDefault(mVisible)
 
     // indicate the list needs sorting
@@ -328,8 +328,9 @@ class Conversation(
     }
 
     var isVisible: Boolean
-        get() = mVisible
+        get() = timeline?.isVisible ?: mVisible
         set(visible) {
+            timeline?.isVisible = visible
             mVisible = visible
             mVisibleSubject.onNext(mVisible)
         }
@@ -552,14 +553,35 @@ class Conversation(
 
     val unreadTextMessages: TreeMap<Long, TextMessage>
         get() {
+            timeline?.let { return it.unreadTextMessages }
             val texts = TreeMap<Long, TextMessage>()
             if (isSwarm) {
                 synchronized(this) {
+                    var key = Long.MAX_VALUE
                     for (j in aggregateHistory.indices.reversed()) {
                         val i = aggregateHistory[j]
-                        if (i !is TextMessage) continue
                         if (i.isRead || i.isNotified) break
-                        texts[i.timestamp] = i
+                        if (!i.displayIncoming) continue
+                        val preview = when (i) {
+                            is TextMessage -> i
+                            is DataTransfer -> {
+                                if (i.fileId.isNullOrBlank()) continue
+                                TextMessage(i).apply {
+                                    setSwarmInfo(i.conversationId!!, i.messageId!!, i.parentId)
+                                    fromOtherDevice = i.fromOtherDevice
+                                    body = when {
+                                        i.isPicture -> "[图片]"
+                                        i.isAudio -> "[语音]"
+                                        i.isVideo -> "[视频]"
+                                        else -> "[文件] " + i.displayName
+                                    }
+                                }
+                            }
+                            else -> continue
+                        }
+                        // Swarm timestamps can coincide. Keep the insertion order without changing message dates.
+                        key = minOf(key - 1, i.timestamp)
+                        texts[key] = preview
                     }
                 }
             } else {

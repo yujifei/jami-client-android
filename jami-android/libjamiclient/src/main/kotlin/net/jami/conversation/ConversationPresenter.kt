@@ -133,7 +133,48 @@ class ConversationPresenter @Inject constructor(
             }) { e -> Log.e(TAG, "Error loading conversation", e) })
     }
 
+    private var friendLocked = false
+    private var lastGate = ""
+    private var incomingId = ""
+
+    private fun showFriendGate(account: Account, chat: Conversation, target: ConversationView, force: Boolean): Boolean {
+        val mode = chat.mode.blockingFirst()
+        val direct = mode == Conversation.Mode.OneToOne || mode == Conversation.Mode.Legacy ||
+                (mode == Conversation.Mode.Request && chat.requestMode == Conversation.Mode.OneToOne)
+        if (!account.isJami || !direct || chat.isPersonal) return false
+        val contact = chat.contact
+        val peer = (chat.request?.from ?: contact?.uri)?.rawRingId ?: return false
+        if (contact?.isBlocked == true || peer == account.username || !peer.matches(Regex("[a-fA-F0-9]{40}"))) return false
+        val data = net.jami.daemon.JamiService.getContactDetails(chat.accountId, peer)
+        val state = data["friendState"].orEmpty().ifEmpty { "offline" }
+        val id = data["friendConversation"].orEmpty()
+        val action = data["friendAction"].orEmpty()
+        val active = if (state == "accepted" && id.isNotEmpty()) account.getSwarm(id) else null
+        val ready = active != null && active.mode.blockingFirst() == Conversation.Mode.OneToOne
+        friendLocked = state != "accepted" || id.isEmpty() || chat.uri.rawRingId != id
+        incomingId = if (state == "incoming") data["friendRequest"].orEmpty() else ""
+        val gate = listOf(peer, state, action, id, incomingId, ready).joinToString()
+        if (!force && lastGate == gate) return friendLocked
+        lastGate = gate
+        if (!friendLocked) {
+            if (!force) target.switchToConversationView()
+            return false
+        }
+        when {
+            ready && active != null -> target.openConversation(chat.accountId, active.uri)
+            incomingId.isNotEmpty() && action != "sending" ->
+                target.switchToIncomingTrustRequestView(if (action == "error") "操作失败，请重试" else peer, Conversation.Mode.OneToOne)
+            mode == Conversation.Mode.Request && state == "none" -> target.goToHome()
+            else -> target.showFriendRequest(if (action == "sending") "sending" else state, action == "error")
+        }
+        return true
+    }
+
     private fun initContact(account: Account, c: ConversationItemViewModel, view: ConversationView) {
+        if (mConversation?.let { showFriendGate(account, it, view, true) } == true) {
+            view.displayContact(c)
+            return
+        }
         if (account.isJami) {
             Log.w(TAG, "initContact ${c.uri} mode: ${c.mode}")
             if (c.mode === Conversation.Mode.Syncing) {
@@ -177,6 +218,15 @@ class ConversationPresenter @Inject constructor(
             mCompositeDisposable.add(this)
         }
 
+        lastGate = ""
+        incomingId = ""
+        friendLocked = false
+        disposable.add(Observable.interval(1, 1, java.util.concurrent.TimeUnit.SECONDS)
+            .observeOn(uiScheduler)
+            .subscribe {
+                if (mConversation === c && lastGate.isNotEmpty())
+                    this.view?.let { showFriendGate(account, c, it, false) }
+            })
         view.hideNumberSpinner()
         disposable.add(c.permissions
             .startWithItem(emptySet())
@@ -340,15 +390,15 @@ class ConversationPresenter @Inject constructor(
             .subscribe({}, { reportMessagingError(it) }))
     }
 
-    fun canSendText(replyTo: String? = null): Boolean = mConversation?.canSendText(replyTo) == true
+    fun canSendText(replyTo: String? = null): Boolean = !friendLocked && mConversation?.canSendText(replyTo) == true
 
-    fun canSendFile(replyTo: String? = null): Boolean = mConversation?.canSendFile(replyTo) == true
+    fun canSendFile(replyTo: String? = null): Boolean = !friendLocked && mConversation?.canSendFile(replyTo) == true
 
     fun hasPermission(permission: Conversation.Permission): Boolean = mConversation?.hasPermission(permission) == true
 
     fun canDeleteMessage(interaction: Interaction): Boolean = mConversation?.canDeleteMessage(interaction) == true
 
-    fun canCall(): Boolean = mConversation?.canCall() == true
+    fun canCall(): Boolean = !friendLocked && mConversation?.canCall() == true
 
     fun canCreateDocument(): Boolean = mConversation?.canCreateDocument() == true
 
@@ -498,6 +548,10 @@ class ConversationPresenter @Inject constructor(
     }
 
     fun onRefuseIncomingContactRequest() {
+        if (incomingId.isNotEmpty()) {
+            mConversation?.let { accountService.discardTrustRequest(it.accountId, Uri(Uri.SWARM_SCHEME, incomingId)) }
+            return
+        }
         mConversation?.let { conversation ->
             conversationFacade.discardRequest(conversation.accountId, conversation.uri)
         }
@@ -505,6 +559,10 @@ class ConversationPresenter @Inject constructor(
     }
 
     fun onAcceptIncomingContactRequest() {
+        if (incomingId.isNotEmpty()) {
+            mConversation?.let { accountService.acceptTrustRequest(it.accountId, Uri(Uri.SWARM_SCHEME, incomingId)) }
+            return
+        }
         mConversation?.let { conversation ->
             conversationFacade.acceptRequest(conversation)
             if (!conversation.isSwarm)
@@ -513,8 +571,11 @@ class ConversationPresenter @Inject constructor(
     }
 
     fun onAddContact() {
-        sendTrustRequest()
-        view?.switchToConversationView()
+        val chat = mConversation ?: return
+        val peer = chat.contact?.uri ?: return
+        accountService.sendTrustRequest(chat, peer)
+        view?.showFriendRequest("sending", false)
+        lastGate = "submitting"
     }
 
     fun noSpaceLeft() {

@@ -45,7 +45,18 @@ internal fun Account.personalRows(rows: List<Conversation>, query: String = ""):
             chat.contacts.singleOrNull()?.uri?.rawRingId == id
     }
     val mine = rows.filter(matchesSelf)
-    val others = rows.filterNot(matchesSelf)
+    val candidates = rows.filterNot(matchesSelf)
+    val directPeers = candidates.filter { it.mode.blockingFirst() == Conversation.Mode.OneToOne }
+        .groupBy { it.contact?.uri?.rawRingId }
+    val hidden = mutableSetOf<Conversation>()
+    directPeers.forEach { (peer, chats) ->
+        if (peer != null && chats.size > 1) {
+            val canonical = net.jami.daemon.JamiService.getContactDetails(accountId, peer)["friendConversation"]
+            val active = chats.find { it.uri.rawRingId == canonical } ?: chats.first()
+            hidden.addAll(chats.filter { it !== active })
+        }
+    }
+    val others = candidates.filterNot { it in hidden }
     val q = query.trim()
     if (q.isNotEmpty() && listOf("发给自己", "我", id, registeredName, displayname).none { it.contains(q, true) })
         return others

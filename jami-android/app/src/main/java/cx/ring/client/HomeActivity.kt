@@ -758,6 +758,10 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
     }
 
     override fun onContactPicked(accountId: String, contacts: Set<Contact>) {
+        if (contacts.size == 1) {
+            startConversation(accountId, contacts.first().uri)
+            return
+        }
         mDisposable.add(mConversationFacade.createConversation(accountId, contacts)
             .observeOn(DeviceUtils.uiScheduler)
             .subscribe({ conversation: Conversation ->

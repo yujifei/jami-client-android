@@ -1803,7 +1803,31 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
 //        presenter.onAcceptIncomingContactRequest()
 //    }
 
+    override fun showFriendRequest(status: String, failed: Boolean) {
+        switchToUnknownView()
+        binding?.apply {
+            unknownContactButton.isEnabled = status == "none" || status == "declined"
+            unknownContactButton.text = when (status) {
+                "declined" -> "重新申请"
+                "outgoing" -> "已申请"
+                "accepted" -> "同步中"
+                "offline" -> "连接中"
+                "sending" -> "提交中"
+                else -> "添加好友"
+            }
+            trustRequestMessage.text = if (failed) "操作失败，请重试" else when (status) {
+                "outgoing" -> "好友申请已发送，等待对方同意"
+                "accepted" -> "已成为好友，正在同步会话…"
+                "declined" -> "对方已拒绝好友申请"
+                "offline" -> "正在连接好友服务…"
+                "sending" -> "正在提交…"
+                else -> "对方同意后才能发送消息和通话"
+            }
+        }
+    }
+
     override fun switchToUnknownView() {
+        binding?.unknownContactButton?.isEnabled = true
         binding?.apply {
             toolbar.menu.findItem(R.id.conv_search).isVisible = false
             toolbar.menu.findItem(R.id.conv_action_videocall).isVisible = false
@@ -1832,7 +1856,9 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             val isFeed = requestMode == Conversation.Mode.Feed
             btnAccept.setText(if (isFeed) R.string.join_feed else R.string.accept)
             btnRefuse.setText(if (isFeed) R.string.notif_dismiss else R.string.decline)
-            trustRequestMessage.text = if (isFeed) getString(R.string.joinable_feed_message, name)
+            trustRequestMessage.text = if (requestMode == Conversation.Mode.OneToOne)
+                (if (name == "操作失败，请重试") name else "对方申请添加你为好友，同意后即可聊天和通话")
+                else if (isFeed) getString(R.string.joinable_feed_message, name)
                 else getString(R.string.invitation_received_message, name)
             trustRequestMessage.visibility = View.VISIBLE
             currentBottomView = trustRequestPrompt
